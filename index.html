@@ -92,6 +92,25 @@ button:disabled{opacity:.5;cursor:default}
 <div id="login"><h1>Удар голубей:<br>Атака дерьмом</h1><div class="card"><input id="lg" maxlength="12" placeholder="Логин" autocomplete="username"><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button id="bLogin">Войти / Создать профиль</button><div id="lerr"></div></div></div>
 <div id="inv"><button id="bHelp" style="background:#5d5">🤝 ПОМОЧЬ ДРУГУ</button><button id="bNo" style="background:#e55">❌ НЕТ</button></div><button id="cb">Отмена</button>
 <div id="touch"><div id="joy"><div id="knob"></div></div><div id="btns"><button data-a="up">ВВЕРХ ⬆️</button><button data-a="down">ВНИЗ ⬇️</button><button data-a="grab" id="bg">СХВАТИТЬ / ОГОНЬ 🦅</button><button data-a="bomb">СБРОС 💩</button></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="game.js" defer></script></body></html>
+<script src="three.min.js"></script>
+<script>if(!window.THREE){document.write('<scr'+'ipt src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/scr'+'ipt>')}</script>
+<script>if(!window.Peer){document.write('<scr'+'ipt src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"><\/scr'+'ipt>')}</script>
+<script src="game.js" defer></script>
+<div id="fatal" style="display:none;position:fixed;inset:0;z-index:99999;background:#12161f;color:#fff;padding:24px;font:16px/1.5 system-ui,sans-serif;overflow:auto">
+ <h2 style="color:#ffd23f;margin:0 0 10px">Игра не запустилась</h2>
+ <div id="fatalmsg" style="max-width:640px"></div>
+ <p style="color:#9ff;font-size:14px">Откройте консоль браузера (F12 → Console) и перешлите текст ошибки — так проще всего понять причину.</p>
+</div>
+<script>
+window.addEventListener('error',function(e){try{
+ if(document.getElementById('fatal').style.display==='block')return;
+ var t=(e&&e.message)||'неизвестная ошибка',src=(e&&e.filename)||'';
+ document.getElementById('fatalmsg').textContent=t+(src?'  ('+src.split('/').pop()+':'+e.lineno+')':'');
+ document.getElementById('fatal').style.display='block';
+}catch(x){}});
+window.addEventListener('DOMContentLoaded',function(){setTimeout(function(){
+ if(!window.THREE){document.getElementById('fatalmsg').textContent='Не загрузилась библиотека three.js (файл three.min.js рядом с игрой или CDN). Проверьте интернет и обновите страницу.';
+  document.getElementById('fatal').style.display='block'}
+},3000)});
+</script>
+</body></html>
