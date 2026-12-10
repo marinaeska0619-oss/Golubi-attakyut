@@ -91,11 +91,16 @@ for(const q of list){const g=q.geo;let a=ByG.get(g);if(!a)ByG.set(g,a=[]);a.push
 let total=0;for(const [g,a] of ByG.entries()){const I=g.index;a.total=I?I.count:g.attributes.position.count;a.total*=a.length;total+=a.total}
 const pos=new Float32Array(total*3),nor=new Float32Array(total*3),uv=new Float32Array(total*2),col=new Float32Array(total*3),idx=new Uint32Array(total);
 const M=new THREE.Matrix4(),E=new THREE.Euler(),V=new THREE.Vector3(),C=new THREE.Color();let o=0;
+const N3=new THREE.Matrix3(),NV=new THREE.Vector3();
 for(const [g,a] of ByG.entries()){const P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,I=g.index,n=I?I.count:P.count;
- for(const q of a){M.makeRotationFromEuler(E.set(q.rx||0,q.ry||0,q.rz||0));M.setPosition(q.x,q.y,q.z);C.setHex(q.c);
+ for(const q of a){const rot=(q.rx||q.ry||q.rz);M.makeRotationFromEuler(E.set(q.rx||0,q.ry||0,q.rz||0));M.setPosition(q.x,q.y,q.z);
+  if(rot)N3.getNormalMatrix(M);C.setHex(q.c);
   for(let v=0;v<n;v++){const vi=I?I.getX(v):v;
-   pos[(o+v)*3]=P.getX(vi)+q.x;pos[(o+v)*3+1]=P.getY(vi)+q.y;pos[(o+v)*3+2]=P.getZ(vi)+q.z;
-   nor[(o+v)*3]=N.getX(vi);nor[(o+v)*3+1]=N.getY(vi);nor[(o+v)*3+2]=N.getZ(vi);
+   // ВАЖНО: поворот детали (например, колёс машин) раньше терялся при слиянии — теперь применяем матрицу
+   NV.set(P.getX(vi),P.getY(vi),P.getZ(vi));if(rot)NV.applyMatrix4(M);else NV.set(P.getX(vi)+q.x,P.getY(vi)+q.y,P.getZ(vi)+q.z);
+   pos[(o+v)*3]=NV.x;pos[(o+v)*3+1]=NV.y;pos[(o+v)*3+2]=NV.z;
+   NV.set(N.getX(vi),N.getY(vi),N.getZ(vi));if(rot)NV.applyMatrix3(N3).normalize();
+   nor[(o+v)*3]=NV.x;nor[(o+v)*3+1]=NV.y;nor[(o+v)*3+2]=NV.z;
    if(U){uv[(o+v)*2]=U.getX(vi);uv[(o+v)*2+1]=U.getY(vi)}
    col[(o+v)*3]=C.r;col[(o+v)*3+1]=C.g;col[(o+v)*3+2]=C.b;idx[o+v]=o+v}
   o+=n}}
@@ -117,14 +122,17 @@ function carParts(col,r){const g=[],add=(geo,c,x,y,z,rx)=>g.push({geo,c:c==='bod
  for(const sx of[-1.4,1.4])for(const sz of[-.92,.92]){add(cylG(.42,.3),0x111111,sx,.42,sz,Math.PI/2);add(cylG(.22,.32),0xbbbbbb,sx,.42,sz,Math.PI/2)}
  for(const s of[-.65,.65]){add(bg(.08,.24,.42),0xfff2b0,2.21,.85,s);add(bg(.08,.22,.4),0xcc1111,-2.21,.85,s)}
  add(bg(.1,.2,.8),0xdddddd,2.22,.5,0);add(bg(.04,.18,.5),0xeeeeee,-2.21,.62,0);
- return r?g.map(q=>({geo:q.geo,c:q.c,x:-q.z,y:q.y,z:q.x,rx:Math.abs(q.rx)>0?0:q.rx})):g}
+// поворот вдоль дороги делаем группой (g.rotation.y), поэтому детали оставляем как есть:
+// раньше здесь обнулялся наклон колёс, и они становились вертикальными «монетами»
+ return g}
 // машина: либо вливается в статичный мир, либо один-два меша, которые можно двигать
 function car(x,z,c,r){const g=new THREE.Group(),L=carParts(c,r);
-if(SB&&!SB_LOCK){for(const q of L)SB_ADD(q.geo,q.c,x+q.x,q.y,z+q.z,q.rx,0,0)}
-else{const body=[],rest=[];for(const q of L){(q.c===c?body:rest).push(q)}
- const bm=bakeNode(g,body,!SB_LOCK),rm=bakeNode(g,rest,!SB_LOCK);
+// БАГ: раньше припаркованные машины вливались в общий меш мира, из-за чего их нельзя было
+// подсветить сигнализацией. Теперь у каждой машины свои меши (тело + детали) — мигание работает.
+{const body=[],rest=[];for(const q of L)(q.c===c?body:rest).push(q);
+ const bm=bakeNode(g,body,true),rm=bakeNode(g,rest,true);
  if(bm)bm.material=mat(c);
- g.userData.bm=bm;g.position.set(x,0,z);if(r)g.rotation.y=Math.PI/2;world.add(g)}
+ g.userData.bm=bm;g.userData.rm=rm;g.position.set(x,0,z);if(r)g.rotation.y=Math.PI/2;world.add(g)}
 const ce={x,z,g,c,gx:x,gz:z,gr:r?1:0,gc:c,bm:g.userData.bm,al:0};cars.push(ce);const a=r?1.2:2.4,b=r?2.4:1.2;col.push({x0:x-a,x1:x+a,z0:z-b,z1:z+b,t:2.2});g.userData.base=c}
 function labelPlane(t,w,h,bg,fg,x,y,z,ry){const k=document.createElement('canvas');k.width=w*40|0;k.height=h*40|0;const c=k.getContext('2d');c.fillStyle=bg;c.fillRect(0,0,k.width,k.height);c.strokeStyle=fg;c.lineWidth=6;c.strokeRect(4,4,k.width-8,k.height-8);c.fillStyle=fg;let f=k.height*.55;c.font='bold '+f+'px Arial';while(c.measureText(t).width>k.width-30&&f>12){f-=2;c.font='bold '+f+'px Arial'}c.textAlign='center';c.fillText(t,k.width/2,k.height/2+f*.35);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry||0;world.add(m)}
 const TREE_CR={};function tree2(x,z){cyl(.35,3.4,0x6b4a2a,x,1.7,z);const k='2.1|'+LM(0x2e8b3a).id;(TREE_CR[k]||(TREE_CR[k]={g:GEO('t',()=>new THREE.IcosahedronGeometry(1,1)),m:LM(0x2e8b3a),s:2.1,l:[]})).l.push([x,4.4,z,1])}
@@ -251,10 +259,11 @@ if(skin===9){_np(g,cylG(.5,.07),0xf2c14e,0,.72,.78);_np(g,cylG(.16,.34),0xf2c14e
 if(skin===6){_np(g,cylG(.3,.14),0xffd700,0,.8,.78);for(let i=0;i<5;i++){const a=i/5*Math.PI*2,sx=Math.sin(a),cz=Math.cos(a);cn(.07,.22,0xffd700,sx*.27,.97,.78+cz*.27);sp(.045,[0xff2244,0x2266ff,0x22cc66][i%3],sx*.3,.82,.78+cz*.3,1,1,1)}tor(.36,.07,0xfafafa,0,.2,.58,1.3);nb(g,1.0,.04,1.2,0xaa1122,0,.5,-.3);nb(g,1.04,.05,.1,0xfafafa,0,.5,-.92);nb(g,1.04,.05,.1,0xfafafa,0,.5,.32)}
 // слияние: тело + хвост + аксессуары в один меш, каждое крыло и нога — свой меш (анимация)
 for(const geo in _SG)bakeNode(g,_SG[geo],false);
-bakeNode(g,wl.l,false);bakeNode(g,wr.l,false);
-const wlg=new THREE.Group(),wrg=new THREE.Group();wlg.position.set(0,0,0);wrg.position.set(0,0,0);
+// крылья печём в отдельные узлы с началом в суставе — иначе махать нечем
+const wlg=new THREE.Group(),wrg=new THREE.Group();wlg.position.set(-.4,.25,0);wrg.position.set(.4,.25,0);
 g.add(wlg,wrg);g.wl=wlg;g.wr=wrg;
-for(const L of _legs){const lg=new THREE.Group();bakeNode(lg,L.l,false);g.add(lg)}
+bakeOff(wlg,wl.l,-.4,.25,0);bakeOff(wrg,wr.l,.4,.25,0);
+for(const L of _legs){const lg=new THREE.Group();lg.position.set(0,0,0);bakeNode(lg,L.l,false);g.add(lg);(g.legs||(g.legs=[])).push(lg)}
 g.userData.t=V();g.userData.i=0;g.userData.yaw=0;g.userData.ph=R()*6;return g}
 // ---------- модели v2 (общие геометрии/материалы, мелкие детали) ----------
 const _gc={},_mc={},GEO=(k,f)=>_gc[k]||(_gc[k]=f()),LM=c=>_mc[c]||(_mc[c]=new THREE.MeshLambertMaterial({color:c}));
@@ -290,11 +299,15 @@ function bakeNode(node,list,cast){if(!list||!list.length)return null;
  geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
  geo.setIndex(new THREE.BufferAttribute(idx,1));geo.computeBoundingSphere();
  const m=new THREE.Mesh(geo,VC_MAT);m.castShadow=!!cast;node.add(m);return m}
+// печём список в узел со сдвигом (деталь вращается вокруг своего сустава)
+function bakeOff(node,list,dx,dy,dz){if(!list||!list.length)return null;
+ const shifted=list.map(q=>({geo:q.geo,c:q.c,x:q.x-dx,y:q.y-dy,z:q.z-dz,sx:q.sx,sy:q.sy,sz:q.sz,rx:q.rx,ry:q.ry,rz:q.rz,stub:q.stub}));
+ return bakeNode(node,shifted,false)}
 const vpush=(p,geo,c,x,y,z,sx,sy,sz)=>{const vn=p&&p.__vn;if(!vn)return null;const q={geo,c,x:vn.bx+(x||0),y:vn.by+(y||0),z:vn.bz+(z||0),sx,sy,sz};vn.list.push(q);q.stub=SB_STUB;return SB_STUB};
 const part=(p,geo,c,x,y,z,sx,sy,sz)=>{const st=vpush(p,geo,c,x,y,z,sx,sy,sz);if(st)return st;const m=new THREE.Mesh(geo,LM(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);p.add(m);return m},
 SP=(p,c,x,y,z,a,b=a,d=a)=>part(p,SPH,c,x,y,z,a,b,d),BX=(p,c,x,y,z,w,h,d)=>part(p,BOXG,c,x,y,z,w,h,d),CY=(p,c,x,y,z,r,h,r2=r)=>part(p,CYL,c,x,y,z,r,h,r2),CO=(p,c,x,y,z,r,h)=>part(p,CONE,c,x,y,z,r,h,r),TR=(p,c,x,y,z,r)=>part(p,TOR,c,x,y,z,r,r,r);
-const armG=(g,s,sl,fo,sk)=>{const a=new THREE.Group();a.position.set(s*.46,1.62,0);if(g.__vn)a.__vn={list:[],bx:s*.46,by:1.62,bz:0};CY(a,sl,0,-.25,0,.11,.5);CY(a,fo,0,-.62,0,.085,.4);SP(a,sk,0,-.86,0,.095);g.add(a);return a},
-legG=(g,s,pc,sh)=>{const l=new THREE.Group();l.position.set(s*.17,.8,0);if(g.__vn)l.__vn={list:[],bx:s*.17,by:.8,bz:0};CY(l,pc,0,-.4,0,.14,.8);BX(l,sh,0,-.78,.07,.22,.12,.36);g.add(l);return l};
+const armG=(g,s,sl,fo,sk)=>{const a=new THREE.Group();a.position.set(s*.46,1.62,0);if(g.__vn)a.__vn={list:[],bx:0,by:0,bz:0};CY(a,sl,0,-.25,0,.11,.5);CY(a,fo,0,-.62,0,.085,.4);SP(a,sk,0,-.86,0,.095);g.add(a);return a},
+legG=(g,s,pc,sh)=>{const l=new THREE.Group();l.position.set(s*.17,.8,0);if(g.__vn)l.__vn={list:[],bx:0,by:0,bz:0};CY(l,pc,0,-.4,0,.14,.8);BX(l,sh,0,-.78,.07,.22,.12,.36);g.add(l);return l};
 // анимация людей: ходьба, паника при помёте, барахтанье в лапах голубей
 function humAnim(m,dt){const L=m.lm;if(!L)return;if(m.visible===false)return;const u=m.userData,x=m.position.x,z=m.position.z,v=u.px===undefined?0:Math.hypot(x-u.px,z-u.pz)/Math.max(dt,.001);u.px=x;u.pz=z;u.wp=(u.wp||0)+Math.min(v,12)*dt*.9;u.vs=(u.vs||0)+(Math.min(1,v/2.5)-(u.vs||0))*Math.min(1,dt*10);
 const st=u.st|0,a=u.vs*.75,w=Math.sin(u.wp*3.2),f=Math.sin(tm*16);
@@ -364,7 +377,10 @@ function syncBonusArt(list){const L=list||[];const sig=L.map(b=>b.k+':'+b.x+':'+
  for(const b of L)BZART.push(bzMake(b))}
 function freezeWorld(){const bzl=H?H.bonuses:[];for(const bz of bzl)bz.art=bzMake(bz);syncBonusArt.sig=bzl.map(b=>b.k+':'+b.x+':'+b.z).join('|');BZART.length=0;for(const bz of bzl)if(bz.art)BZART.push(bz.art);treeCrFlush();sbFlushTex();sbFlush();treeCrFlush();sbFlushTex();sbFlush();world.traverse(o=>{if(o!==world){o.matrixAutoUpdate=false;o.updateMatrix()}})}
 function mkTraffic(){SB_LOCK=true;traffic.length=0;const cs=[0xcc3333,0x2266cc,0xeeeeee,0xddcc22,0x22aa66,0x884488,0xff8800,0x333333];for(let i=0;i<8;i++){car(0,0,cs[i]);const o=cars.pop();col.pop();world.remove(o.g);scene.add(o.g);const t={g:o.g,v:8+R()*4,hn:0};if(i<5){const sd=i%2?1:-1;t.ax='z';t.lane=sd*3.5;t.dir=-sd;t.p=-90+i*40;o.g.rotation.y=t.dir<0?Math.PI/2:-Math.PI/2}else{const sd=i%2?1:-1;t.ax='x';t.lane=sd*6.5;t.dir=-sd;t.p=-80+(i-5)*60;o.g.rotation.y=t.dir>0?0:Math.PI}traffic.push(t)}SB_LOCK=false}
-function trafficTick(dt){for(const t of traffic){t.p+=t.dir*t.v*dt;if(t.dir>0&&t.p>104)t.p=-104;else if(t.dir<0&&t.p<-104)t.p=104;if(t.ax==='z')t.g.position.set(t.lane,0,t.p);else t.g.position.set(t.p,0,t.lane);t.hn-=dt;if(t.hn<=0&&Math.hypot(t.g.position.x-me.x,t.g.position.z-me.z)<12&&R()<.02){t.hn=8;SFX.horn()}}}
+function trafficTick(dt){for(const t of traffic){t.p+=t.dir*t.v*dt;if(t.dir>0&&t.p>104)t.p=-104;else if(t.dir<0&&t.p<-104)t.p=104;// лёгкое покачивание кузова на неровностях — машины не «едут по рельсам»
+if(t.ax==='z')t.g.position.set(t.lane,0,t.p);else t.g.position.set(t.p,0,t.lane);
+t.g.position.y=Math.abs(Math.sin(t.p*.35))*0.03;
+if(t.ax==='z')t.g.rotation.z=Math.sin(t.p*.55)*0.012;else t.g.rotation.x=Math.sin(t.p*.55)*0.012;t.hn-=dt;if(t.hn<=0&&Math.hypot(t.g.position.x-me.x,t.g.position.z-me.z)<12&&R()<.02){t.hn=8;SFX.horn()}}}
 function ambTick(dt){ambT-=dt;if(ambT>0)return;ambT=2.5+R()*4;if(mode==='duel')return;if(R()<.7)SFX.chirp();else if(ST(mode)&&R()<.5)SFX.horn()}
 function dayTick(dt){dT-=dt;if(dT>0)return;dT=.5;if(mode==='duel'||mode==='hunt'||!scene.background)return;if(!D0)D0={bg:scene.background.clone()};const k=Math.min(1,Math.max(0,(S?S.tm:tm-T0)/180)),cc=D0.bg.clone().lerp(new THREE.Color(0xf0a060),Math.min(1,k*1.5)*.8);if(k>.7)cc.lerp(new THREE.Color(0x2c3358),(k-.7)/.3*.6);scene.background.copy(cc);if(scene.fog)scene.fog.color.copy(cc);hemi.intensity=.95-.4*k;sun.intensity=.55-.25*k;sun.color.setRGB(1,1-.25*k,1-.5*k)}
 const mmW=isTouch?120:160,mmC=document.createElement('canvas');mmC.width=mmC.height=mmW;mmC.style.cssText='position:fixed;right:8px;top:'+(isTouch?70:90)+'px;width:'+mmW+'px;height:'+mmW+'px;border-radius:10px;border:2px solid rgba(255,255,255,.55);pointer-events:none;z-index:6;display:none';document.body.appendChild(mmC);const mmX=mmC.getContext('2d');
@@ -989,6 +1005,10 @@ const up=K[' ']||B.up?1:0,dn=K.shift||B.down?1:0;const sk=cl((8-me.sp)/4,0,1);me
 holdT-=dt;if(holdT<=0){if(duel&&B.fire){send('fire');holdT=.22}else if(!duel&&B.bomb&&boost){send('bomb');holdT=.12}}}
 if(net.host&&H&&H.players.h){}
 const f=V(Math.sin(me.yaw),0,Math.cos(me.yaw)),dead=mp&&mp[12];myMesh.visible=(!dead||!!bc)&&!(cr&&cr.ph===3);myMesh.position.set(me.x,me.y-(role?.65:0),me.z);myMesh.rotation.set(-me.vy*.03,me.yaw,me.roll,'YXZ');if(myMesh.lm)humAnim(myMesh,dt);const fl=Math.sin(tm*(me.sk>.5?30:14))*.7;if(myMesh.wl){myMesh.wl.rotation.z=-fl;myMesh.wr.rotation.z=fl;if(me.land){myMesh.wl.rotation.z=1.1;myMesh.wr.rotation.z=-1.1}}
+// лапы поджимаются в полёте и выставляются при посадке
+if(myMesh.legs&&myMesh.legs.length){const tgt=me.land?0:1;myMesh.legs.forEach((lg,i)=>{
+ lg.rotation.x+=((tgt?1.15:0)-lg.rotation.x)*Math.min(1,dt*8);
+ lg.rotation.z=Math.sin(tm*3+i)*0.04})}
 // remote
 const k=Math.min(1,dt*12);for(const id in pm){const m=pm[id],u=m.userData;m.position.lerp(u.t,k);if(m.lm)humAnim(m,dt);let d=u.yaw-m.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));m.rotation.y+=d*k;const w=Math.sin(tm*14+u.ph)*.7;if(!m.wl){}else if(u.land){m.wl.rotation.z=1.1;m.wr.rotation.z=-1.1}else{m.wl.rotation.z=-w;m.wr.rotation.z=w}}
 nm.forEach(m=>{m.position.lerp(m.userData.t,k);humAnim(m,dt);
@@ -997,9 +1017,18 @@ if(m.userData.tint!==undefined&&m.userData.tint!==m.userData.tintCur){m.userData
 bm.concat(im).forEach(m=>m.position.lerp(m.userData.t,k));im.forEach(m=>m.rotation.y+=dt*2);
 for(let i=decals.length-1;i>=0;i--){const d=decals[i];d.t-=dt;if(d.t<2)d.m.material.opacity=d.t/2*.85;if(d.t<=0){scene.remove(d.m);decals.splice(i,1)}}
 if(pcar){const f=Math.floor(tm*8)%2;pcar.l1.material.color.setHex(f?0xff2020:0x330000);pcar.l2.material.color.setHex(f?0x000033:0x2060ff)}
-{const bl=Math.floor(tm*6)%2,ca=S&&S.ca;cars.forEach((c,i)=>{if(!c.bm)return;
-const on=ca?!!ca[i]:(S&&S.al?true:false);
-const m=on&&bl?mat(0xff2222):mat(c.c);if(c.bm.material!==m)c.bm.material=m})}
+{const bl=Math.floor(tm*6)%2;
+cars.forEach((c,i)=>{
+ // сигнализация: у хоста своё состояние (c.al), у клиента — из снапшота (S.ca[i])
+ const on=c.al>0||(S&&S.ca&&S.ca[i]);
+ // лёгкое «подпрыгивание» и качание кузова на сигнализации
+ if(c.g){const k=on?1:0;c.k=(c.k||0)+(k-(c.k||0))*0.15;
+  c.g.position.y=Math.abs(Math.sin(tm*22))*0.05*c.k;c.g.rotation.z=Math.sin(tm*18)*0.02*c.k}
+ if(!c.bm)return;
+ const m=on&&bl?mat(0xff2222):mat(c.c);if(c.bm.material!==m)c.bm.material=m;
+ // фары мигают вместе с сигнализацией
+ if(c.rm){const lm=on&&bl?mat(0xffdd44):null;if(lm){if(c.rm.material!==lm)c.rm.material=lm}}
+})}
 // reticle
 if(!duel&&!role&&!(cut>0)){const t=(-2+Math.sqrt(4+50*Math.max(0,me.y-.3)))/25;reticle.position.set(me.x+f.x*8*t,.1,me.z+f.z*8*t);if(!reticle.visible)reticle.visible=true}else if(reticle.visible)reticle.visible=false;
 // camera
