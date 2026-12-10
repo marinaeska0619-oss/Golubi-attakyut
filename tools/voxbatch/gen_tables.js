@@ -39,7 +39,7 @@ for(const id in text){
   const m=id.match(/^(?:PHX?\d?|VOX)\.([a-z0-9]+)\./); if(!m)continue;
   const key=m[1], ch=CHAR[key]||SLOT[key]||SLOT2[key]; if(!ch)continue;
   const hit=key.endsWith("h")||isSplatText(text[id].txt);
-  const vk=(SLOT[key]||SLOT2[key])?key:"m"; // m2/m3 — тембры прохожих, kid2/cop2 — школьники и полиция
+  const vk=ch==="m"?((SLOT[key]||SLOT2[key])?key:"m"):("s"+key.replace("h","")); // m2/m3 — тембры прохожих, kid2/cop2 — школьники и полиция
   const pp=pools[ch]=pools[ch]||{};
   const g=pp[vk]=pp[vk]||{n:[],h:[]};
   (hit?g.h:g.n).push(id);

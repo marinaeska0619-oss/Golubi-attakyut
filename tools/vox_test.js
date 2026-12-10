@@ -37,7 +37,7 @@ for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/start/.test(s)),'в начале раунда звучит фраза «Погнали!»');
 
 // комбо -> фраза комбо
-api.run(`voxUntil=0;H.combo=1;H.comboT=6;window.__played.length=0;`);
+api.run(`voxUntil=0;sayT=0;H.combo=5;H.comboT=99;window.__played.length=0;`);
 for(let k=0;k<2;k++){
  api.run(`var n=H.npcs.filter(n=>!n.e&&n.y<1&&!n.hitTest)[0];n.hitTest=1;H.bombs.push({x:n.x,y:.2,z:n.z,vx:0,vy:-1,vz:0,o:'h',f:0});`);
  for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
@@ -45,7 +45,7 @@ for(let k=0;k<2;k++){
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/combo/.test(s)),'на комбо звучит голос');
 
 // сигнализация -> фраза
-api.run(`voxUntil=0;window.__played.length=0;var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});`);
+api.run(`voxUntil=0;sayT=0;window.__played.length=0;var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});`);
 for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/alarm/.test(s)),'на сигнализации звучит голос');
 
@@ -127,7 +127,7 @@ api.run(`lobby={h:{name:"T",skin:0}};net.id="h";net.host=true;mode='school';star
 for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
 const staffCheck=JSON.parse(api.run(`
  var checked=0,bad=[];
- for(var k=0;k<40;k++){
+ for(var k=0;k<400&&checked<6;k++){
   var n=H.npcs[(Math.random()*H.npcs.length)|0];if(!n.sp)continue;
   n.sT=-999;H.t=500+k;H.ev.length=0;sayN(H.npcs.indexOf(n),n,k%2);
   var e=H.ev.find(x=>x[0]==='say');if(!e||!e[4])continue;
@@ -136,7 +136,7 @@ const staffCheck=JSON.parse(api.run(`
  }
  JSON.stringify({checked:checked,bad:bad});
 `));
-ok(staffCheck.checked>=3,'сотрудники школы и физрук говорят записью ('+staffCheck.checked+' проверок)');
+ok(staffCheck.checked>=5,'сотрудники школы и физрук говорят записью ('+staffCheck.checked+' проверок)');
 ok(staffCheck.bad.length===0,'текст в пузыре совпадает со звуком');
 
 // у обычных прохожих несколько разных голосов
@@ -159,5 +159,13 @@ api.run(`sayT=0;window.__played.length=0;sayAudio('VOX.m3.0_0',1)`);
 const highRate=JSON.parse(api.run(`JSON.stringify({r:sayCur.playbackRate})`)).r;
 ok(lowRate<1&&highRate>1,'тембры отличаются и по тону (низкий '+lowRate.toFixed(2)+'x, высокий '+highRate.toFixed(2)+'x)');
 
+// ни одна реплика в игре не должна звучать браузерным синтезом
+const synth=JSON.parse(api.run(`
+ (()=>{const out=[];for(const ch in VOXC){if(!VOXC[ch].n.length)out.push(ch)}
+  return JSON.stringify(out)})()
+`));
+ok(synth.length===0,'у каждого персонажа есть записи ('+Object.keys(JSON.parse(api.run(`JSON.stringify(VOXC)`))).length+' персонажей)');
+const fallback=api.run(`findSayRecord('s','Класс, я так и хотел!',0)+'|'+findSayRecord('g','Ой, бедненький! Лети, родимый!',0)`);
+ok(!/null/.test(fallback),'фразы без точной записи всё равно звучат голосом своего персонажа');
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);
