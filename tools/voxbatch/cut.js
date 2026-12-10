@@ -1,8 +1,9 @@
 const fs=require("fs"),path=require("path");
-const S=require("./_seg.js");
+const S=require("./seg.js");
 let Mp3Encoder;
-const batches=JSON.parse(fs.readFileSync("/tmp/vox_batches.json","utf8"));
-const map=fs.existsSync("/tmp/vox_map.json")?JSON.parse(fs.readFileSync("/tmp/vox_map.json","utf8")):{};
+const batches=JSON.parse(fs.readFileSync(__dirname+"/vox_batches.json","utf8"));
+const map=fs.existsSync(__dirname+"/vox_map.json")?JSON.parse(fs.readFileSync(__dirname+"/vox_map.json","utf8")):{};
+const ROOT=__dirname+"/../..";process.chdir(ROOT);
 const OUT="snd/say";
 fs.mkdirSync(OUT,{recursive:true});
 const safe=id=>id.replace(/\./g,"_");
@@ -46,6 +47,6 @@ const safe=id=>id.replace(/\./g,"_");
   });
   console.log("done",file,b.items.length,"phrases",(await (async()=>0)()));
  }
- fs.writeFileSync("/tmp/vox_map.json",JSON.stringify(map,null,1));
+ fs.writeFileSync(__dirname+"/vox_map.json",JSON.stringify(map,null,1));
  console.log("total files",Object.keys(map).length,"bytes",total);
 })();

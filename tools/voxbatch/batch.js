@@ -1,5 +1,5 @@
-const fs=require("fs");
-const items=JSON.parse(fs.readFileSync("/tmp/vox_plan.json","utf8"));
+const fs=require("fs");process.chdir(__dirname+"/../..");
+const items=JSON.parse(fs.readFileSync(__dirname+"/vox_plan.json","utf8"));
 const by={};
 for(const it of items)(by[it.v]=by[it.v]||[]).push(it);
 const batches=[];
@@ -14,6 +14,6 @@ for(const v in by){
   flush();
 }
 batches.forEach((b,i)=>{b.i=i;b.dir="tmpvox/b"+String(i).padStart(2,"0")});
-fs.writeFileSync("/tmp/vox_batches.json",JSON.stringify(batches,null,1));
+fs.writeFileSync(__dirname+"/vox_batches.json",JSON.stringify(batches,null,1));
 console.log("batches",batches.length);
 for(const b of batches)console.log(b.dir,b.v,b.items.length,b.items.map(o=>o.txt).join(" | ").length+"ch");
