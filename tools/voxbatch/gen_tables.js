@@ -6,7 +6,7 @@ const fs=require("fs"),path=require("path");
 const ROOT=path.join(__dirname,"../..");
 const files=new Set(fs.readdirSync(path.join(ROOT,"snd/say")));
 const text={};
-for(const f of ["vox_map_people.json","vox_map_staff.json","vox_map.json"]){
+for(const f of ["vox_map_missing.json","vox_map_people.json","vox_map_staff.json","vox_map.json"]){
   const p=path.join(__dirname,f); if(!fs.existsSync(p))continue;
   const m=JSON.parse(fs.readFileSync(p,"utf8"));
   for(const id in m) if(files.has(path.basename(m[id].file))) text[id]=m[id];
@@ -18,10 +18,12 @@ for(const id in text){const m=id.match(/^PHX?\.([a-z]+)\./);if(m&&m[1].endsWith(
 function isSplatText(t){return SPLAT.has(t)}
 
 const SLOT={m2:"m",m3:"m"}; // дополнительные тембры прохожих — тот же персонаж «прохожий»
+const SLOT2={kid2:"s",cop2:"c"}; // отдельные голоса школьников и полиции
+const PANIC_IDS=["PANIC.oi","PANIC.ah"];
 const pool={};
 for(const id of Object.keys(text)){
   const m=id.match(/^(?:PHX?\d?|VOX)\.([a-z0-9]+)\./); if(!m)continue;
-  const key=m[1], ch=CHAR[key]||SLOT[key]; if(!ch)continue;
+  const key=m[1], ch=CHAR[key]||SLOT[key]||SLOT2[key]; if(!ch)continue;
   const hit=key.endsWith("h")||isSplatText(text[id].txt);
   const p=pool[ch]=pool[ch]||{n:[],h:[]};
   (hit?p.h:p.n).push(id);
@@ -35,9 +37,9 @@ for(const id of Object.keys(text).sort()){
 const pools={};
 for(const id in text){
   const m=id.match(/^(?:PHX?\d?|VOX)\.([a-z0-9]+)\./); if(!m)continue;
-  const key=m[1], ch=CHAR[key]||SLOT[key]; if(!ch)continue;
+  const key=m[1], ch=CHAR[key]||SLOT[key]||SLOT2[key]; if(!ch)continue;
   const hit=key.endsWith("h")||isSplatText(text[id].txt);
-  const vk=(SLOT[key]?key:"m"); // m2/m3 — отдельные тембры прохожих
+  const vk=(SLOT[key]||SLOT2[key])?key:"m"; // m2/m3 — тембры прохожих, kid2/cop2 — школьники и полиция
   const pp=pools[ch]=pools[ch]||{};
   const g=pp[vk]=pp[vk]||{n:[],h:[]};
   (hit?g.h:g.n).push(id);

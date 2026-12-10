@@ -1,0 +1,380 @@
+{
+ "PHX2.s.px0": {
+  "file": "snd/say/PHX2_s_px0.mp3",
+  "txt": "Это не я кидал мел!",
+  "pool": "kid",
+  "ms": 1810
+ },
+ "PHX2.s.px1": {
+  "file": "snd/say/PHX2_s_px1.mp3",
+  "txt": "Можно я выйду?!",
+  "pool": "kid",
+  "ms": 1030
+ },
+ "PHX2.s.px2": {
+  "file": "snd/say/PHX2_s_px2.mp3",
+  "txt": "У нас сегодня сокращённый день?!",
+  "pool": "kid",
+  "ms": 1710
+ },
+ "PHX2.s.px3": {
+  "file": "snd/say/PHX2_s_px3.mp3",
+  "txt": "А контрольной не будет?!",
+  "pool": "kid",
+  "ms": 1330
+ },
+ "PHX2.s.px4": {
+  "file": "snd/say/PHX2_s_px4.mp3",
+  "txt": "Я забыл дневник дома!",
+  "pool": "kid",
+  "ms": 1780
+ },
+ "PHX2.s.px5": {
+  "file": "snd/say/PHX2_s_px5.mp3",
+  "txt": "Нас вообще кормить будут?!",
+  "pool": "kid",
+  "ms": 1660
+ },
+ "PHX2.s.px6": {
+  "file": "snd/say/PHX2_s_px6.mp3",
+  "txt": "Ну вот, опять линейка затянулась!",
+  "pool": "kid",
+  "ms": 2830
+ },
+ "PHX2.s.px7": {
+  "file": "snd/say/PHX2_s_px7.mp3",
+  "txt": "Хочу домой, играть!",
+  "pool": "kid",
+  "ms": 2100
+ },
+ "PHX2.s.px8": {
+  "file": "snd/say/PHX2_s_px8.mp3",
+  "txt": "Давайте сбежим, пока не видят!",
+  "pool": "kid",
+  "ms": 1790
+ },
+ "PHX2.s.px9": {
+  "file": "snd/say/PHX2_s_px9.mp3",
+  "txt": "Голубь, давай вместе в столовую!",
+  "pool": "kid",
+  "ms": 2010
+ },
+ "PHX2.s.px10": {
+  "file": "snd/say/PHX2_s_px10.mp3",
+  "txt": "Меня Витька толкнул!",
+  "pool": "kid",
+  "ms": 1670
+ },
+ "PHX2.s.px11": {
+  "file": "snd/say/PHX2_s_px11.mp3",
+  "txt": "Я не виноват, оно само!",
+  "pool": "kid",
+  "ms": 2000
+ },
+ "PHX2.s.px12": {
+  "file": "snd/say/PHX2_s_px12.mp3",
+  "txt": "Лучше голубь, чем алгебра!",
+  "pool": "kid",
+  "ms": 1700
+ },
+ "PHX2.s.px13": {
+  "file": "snd/say/PHX2_s_px13.mp3",
+  "txt": "А где мой портфель?!",
+  "pool": "kid",
+  "ms": 1070
+ },
+ "PHX2.s.px14": {
+  "file": "snd/say/PHX2_s_px14.mp3",
+  "txt": "Давайте скажем, что так и было!",
+  "pool": "kid",
+  "ms": 1980
+ },
+ "PHX2.s.px15": {
+  "file": "snd/say/PHX2_s_px15.mp3",
+  "txt": "Директор, это не мы!",
+  "pool": "kid",
+  "ms": 1610
+ },
+ "PHX2.s.px16": {
+  "file": "snd/say/PHX2_s_px16.mp3",
+  "txt": "Я вам всё прощаю, только отпустите!",
+  "pool": "kid",
+  "ms": 2530
+ },
+ "PHX2.s.px17": {
+  "file": "snd/say/PHX2_s_px17.mp3",
+  "txt": "Ура, сегодня без уроков!",
+  "pool": "kid",
+  "ms": 1990
+ },
+ "PHX2.s.px18": {
+  "file": "snd/say/PHX2_s_px18.mp3",
+  "txt": "Всем стоять, я снимаю!",
+  "pool": "kid",
+  "ms": 1950
+ },
+ "PHX2.s.px19": {
+  "file": "snd/say/PHX2_s_px19.mp3",
+  "txt": "Можно мне тоже полетать?!",
+  "pool": "kid",
+  "ms": 1660
+ },
+ "PHX2.s.px20": {
+  "file": "snd/say/PHX2_s_px20.mp3",
+  "txt": "А когда мороженое?!",
+  "pool": "kid",
+  "ms": 1490
+ },
+ "PHX2.s.px21": {
+  "file": "snd/say/PHX2_s_px21.mp3",
+  "txt": "Только бы не заставили читать стих!",
+  "pool": "kid",
+  "ms": 2010
+ },
+ "PHX2.s.px22": {
+  "file": "snd/say/PHX2_s_px22.mp3",
+  "txt": "Передайте записку Ленке!",
+  "pool": "kid",
+  "ms": 1420
+ },
+ "PHX2.s.px23": {
+  "file": "snd/say/PHX2_s_px23.mp3",
+  "txt": "Вот это начало года!",
+  "pool": "kid",
+  "ms": 1750
+ },
+ "PHX2.s.px24": {
+  "file": "snd/say/PHX2_s_px24.mp3",
+  "txt": "Жаль, что нельзя так каждый год!",
+  "pool": "kid",
+  "ms": 1790
+ },
+ "PHX2.sh.px0": {
+  "file": "snd/say/PHX2_sh_px0.mp3",
+  "txt": "Фу, это на бант попало!",
+  "pool": "kid",
+  "ms": 1710
+ },
+ "PHX2.sh.px1": {
+  "file": "snd/say/PHX2_sh_px1.mp3",
+  "txt": "Теперь не отстираю!",
+  "pool": "kid",
+  "ms": 1080
+ },
+ "PHX2.sh.px2": {
+  "file": "snd/say/PHX2_sh_px2.mp3",
+  "txt": "Эй, это вообще-то форма!",
+  "pool": "kid",
+  "ms": 1680
+ },
+ "PHX2.sh.px3": {
+  "file": "snd/say/PHX2_sh_px3.mp3",
+  "txt": "Меня теперь домой не пустят!",
+  "pool": "kid",
+  "ms": 2010
+ },
+ "PHX2.sh.px4": {
+  "file": "snd/say/PHX2_sh_px4.mp3",
+  "txt": "Скажу, что сам упал!",
+  "pool": "kid",
+  "ms": 1410
+ },
+ "PHX2.sh.px5": {
+  "file": "snd/say/PHX2_sh_px5.mp3",
+  "txt": "Это новая рубашка была!",
+  "pool": "kid",
+  "ms": 1770
+ },
+ "PHX2.sh.px6": {
+  "file": "snd/say/PHX2_sh_px6.mp3",
+  "txt": "Меня все заметили!",
+  "pool": "kid",
+  "ms": 1410
+ },
+ "PHX2.sh.px7": {
+  "file": "snd/say/PHX2_sh_px7.mp3",
+  "txt": "Мама точно устроит допрос!",
+  "pool": "kid",
+  "ms": 1880
+ },
+ "PHX2.sh.px8": {
+  "file": "snd/say/PHX2_sh_px8.mp3",
+  "txt": "Я пойду умоюсь!",
+  "pool": "kid",
+  "ms": 1100
+ },
+ "PHX2.sh.px9": {
+  "file": "snd/say/PHX2_sh_px9.mp3",
+  "txt": "Хорошо хоть не на дневник!",
+  "pool": "kid",
+  "ms": 1580
+ },
+ "PHX2.sh.px10": {
+  "file": "snd/say/PHX2_sh_px10.mp3",
+  "txt": "Класс, теперь можно уйти!",
+  "pool": "kid",
+  "ms": 2280
+ },
+ "PHX2.sh.px11": {
+  "file": "snd/say/PHX2_sh_px11.mp3",
+  "txt": "Голубь, ты предатель!",
+  "pool": "kid",
+  "ms": 2170
+ },
+ "PHX2.sh.px12": {
+  "file": "snd/say/PHX2_sh_px12.mp3",
+  "txt": "Зато запомнится на всю жизнь!",
+  "pool": "kid",
+  "ms": 2030
+ },
+ "PHX2.sh.px13": {
+  "file": "snd/say/PHX2_sh_px13.mp3",
+  "txt": "Я теперь самый заметный!",
+  "pool": "kid",
+  "ms": 1940
+ },
+ "PHX2.sh.px14": {
+  "file": "snd/say/PHX2_sh_px14.mp3",
+  "txt": "Это что, награда?!",
+  "pool": "kid",
+  "ms": 1910
+ },
+ "PHX2.sh.px15": {
+  "file": "snd/say/PHX2_sh_px15.mp3",
+  "txt": "Ну спасибо за внимание!",
+  "pool": "kid",
+  "ms": 1970
+ },
+ "PHX2.sh.px16": {
+  "file": "snd/say/PHX2_sh_px16.mp3",
+  "txt": "Моя гордость пострадала!",
+  "pool": "kid",
+  "ms": 1870
+ },
+ "PHX2.sh.px17": {
+  "file": "snd/say/PHX2_sh_px17.mp3",
+  "txt": "Пошёл оттираться!",
+  "pool": "kid",
+  "ms": 1490
+ },
+ "PHX2.sh.px18": {
+  "file": "snd/say/PHX2_sh_px18.mp3",
+  "txt": "Хоть не на галстук!",
+  "pool": "kid",
+  "ms": 1500
+ },
+ "PHX2.sh.px19": {
+  "file": "snd/say/PHX2_sh_px19.mp3",
+  "txt": "Моя школьная форма!",
+  "pool": "kid",
+  "ms": 1570
+ },
+ "PHX2.sh.px20": {
+  "file": "snd/say/PHX2_sh_px20.mp3",
+  "txt": "Это знак, пора домой!",
+  "pool": "kid",
+  "ms": 1570
+ },
+ "PHX.s.px0": {
+  "file": "snd/say/PHX_s_px0.mp3",
+  "txt": "Я не готов к уроку!",
+  "pool": "kid",
+  "ms": 1510
+ },
+ "PHX.s.px1": {
+  "file": "snd/say/PHX_s_px1.mp3",
+  "txt": "Училка идёт, прячемся!",
+  "pool": "kid",
+  "ms": 1650
+ },
+ "PHX.s.px2": {
+  "file": "snd/say/PHX_s_px2.mp3",
+  "txt": "Можно в туалет?!",
+  "pool": "kid",
+  "ms": 970
+ },
+ "PHX.s.px3": {
+  "file": "snd/say/PHX_s_px3.mp3",
+  "txt": "Кто взял мою сменку?!",
+  "pool": "kid",
+  "ms": 1980
+ },
+ "PHX.s.px4": {
+  "file": "snd/say/PHX_s_px4.mp3",
+  "txt": "Я это в чат выложу!",
+  "pool": "kid",
+  "ms": 1550
+ },
+ "PHX.s.px5": {
+  "file": "snd/say/PHX_s_px5.mp3",
+  "txt": "Мы вообще не знакомы!",
+  "pool": "kid",
+  "ms": 1550
+ },
+ "PHX.s.px6": {
+  "file": "snd/say/PHX_s_px6.mp3",
+  "txt": "Мне плохо, отпустите домой!",
+  "pool": "kid",
+  "ms": 2940
+ },
+ "PHX.s.px7": {
+  "file": "snd/say/PHX_s_px7.mp3",
+  "txt": "У меня справка есть!",
+  "pool": "kid",
+  "ms": 4780
+ },
+ "PHX.s.px8": {
+  "file": "snd/say/PHX_s_px8.mp3",
+  "txt": "Ура, линейка срывается!",
+  "pool": "kid",
+  "ms": 730
+ },
+ "PHX.s.px9": {
+  "file": "snd/say/PHX_s_px9.mp3",
+  "txt": "Голубь, ты наш герой!",
+  "pool": "kid",
+  "ms": 1110
+ },
+ "PHX.s.px10": {
+  "file": "snd/say/PHX_s_px10.mp3",
+  "txt": "Я вообще из параллельного!",
+  "pool": "kid",
+  "ms": 2470
+ },
+ "PHX.sh.px0": {
+  "file": "snd/say/PHX_sh_px0.mp3",
+  "txt": "Мой белый верх!",
+  "pool": "kid",
+  "ms": 1770
+ },
+ "PHX.sh.px1": {
+  "file": "snd/say/PHX_sh_px1.mp3",
+  "txt": "Меня заставят стирать!",
+  "pool": "kid",
+  "ms": 1730
+ },
+ "PHX.sh.px2": {
+  "file": "snd/say/PHX_sh_px2.mp3",
+  "txt": "Это не я, это голубь!",
+  "pool": "kid",
+  "ms": 1730
+ },
+ "PHX.sh.px3": {
+  "file": "snd/say/PHX_sh_px3.mp3",
+  "txt": "Фу, мне на бант!",
+  "pool": "kid",
+  "ms": 1830
+ },
+ "PHX.sh.px4": {
+  "file": "snd/say/PHX_sh_px4.mp3",
+  "txt": "Скажу, что собака съела!",
+  "pool": "kid",
+  "ms": 1550
+ },
+ "PHX.sh.px5": {
+  "file": "snd/say/PHX_sh_px5.mp3",
+  "txt": "Теперь отменят линейку!",
+  "pool": "kid",
+  "ms": 2060
+ }
+}

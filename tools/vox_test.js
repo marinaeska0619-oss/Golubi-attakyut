@@ -64,7 +64,7 @@ ok(JSON.parse(api.run(`JSON.stringify(window.__miss)`)).length===0,'у кажд�
 const pools=JSON.parse(api.run(`JSON.stringify(Object.fromEntries(Object.entries(VOXC).map(([k,v])=>[k,v.n.length+v.h.length])))`));
 ok(Object.values(pools).every(n=>n>0),'пулы реплик не пустые ('+Object.keys(pools).length+' персонажей)');
 // директор, завуч и охранник озвучены
-for(const [ch,label] of [['d','директор'],['z','завуч'],['o','охранник'],['f','физрук'],['g','бабка'],['m','прохожий']])
+for(const [ch,label] of [['d','директор'],['z','завуч'],['o','охранник'],['f','физрук'],['g','бабка'],['m','прохожий'],['s','школьник']])
  ok(pools[ch]>0,'озвучен '+label+' ('+pools[ch]+' реплик)');
 for(const k of ['d','z','o','f'])
  ok(JSON.parse(api.run(`JSON.stringify(VOXC['${k}'].h.length)`))>0,'у «'+k+'» есть озвучка «попал помётом»');
@@ -90,6 +90,9 @@ const fizRate=JSON.parse(api.run(`sayT=0;sayAudio('PHX.f.px0',1);JSON.stringify(
 ok(fizRate>0&&fizRate<1,'голос физрука звучит строже и ниже обычного ('+fizRate.toFixed(2)+'x)');
 api.run(`sayT=0;window.__played.length=0;sayAudio('PHX.f.px0',1)`);
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/snd\/say\/PHX_f_/.test(s)),'реплики физрука озвучены');
+api.run(`sayT=0;window.__played.length=0;sayAudio('PHX2.s.px0',1)`);
+const kidRate=JSON.parse(api.run(`JSON.stringify({r:sayCur.playbackRate,src:sayCur.src})`));
+ok(/PHX2_s_px0/.test(kidRate.src)&&kidRate.r>1.1,'школьники говорят записью детским голосом ('+kidRate.r.toFixed(2)+'x)');
 
 api.run(`sayT=0;window.__played.length=0;sayAudio('PH.m.ph0',1)`);
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).length===1,'реплики прохожих тоже озвучены');

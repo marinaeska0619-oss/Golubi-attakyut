@@ -122,6 +122,69 @@ const VOXS={
 'PHX.m.px0':['snd/say/PHX_m_px0.mp3',1296,'Это розыгрыш, да?!'],
 'PHX.m.px1':['snd/say/PHX_m_px1.mp3',2160,'Только не лицо!'],
 'PHX.m.px2':['snd/say/PHX_m_px2.mp3',1272,'Я вообще мимо шёл!'],
+'PHX.s.px0':['snd/say/PHX_s_px0.mp3',1510,'Я не готов к уроку!'],
+'PHX.s.px1':['snd/say/PHX_s_px1.mp3',1650,'Училка идёт, прячемся!'],
+'PHX.s.px10':['snd/say/PHX_s_px10.mp3',2470,'Я вообще из параллельного!'],
+'PHX.s.px2':['snd/say/PHX_s_px2.mp3',970,'Можно в туалет?!'],
+'PHX.s.px3':['snd/say/PHX_s_px3.mp3',1980,'Кто взял мою сменку?!'],
+'PHX.s.px4':['snd/say/PHX_s_px4.mp3',1550,'Я это в чат выложу!'],
+'PHX.s.px5':['snd/say/PHX_s_px5.mp3',1550,'Мы вообще не знакомы!'],
+'PHX.s.px6':['snd/say/PHX_s_px6.mp3',2940,'Мне плохо, отпустите домой!'],
+'PHX.s.px7':['snd/say/PHX_s_px7.mp3',4780,'У меня справка есть!'],
+'PHX.s.px8':['snd/say/PHX_s_px8.mp3',730,'Ура, линейка срывается!'],
+'PHX.s.px9':['snd/say/PHX_s_px9.mp3',1110,'Голубь, ты наш герой!'],
+'PHX.sh.px0':['snd/say/PHX_sh_px0.mp3',1770,'Мой белый верх!'],
+'PHX.sh.px1':['snd/say/PHX_sh_px1.mp3',1730,'Меня заставят стирать!'],
+'PHX.sh.px2':['snd/say/PHX_sh_px2.mp3',1730,'Это не я, это голубь!'],
+'PHX.sh.px3':['snd/say/PHX_sh_px3.mp3',1830,'Фу, мне на бант!'],
+'PHX.sh.px4':['snd/say/PHX_sh_px4.mp3',1550,'Скажу, что собака съела!'],
+'PHX.sh.px5':['snd/say/PHX_sh_px5.mp3',2060,'Теперь отменят линейку!'],
+'PHX2.s.px0':['snd/say/PHX2_s_px0.mp3',1810,'Это не я кидал мел!'],
+'PHX2.s.px1':['snd/say/PHX2_s_px1.mp3',1030,'Можно я выйду?!'],
+'PHX2.s.px10':['snd/say/PHX2_s_px10.mp3',1670,'Меня Витька толкнул!'],
+'PHX2.s.px11':['snd/say/PHX2_s_px11.mp3',2000,'Я не виноват, оно само!'],
+'PHX2.s.px12':['snd/say/PHX2_s_px12.mp3',1700,'Лучше голубь, чем алгебра!'],
+'PHX2.s.px13':['snd/say/PHX2_s_px13.mp3',1070,'А где мой портфель?!'],
+'PHX2.s.px14':['snd/say/PHX2_s_px14.mp3',1980,'Давайте скажем, что так и было!'],
+'PHX2.s.px15':['snd/say/PHX2_s_px15.mp3',1610,'Директор, это не мы!'],
+'PHX2.s.px16':['snd/say/PHX2_s_px16.mp3',2530,'Я вам всё прощаю, только отпустите!'],
+'PHX2.s.px17':['snd/say/PHX2_s_px17.mp3',1990,'Ура, сегодня без уроков!'],
+'PHX2.s.px18':['snd/say/PHX2_s_px18.mp3',1950,'Всем стоять, я снимаю!'],
+'PHX2.s.px19':['snd/say/PHX2_s_px19.mp3',1660,'Можно мне тоже полетать?!'],
+'PHX2.s.px2':['snd/say/PHX2_s_px2.mp3',1710,'У нас сегодня сокращённый день?!'],
+'PHX2.s.px20':['snd/say/PHX2_s_px20.mp3',1490,'А когда мороженое?!'],
+'PHX2.s.px21':['snd/say/PHX2_s_px21.mp3',2010,'Только бы не заставили читать стих!'],
+'PHX2.s.px22':['snd/say/PHX2_s_px22.mp3',1420,'Передайте записку Ленке!'],
+'PHX2.s.px23':['snd/say/PHX2_s_px23.mp3',1750,'Вот это начало года!'],
+'PHX2.s.px24':['snd/say/PHX2_s_px24.mp3',1790,'Жаль, что нельзя так каждый год!'],
+'PHX2.s.px3':['snd/say/PHX2_s_px3.mp3',1330,'А контрольной не будет?!'],
+'PHX2.s.px4':['snd/say/PHX2_s_px4.mp3',1780,'Я забыл дневник дома!'],
+'PHX2.s.px5':['snd/say/PHX2_s_px5.mp3',1660,'Нас вообще кормить будут?!'],
+'PHX2.s.px6':['snd/say/PHX2_s_px6.mp3',2830,'Ну вот, опять линейка затянулась!'],
+'PHX2.s.px7':['snd/say/PHX2_s_px7.mp3',2100,'Хочу домой, играть!'],
+'PHX2.s.px8':['snd/say/PHX2_s_px8.mp3',1790,'Давайте сбежим, пока не видят!'],
+'PHX2.s.px9':['snd/say/PHX2_s_px9.mp3',2010,'Голубь, давай вместе в столовую!'],
+'PHX2.sh.px0':['snd/say/PHX2_sh_px0.mp3',1710,'Фу, это на бант попало!'],
+'PHX2.sh.px1':['snd/say/PHX2_sh_px1.mp3',1080,'Теперь не отстираю!'],
+'PHX2.sh.px10':['snd/say/PHX2_sh_px10.mp3',2280,'Класс, теперь можно уйти!'],
+'PHX2.sh.px11':['snd/say/PHX2_sh_px11.mp3',2170,'Голубь, ты предатель!'],
+'PHX2.sh.px12':['snd/say/PHX2_sh_px12.mp3',2030,'Зато запомнится на всю жизнь!'],
+'PHX2.sh.px13':['snd/say/PHX2_sh_px13.mp3',1940,'Я теперь самый заметный!'],
+'PHX2.sh.px14':['snd/say/PHX2_sh_px14.mp3',1910,'Это что, награда?!'],
+'PHX2.sh.px15':['snd/say/PHX2_sh_px15.mp3',1970,'Ну спасибо за внимание!'],
+'PHX2.sh.px16':['snd/say/PHX2_sh_px16.mp3',1870,'Моя гордость пострадала!'],
+'PHX2.sh.px17':['snd/say/PHX2_sh_px17.mp3',1490,'Пошёл оттираться!'],
+'PHX2.sh.px18':['snd/say/PHX2_sh_px18.mp3',1500,'Хоть не на галстук!'],
+'PHX2.sh.px19':['snd/say/PHX2_sh_px19.mp3',1570,'Моя школьная форма!'],
+'PHX2.sh.px2':['snd/say/PHX2_sh_px2.mp3',1680,'Эй, это вообще-то форма!'],
+'PHX2.sh.px20':['snd/say/PHX2_sh_px20.mp3',1570,'Это знак, пора домой!'],
+'PHX2.sh.px3':['snd/say/PHX2_sh_px3.mp3',2010,'Меня теперь домой не пустят!'],
+'PHX2.sh.px4':['snd/say/PHX2_sh_px4.mp3',1410,'Скажу, что сам упал!'],
+'PHX2.sh.px5':['snd/say/PHX2_sh_px5.mp3',1770,'Это новая рубашка была!'],
+'PHX2.sh.px6':['snd/say/PHX2_sh_px6.mp3',1410,'Меня все заметили!'],
+'PHX2.sh.px7':['snd/say/PHX2_sh_px7.mp3',1880,'Мама точно устроит допрос!'],
+'PHX2.sh.px8':['snd/say/PHX2_sh_px8.mp3',1100,'Я пойду умоюсь!'],
+'PHX2.sh.px9':['snd/say/PHX2_sh_px9.mp3',1580,'Хорошо хоть не на дневник!'],
 'PHX3.o.zo0':['snd/say/PHX3_o_zo0.mp3',2290,'Граждане, не толпимся!'],
 'PHX3.o.zo1':['snd/say/PHX3_o_zo1.mp3',1860,'Проход закрыт, назад!'],
 'PHX3.o.zo2':['snd/say/PHX3_o_zo2.mp3',1810,'Территория охраняется!'],
@@ -225,6 +288,7 @@ const VOXC={
 'g':{n:['PHX.g.px0','PHX.g.px1','PHX.g.px2','PHX.g.px3','PHX.g.px4','PHX.g.px5','PHX.g.px6','PHX.g.px7','PHX.g.px8','PHX.g.px9','PH.g.ph0','PH.g.ph1','PH.g.ph10','PH.g.ph11','PH.g.ph12','PH.g.ph13','PH.g.ph2','PH.g.ph3','PH.g.ph4','PH.g.ph5','PH.g.ph6','PH.g.ph7','PH.g.ph8','PH.g.ph9'],h:['PHX.gh.px0','PHX.gh.px1','PHX.gh.px2','PHX.gh.px3','PHX.gh.px4','PHX.gh.px5','PHX.gh.px6','PHX.gh.px7','PH.gh.ph0','PH.gh.ph1','PH.gh.ph2','PH.gh.ph3','PH.gh.ph4','PH.gh.ph5','PH.gh.ph6','PH.gh.ph7']},
 'm':{n:['VOX.m2.0_0','VOX.m2.0_1','VOX.m2.0_2','VOX.m2.0_3','VOX.m2.0_4','VOX.m2.0_5','VOX.m2.0_6','VOX.m2.1_0','VOX.m2.1_1','VOX.m2.1_2','VOX.m2.1_3','VOX.m2.1_4','VOX.m2.1_5','VOX.m2.1_6','VOX.m2.2_0','VOX.m2.2_1','VOX.m2.2_2','VOX.m2.2_3','VOX.m3.0_0','VOX.m3.0_1','VOX.m3.0_2','VOX.m3.0_3','VOX.m3.0_4','VOX.m3.0_5','VOX.m3.0_6','VOX.m3.1_0','VOX.m3.1_1','VOX.m3.1_2','VOX.m3.1_3','VOX.m3.1_4','VOX.m3.1_5','VOX.m3.1_6','VOX.m3.2_0','VOX.m3.2_1','VOX.m3.2_2','VOX.m3.2_3','PHX.m.px0','PHX.m.px1','PHX.m.px2','PH.m.ph0','PH.m.ph1','PH.m.ph10','PH.m.ph11','PH.m.ph12','PH.m.ph13','PH.m.ph14','PH.m.ph2','PH.m.ph3','PH.m.ph4','PH.m.ph5','PH.m.ph6','PH.m.ph7','PH.m.ph8','PH.m.ph9'],h:['VOX.m2.2_4','VOX.m2.2_5','VOX.m2.2_6','VOX.m2.3_0','VOX.m2.3_1','VOX.m2.3_2','VOX.m2.3_3','VOX.m2.3_4','VOX.m2.3_5','VOX.m2.3_6','VOX.m3.2_4','VOX.m3.2_5','VOX.m3.2_6','VOX.m3.3_0','VOX.m3.3_1','VOX.m3.3_2','VOX.m3.3_3','VOX.m3.3_4','VOX.m3.3_5','VOX.m3.3_6','PH.mh.ph0','PH.mh.ph1','PH.mh.ph2','PH.mh.ph3','PH.mh.ph4','PH.mh.ph5','PH.mh.ph6','PH.mh.ph7','PH.mh.ph8','PH.mh.ph9']},
 'o':{n:['PHX3.o.zo0','PHX3.o.zo1','PHX3.o.zo2','PHX3.o.zo3','PHX3.o.zo4','PHX3.o.zo5','PHX3.o.zo6','PHX3.o.zo7','PHX3.o.zo8','PHX3.o.zo9'],h:['PHX3.oh.zo0','PHX3.oh.zo1','PHX3.oh.zo2','PHX3.oh.zo3','PHX3.oh.zo4','PHX3.oh.zo5','PHX3.oh.zo6']},
+'s':{n:['PHX2.s.px0','PHX2.s.px1','PHX2.s.px2','PHX2.s.px3','PHX2.s.px4','PHX2.s.px5','PHX2.s.px6','PHX2.s.px7','PHX2.s.px8','PHX2.s.px9','PHX2.s.px10','PHX2.s.px11','PHX2.s.px12','PHX2.s.px13','PHX2.s.px14','PHX2.s.px15','PHX2.s.px16','PHX2.s.px17','PHX2.s.px18','PHX2.s.px19','PHX2.s.px20','PHX2.s.px21','PHX2.s.px22','PHX2.s.px23','PHX2.s.px24','PHX.s.px0','PHX.s.px1','PHX.s.px2','PHX.s.px3','PHX.s.px4','PHX.s.px5','PHX.s.px6','PHX.s.px7','PHX.s.px8','PHX.s.px9','PHX.s.px10'],h:['PHX2.sh.px0','PHX2.sh.px1','PHX2.sh.px2','PHX2.sh.px3','PHX2.sh.px4','PHX2.sh.px5','PHX2.sh.px6','PHX2.sh.px7','PHX2.sh.px8','PHX2.sh.px9','PHX2.sh.px10','PHX2.sh.px11','PHX2.sh.px12','PHX2.sh.px13','PHX2.sh.px14','PHX2.sh.px15','PHX2.sh.px16','PHX2.sh.px17','PHX2.sh.px18','PHX2.sh.px19','PHX2.sh.px20','PHX.sh.px0','PHX.sh.px1','PHX.sh.px2','PHX.sh.px3','PHX.sh.px4','PHX.sh.px5']},
 'z':{n:['PHX3.z.zo0','PHX3.z.zo1','PHX3.z.zo2','PHX3.z.zo3','PHX3.z.zo4','PHX3.z.zo5','PHX3.z.zo6','PHX3.z.zo7','PHX3.z.zo8','PHX3.z.zo9','PHX3.z.zo10','PHX3.z.zo11','PHX3.z.zo12','PHX3.z.zo13','PHX3.z.zo14'],h:['PHX3.zh.zo0','PHX3.zh.zo1','PHX3.zh.zo2','PHX3.zh.zo3','PHX3.zh.zo4','PHX3.zh.zo5','PHX3.zh.zo6','PHX3.zh.zo7']}};
 // голоса персонажей по тембрам (у прохожих их несколько, чтобы толпа звучала по-разному)
 const VOXP={
@@ -233,6 +297,7 @@ const VOXP={
 'g':{'m':{n:['PHX.g.px0','PHX.g.px1','PHX.g.px2','PHX.g.px3','PHX.g.px4','PHX.g.px5','PHX.g.px6','PHX.g.px7','PHX.g.px8','PHX.g.px9','PH.g.ph0','PH.g.ph1','PH.g.ph10','PH.g.ph11','PH.g.ph12','PH.g.ph13','PH.g.ph2','PH.g.ph3','PH.g.ph4','PH.g.ph5','PH.g.ph6','PH.g.ph7','PH.g.ph8','PH.g.ph9'],h:['PHX.gh.px0','PHX.gh.px1','PHX.gh.px2','PHX.gh.px3','PHX.gh.px4','PHX.gh.px5','PHX.gh.px6','PHX.gh.px7','PH.gh.ph0','PH.gh.ph1','PH.gh.ph2','PH.gh.ph3','PH.gh.ph4','PH.gh.ph5','PH.gh.ph6','PH.gh.ph7']}},
 'm':{'m':{n:['PHX.m.px0','PHX.m.px1','PHX.m.px2','PH.m.ph0','PH.m.ph1','PH.m.ph10','PH.m.ph11','PH.m.ph12','PH.m.ph13','PH.m.ph14','PH.m.ph2','PH.m.ph3','PH.m.ph4','PH.m.ph5','PH.m.ph6','PH.m.ph7','PH.m.ph8','PH.m.ph9'],h:['PH.mh.ph0','PH.mh.ph1','PH.mh.ph2','PH.mh.ph3','PH.mh.ph4','PH.mh.ph5','PH.mh.ph6','PH.mh.ph7','PH.mh.ph8','PH.mh.ph9']},'m2':{n:['VOX.m2.0_0','VOX.m2.0_1','VOX.m2.0_2','VOX.m2.0_3','VOX.m2.0_4','VOX.m2.0_5','VOX.m2.0_6','VOX.m2.1_0','VOX.m2.1_1','VOX.m2.1_2','VOX.m2.1_3','VOX.m2.1_4','VOX.m2.1_5','VOX.m2.1_6','VOX.m2.2_0','VOX.m2.2_1','VOX.m2.2_2','VOX.m2.2_3'],h:['VOX.m2.2_4','VOX.m2.2_5','VOX.m2.2_6','VOX.m2.3_0','VOX.m2.3_1','VOX.m2.3_2','VOX.m2.3_3','VOX.m2.3_4','VOX.m2.3_5','VOX.m2.3_6']},'m3':{n:['VOX.m3.0_0','VOX.m3.0_1','VOX.m3.0_2','VOX.m3.0_3','VOX.m3.0_4','VOX.m3.0_5','VOX.m3.0_6','VOX.m3.1_0','VOX.m3.1_1','VOX.m3.1_2','VOX.m3.1_3','VOX.m3.1_4','VOX.m3.1_5','VOX.m3.1_6','VOX.m3.2_0','VOX.m3.2_1','VOX.m3.2_2','VOX.m3.2_3'],h:['VOX.m3.2_4','VOX.m3.2_5','VOX.m3.2_6','VOX.m3.3_0','VOX.m3.3_1','VOX.m3.3_2','VOX.m3.3_3','VOX.m3.3_4','VOX.m3.3_5','VOX.m3.3_6']}},
 'o':{'m':{n:['PHX3.o.zo0','PHX3.o.zo1','PHX3.o.zo2','PHX3.o.zo3','PHX3.o.zo4','PHX3.o.zo5','PHX3.o.zo6','PHX3.o.zo7','PHX3.o.zo8','PHX3.o.zo9'],h:['PHX3.oh.zo0','PHX3.oh.zo1','PHX3.oh.zo2','PHX3.oh.zo3','PHX3.oh.zo4','PHX3.oh.zo5','PHX3.oh.zo6']}},
+'s':{'m':{n:['PHX2.s.px0','PHX2.s.px1','PHX2.s.px2','PHX2.s.px3','PHX2.s.px4','PHX2.s.px5','PHX2.s.px6','PHX2.s.px7','PHX2.s.px8','PHX2.s.px9','PHX2.s.px10','PHX2.s.px11','PHX2.s.px12','PHX2.s.px13','PHX2.s.px14','PHX2.s.px15','PHX2.s.px16','PHX2.s.px17','PHX2.s.px18','PHX2.s.px19','PHX2.s.px20','PHX2.s.px21','PHX2.s.px22','PHX2.s.px23','PHX2.s.px24','PHX.s.px0','PHX.s.px1','PHX.s.px2','PHX.s.px3','PHX.s.px4','PHX.s.px5','PHX.s.px6','PHX.s.px7','PHX.s.px8','PHX.s.px9','PHX.s.px10'],h:['PHX2.sh.px0','PHX2.sh.px1','PHX2.sh.px2','PHX2.sh.px3','PHX2.sh.px4','PHX2.sh.px5','PHX2.sh.px6','PHX2.sh.px7','PHX2.sh.px8','PHX2.sh.px9','PHX2.sh.px10','PHX2.sh.px11','PHX2.sh.px12','PHX2.sh.px13','PHX2.sh.px14','PHX2.sh.px15','PHX2.sh.px16','PHX2.sh.px17','PHX2.sh.px18','PHX2.sh.px19','PHX2.sh.px20','PHX.sh.px0','PHX.sh.px1','PHX.sh.px2','PHX.sh.px3','PHX.sh.px4','PHX.sh.px5']}},
 'z':{'m':{n:['PHX3.z.zo0','PHX3.z.zo1','PHX3.z.zo2','PHX3.z.zo3','PHX3.z.zo4','PHX3.z.zo5','PHX3.z.zo6','PHX3.z.zo7','PHX3.z.zo8','PHX3.z.zo9','PHX3.z.zo10','PHX3.z.zo11','PHX3.z.zo12','PHX3.z.zo13','PHX3.z.zo14'],h:['PHX3.zh.zo0','PHX3.zh.zo1','PHX3.zh.zo2','PHX3.zh.zo3','PHX3.zh.zo4','PHX3.zh.zo5','PHX3.zh.zo6','PHX3.zh.zo7']}}};
 
 // первый жест пользователя — разрешение браузера на звук + предзагрузка клипов
@@ -1170,7 +1235,7 @@ else{const g=c.g;g.rotation.x+=(0-g.rotation.x)*dt*6;me.x+=Math.sin(me.yaw)*me.s
 if(c.t>1.5){plane.visible=false;me.sp=14;me.vy=1;me.roll=0;cr=null;say(g,'Ах ты чорт окаянный!',1.7);setTimeout(()=>scene.remove(g),2800)}}}
 let sayCur=null,sayT=0;
 // Голос бабок: чуть выше и быстрее + лёгкий разброс — чтобы звучало по-старушечьи смешно.
-const isBab=id=>/^(?:PHX?\d?|VOX)\.(g|gh)\./.test(id),isFiz=id=>/^(?:PHX?\d?|VOX)\.(f|fh)\./.test(id),isLow=id=>/^VOX\.m2\./.test(id),isHigh=id=>/^VOX\.m3\./.test(id);
+const isBab=id=>/^(?:PHX?\d?|VOX)\.(g|gh)\./.test(id),isFiz=id=>/^(?:PHX?\d?|VOX)\.(f|fh)\./.test(id),isLow=id=>/^VOX\.m2\./.test(id),isHigh=id=>/^VOX\.m3\./.test(id),isKid=id=>/^PHX?\d?\.(s|sh)\./.test(id);
 function sayAudio(id,pt){
  try{
   if(muted||!voxOn)return 0;
@@ -1180,7 +1245,8 @@ function sayAudio(id,pt){
   if(sayCur){try{sayCur.pause();sayCur.currentTime=0}catch(_){}}
   const a=new Audio(e[0]);a.volume=.8;
   let rate=1;
-  if(isLow(id))rate=.92+R()*.04;        // второй прохожий — пониже и солиднее
+  if(isKid(id))rate=1.18+R()*.08;          // школьники — звонкие детские голоса
+  else if(isLow(id))rate=.92+R()*.04;        // второй прохожий — пониже и солиднее
   else if(isHigh(id))rate=1.12+R()*.05;  // третий — звонкий, почти визгливый
   else if(isFiz(id)){rate=.96+R()*.03;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}}
   else if(isBab(id)){rate=1.04+R()*.13;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}
