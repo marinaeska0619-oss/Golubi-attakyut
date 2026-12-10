@@ -89,6 +89,18 @@ const VOXS={
 'PHX.dh.px4':['snd/say/PHX_dh_px4.mp3',1940,'Голубя — на педсовет!'],
 'PHX.dh.px5':['snd/say/PHX_dh_px5.mp3',2150,'Это всё сквозняк, не волнуйтесь!'],
 'PHX.dh.px6':['snd/say/PHX_dh_px6.mp3',2280,'Сегодня без премии всем!'],
+'PHX.f.px0':['snd/say/PHX_f_px0.mp3',2260,'Пятьдесят приседаний, голубь!'],
+'PHX.f.px1':['snd/say/PHX_f_px1.mp3',1860,'Равняйсь! Смирно!'],
+'PHX.f.px2':['snd/say/PHX_f_px2.mp3',2070,'Свисток — и ты в штрафниках!'],
+'PHX.f.px3':['snd/say/PHX_f_px3.mp3',2190,'Я вас всех на кросс отправлю!'],
+'PHX.f.px4':['snd/say/PHX_f_px4.mp3',2030,'Без разминки не взлетают!'],
+'PHX.f.px5':['snd/say/PHX_f_px5.mp3',1520,'Где мой секундомер?!'],
+'PHX.f.px6':['snd/say/PHX_f_px6.mp3',2250,'Даже голуби сдают нормативы!'],
+'PHX.fh.px0':['snd/say/PHX_fh_px0.mp3',2150,'Мой спортивный костюм!'],
+'PHX.fh.px1':['snd/say/PHX_fh_px1.mp3',2620,'Кросс отменяется, всем мыться!'],
+'PHX.fh.px2':['snd/say/PHX_fh_px2.mp3',1820,'Это нарушение формы!'],
+'PHX.fh.px3':['snd/say/PHX_fh_px3.mp3',1460,'Свисток испачкал!'],
+'PHX.fh.px4':['snd/say/PHX_fh_px4.mp3',1720,'Голубь, на ковёр!'],
 'PHX.g.px0':['snd/say/PHX_g_px0.mp3',1920,'Ой, мамочки, лечу!'],
 'PHX.g.px1':['snd/say/PHX_g_px1.mp3',2328,'Я на рынок шла, ирод!'],
 'PHX.g.px2':['snd/say/PHX_g_px2.mp3',1320,'Скорую вызывайте!'],
@@ -153,6 +165,7 @@ const VOXS={
 // кто что говорит: персонаж -> обычные и «попал помётом» реплики
 const VOXC={
 'd':{n:['PHX.d.px0','PHX.d.px1','PHX.d.px2','PHX.d.px3','PHX.d.px4','PHX.d.px5','PHX.d.px6','PHX.d.px7'],h:['PHX.dh.px0','PHX.dh.px1','PHX.dh.px2','PHX.dh.px3','PHX.dh.px4','PHX.dh.px5','PHX.dh.px6']},
+'f':{n:['PHX.f.px0','PHX.f.px1','PHX.f.px2','PHX.f.px3','PHX.f.px4','PHX.f.px5','PHX.f.px6'],h:['PHX.fh.px0','PHX.fh.px1','PHX.fh.px2','PHX.fh.px3','PHX.fh.px4']},
 'g':{n:['PHX.g.px0','PHX.g.px1','PHX.g.px2','PHX.g.px3','PHX.g.px4','PHX.g.px5','PHX.g.px6','PHX.g.px7','PHX.g.px8','PHX.g.px9','PH.g.ph0','PH.g.ph1','PH.g.ph10','PH.g.ph11','PH.g.ph12','PH.g.ph13','PH.g.ph2','PH.g.ph3','PH.g.ph4','PH.g.ph5','PH.g.ph6','PH.g.ph7','PH.g.ph8','PH.g.ph9'],h:['PHX.gh.px0','PHX.gh.px1','PHX.gh.px2','PHX.gh.px3','PHX.gh.px4','PHX.gh.px5','PHX.gh.px6','PHX.gh.px7','PH.gh.ph0','PH.gh.ph1','PH.gh.ph2','PH.gh.ph3','PH.gh.ph4','PH.gh.ph5','PH.gh.ph6','PH.gh.ph7']},
 'm':{n:['PHX.m.px0','PHX.m.px1','PHX.m.px2','PH.m.ph0','PH.m.ph1','PH.m.ph10','PH.m.ph11','PH.m.ph12','PH.m.ph13','PH.m.ph14','PH.m.ph2','PH.m.ph3','PH.m.ph4','PH.m.ph5','PH.m.ph6','PH.m.ph7','PH.m.ph8','PH.m.ph9'],h:['PH.mh.ph0','PH.mh.ph1','PH.mh.ph2','PH.mh.ph3','PH.mh.ph4','PH.mh.ph5','PH.mh.ph6','PH.mh.ph7','PH.mh.ph8','PH.mh.ph9']},
 'o':{n:['PHX3.o.zo0','PHX3.o.zo1','PHX3.o.zo2','PHX3.o.zo3','PHX3.o.zo4','PHX3.o.zo5','PHX3.o.zo6','PHX3.o.zo7','PHX3.o.zo8','PHX3.o.zo9'],h:['PHX3.oh.zo0','PHX3.oh.zo1','PHX3.oh.zo2','PHX3.oh.zo3','PHX3.oh.zo4','PHX3.oh.zo5','PHX3.oh.zo6']},
@@ -1086,7 +1099,7 @@ else{const g=c.g;g.rotation.x+=(0-g.rotation.x)*dt*6;me.x+=Math.sin(me.yaw)*me.s
 if(c.t>1.5){plane.visible=false;me.sp=14;me.vy=1;me.roll=0;cr=null;say(g,'Ах ты чорт окаянный!',1.7);setTimeout(()=>scene.remove(g),2800)}}}
 let sayCur=null,sayT=0;
 // Голос бабок: чуть выше и быстрее + лёгкий разброс — чтобы звучало по-старушечьи смешно.
-const isBab=id=>/^PHX?\.g/.test(id);
+const isBab=id=>/^PHX?\d?\.(g|gh)\./.test(id),isFiz=id=>/^PHX?\d?\.(f|fh)\./.test(id);
 function sayAudio(id,pt){
  try{
   if(muted||!voxOn)return 0;
@@ -1096,7 +1109,8 @@ function sayAudio(id,pt){
   if(sayCur){try{sayCur.pause();sayCur.currentTime=0}catch(_){}}
   const a=new Audio(e[0]);a.volume=.8;
   let rate=1;
-  if(isBab(id)){rate=1.04+R()*.13;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}
+  if(isFiz(id)){rate=.96+R()*.03;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}}
+  else if(isBab(id)){rate=1.04+R()*.13;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}
    if(pt&&pt!==1)rate+=.06}
   else if(pt&&pt!==1)rate=cl(1+(1-pt)*.22,.85,1.25);
   a.playbackRate=rate;

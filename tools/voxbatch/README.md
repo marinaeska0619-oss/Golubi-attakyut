@@ -20,3 +20,12 @@
 - `node tools/voxbatch/gen_tables.js` — пересобрать таблицы `VOXS`/`VOXC` и вставить их в `game.js`.
 
 `vox_map.json` хранит карту уже нарезанных реплик; если он потерялся — `node tools/voxbatch/recover.js`.
+
+## Физрук
+
+`node tools/voxbatch/fizruk.js` → пачки `vox_batches_phy.json` (классы `f/fh`), озвучиваются отдельным,
+специально подобранным вредным и строгим голосом; `node tools/voxbatch/cutfizruk.js` → `vox_map_phy.json`
+(затем его содержимое переносится в `vox_map_staff.json`), дальше `gen_tables.js`.
+
+В игре голос физрука дополнительно звучит чуть ниже и ровнее обычного (`isFiz` в `game.js`), чтобы было
+ощущение крика на построении.

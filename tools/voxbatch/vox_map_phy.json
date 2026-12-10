@@ -1,0 +1,74 @@
+{
+ "PHX.f.px0": {
+  "file": "snd/say/PHX_f_px0.mp3",
+  "txt": "Пятьдесят приседаний, голубь!",
+  "v": "p",
+  "ms": 2260
+ },
+ "PHX.f.px1": {
+  "file": "snd/say/PHX_f_px1.mp3",
+  "txt": "Равняйсь! Смирно!",
+  "v": "p",
+  "ms": 1860
+ },
+ "PHX.f.px2": {
+  "file": "snd/say/PHX_f_px2.mp3",
+  "txt": "Свисток — и ты в штрафниках!",
+  "v": "p",
+  "ms": 2070
+ },
+ "PHX.f.px3": {
+  "file": "snd/say/PHX_f_px3.mp3",
+  "txt": "Я вас всех на кросс отправлю!",
+  "v": "p",
+  "ms": 2190
+ },
+ "PHX.f.px4": {
+  "file": "snd/say/PHX_f_px4.mp3",
+  "txt": "Без разминки не взлетают!",
+  "v": "p",
+  "ms": 2030
+ },
+ "PHX.f.px5": {
+  "file": "snd/say/PHX_f_px5.mp3",
+  "txt": "Где мой секундомер?!",
+  "v": "p",
+  "ms": 1520
+ },
+ "PHX.f.px6": {
+  "file": "snd/say/PHX_f_px6.mp3",
+  "txt": "Даже голуби сдают нормативы!",
+  "v": "p",
+  "ms": 2250
+ },
+ "PHX.fh.px0": {
+  "file": "snd/say/PHX_fh_px0.mp3",
+  "txt": "Мой спортивный костюм!",
+  "v": "p",
+  "ms": 2150
+ },
+ "PHX.fh.px1": {
+  "file": "snd/say/PHX_fh_px1.mp3",
+  "txt": "Кросс отменяется, всем мыться!",
+  "v": "p",
+  "ms": 2620
+ },
+ "PHX.fh.px2": {
+  "file": "snd/say/PHX_fh_px2.mp3",
+  "txt": "Это нарушение формы!",
+  "v": "p",
+  "ms": 1820
+ },
+ "PHX.fh.px3": {
+  "file": "snd/say/PHX_fh_px3.mp3",
+  "txt": "Свисток испачкал!",
+  "v": "p",
+  "ms": 1460
+ },
+ "PHX.fh.px4": {
+  "file": "snd/say/PHX_fh_px4.mp3",
+  "txt": "Голубь, на ковёр!",
+  "v": "p",
+  "ms": 1720
+ }
+}
