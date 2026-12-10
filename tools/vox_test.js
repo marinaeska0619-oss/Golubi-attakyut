@@ -114,7 +114,7 @@ api.run(`sayT=0;window.__played.length=0;lobby={h:{name:"T",skin:0}};net.id="h";
 for(let i=0;i<6;i++){T+=16.7;api.run('loop('+T+')')}
 api.run(`sayT=0;sayCur=null;window.__played.length=0;H.npcs[0].sT=-999;H.t=10;sayN(0,H.npcs[0],0);`);
 for(let i=0;i<5;i++){T+=16.7;api.run('loop('+T+')')}
-ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/snd\/say\/PH_/.test(s)),'NPC в игре говорит записанным голосом');
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/snd\/say\//.test(s)),'NPC в игре говорит записанным голосом');
 
 // сотрудники школы: текст в пузыре совпадает с записью
 api.run(`lobby={h:{name:"T",skin:0}};net.id="h";net.host=true;mode='school';startGame();`);
@@ -132,6 +132,26 @@ const staffCheck=JSON.parse(api.run(`
 `));
 ok(staffCheck.checked>=3,'сотрудники школы и физрук говорят записью ('+staffCheck.checked+' проверок)');
 ok(staffCheck.bad.length===0,'текст в пузыре совпадает со звуком');
+
+// у обычных прохожих несколько разных голосов
+api.run(`lobby={h:{name:"T",skin:0}};net.id="h";net.host=true;mode='yard';startGame();`);
+for(let i=0;i<5;i++){T+=16.7;api.run('loop('+T+')')}
+const timbres=JSON.parse(api.run(`JSON.stringify(Object.keys(VOXP.m))`));
+ok(timbres.length>=3,'у прохожих '+timbres.length+' разных тембра: '+timbres.join(', '));
+const dbg=api.run(`
+ (()=>{const seen={},rows=[];for(let i=0;i<H.npcs.length;i++){const n=H.npcs[i];
+  if(!n||n.g||n.cop)continue;n.sT=-999;H.t=3000+i;H.ev.length=0;sayN(i,n,i%3===0);
+  const e=H.ev.find(x=>x[0]==='say');rows.push([i,e?e[4]:null]);
+  if(!e||!e[4])continue;const id=e[4],vs=id.slice(0,5)==='VOX.m'?id.slice(4,6):'base';seen[vs]=1}
+  return JSON.stringify({seen:Object.keys(seen),rows:rows.slice(0,5)})})()
+`);
+const used=JSON.parse(dbg).seen;
+ok(used.length>=2,'в игре звучат разные голоса прохожих: '+used.join(', '));
+api.run(`sayT=0;window.__played.length=0;sayAudio('VOX.m2.0_0',1)`);
+const lowRate=JSON.parse(api.run(`JSON.stringify({r:sayCur.playbackRate})`)).r;
+api.run(`sayT=0;window.__played.length=0;sayAudio('VOX.m3.0_0',1)`);
+const highRate=JSON.parse(api.run(`JSON.stringify({r:sayCur.playbackRate})`)).r;
+ok(lowRate<1&&highRate>1,'тембры отличаются и по тону (низкий '+lowRate.toFixed(2)+'x, высокий '+highRate.toFixed(2)+'x)');
 
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);

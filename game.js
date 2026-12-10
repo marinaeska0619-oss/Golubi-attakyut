@@ -161,15 +161,79 @@ const VOXS={
 'PHX3.zh.zo4':['snd/say/PHX3_zh_zo4.mp3',1780,'Директор, вы это видели?!'],
 'PHX3.zh.zo5':['snd/say/PHX3_zh_zo5.mp3',2340,'Придётся вызывать родителей птицы!'],
 'PHX3.zh.zo6':['snd/say/PHX3_zh_zo6.mp3',2030,'Я только из химчистки!'],
-'PHX3.zh.zo7':['snd/say/PHX3_zh_zo7.mp3',2580,'Какой кошмар, прямо на линейке!']};
+'PHX3.zh.zo7':['snd/say/PHX3_zh_zo7.mp3',2580,'Какой кошмар, прямо на линейке!'],
+'VOX.m2.0_0':['snd/say/VOX_m2_0_0.mp3',1110,'Это розыгрыш, да?!'],
+'VOX.m2.0_1':['snd/say/VOX_m2_0_1.mp3',1210,'Только не лицо!'],
+'VOX.m2.0_2':['snd/say/VOX_m2_0_2.mp3',1290,'Я вообще мимо шёл!'],
+'VOX.m2.0_3':['snd/say/VOX_m2_0_3.mp3',1530,'Ты чё творишь, пернатый?!'],
+'VOX.m2.0_4':['snd/say/VOX_m2_0_4.mp3',1430,'Э, поставь на место!'],
+'VOX.m2.0_5':['snd/say/VOX_m2_0_5.mp3',1870,'Мне на созвон через пять минут!'],
+'VOX.m2.0_6':['snd/say/VOX_m2_0_6.mp3',1780,'Да что за день такой!'],
+'VOX.m2.1_0':['snd/say/VOX_m2_1_0.mp3',1830,'Я это в сторис выложу!'],
+'VOX.m2.1_1':['snd/say/VOX_m2_1_1.mp3',680,'Лечу?! Почему я лечу?!'],
+'VOX.m2.1_2':['snd/say/VOX_m2_1_2.mp3',1160,'Верните меня на землю!'],
+'VOX.m2.1_3':['snd/say/VOX_m2_1_3.mp3',1610,'Мама!'],
+'VOX.m2.1_4':['snd/say/VOX_m2_1_4.mp3',3180,'Я ж на работу опаздываю!'],
+'VOX.m2.1_5':['snd/say/VOX_m2_1_5.mp3',1040,'Это что за дела?!'],
+'VOX.m2.1_6':['snd/say/VOX_m2_1_6.mp3',1740,'Отпусти, пернатый!'],
+'VOX.m2.2_0':['snd/say/VOX_m2_2_0.mp3',1300,'Да ладно!'],
+'VOX.m2.2_1':['snd/say/VOX_m2_2_1.mp3',1810,'Это что, прямая трансляция?!'],
+'VOX.m2.2_2':['snd/say/VOX_m2_2_2.mp3',1720,'Я телефон дома забыл!'],
+'VOX.m2.2_3':['snd/say/VOX_m2_2_3.mp3',1740,'Птица, ты в своём уме?!'],
+'VOX.m2.2_4':['snd/say/VOX_m2_2_4.mp3',1970,'Фу, да что ж такое!'],
+'VOX.m2.2_5':['snd/say/VOX_m2_2_5.mp3',1340,'Рубашка новая!'],
+'VOX.m2.2_6':['snd/say/VOX_m2_2_6.mp3',1190,'Я в суд подам!'],
+'VOX.m2.3_0':['snd/say/VOX_m2_3_0.mp3',1920,'Опять голуби!'],
+'VOX.m2.3_1':['snd/say/VOX_m2_3_1.mp3',1890,'Я только из химчистки!'],
+'VOX.m2.3_2':['snd/say/VOX_m2_3_2.mp3',2170,'Это точно не к деньгам!'],
+'VOX.m2.3_3':['snd/say/VOX_m2_3_3.mp3',1930,'Вот это попадание!'],
+'VOX.m2.3_4':['snd/say/VOX_m2_3_4.mp3',1420,'Мой новый телефон!'],
+'VOX.m2.3_5':['snd/say/VOX_m2_3_5.mp3',1550,'Да чтоб тебя!'],
+'VOX.m2.3_6':['snd/say/VOX_m2_3_6.mp3',1570,'Где мои салфетки?!'],
+'VOX.m3.0_0':['snd/say/VOX_m3_0_0.mp3',1310,'Это розыгрыш, да?!'],
+'VOX.m3.0_1':['snd/say/VOX_m3_0_1.mp3',950,'Только не лицо!'],
+'VOX.m3.0_2':['snd/say/VOX_m3_0_2.mp3',1460,'Я вообще мимо шёл!'],
+'VOX.m3.0_3':['snd/say/VOX_m3_0_3.mp3',1570,'Ты чё творишь, пернатый?!'],
+'VOX.m3.0_4':['snd/say/VOX_m3_0_4.mp3',1450,'Э, поставь на место!'],
+'VOX.m3.0_5':['snd/say/VOX_m3_0_5.mp3',1820,'Мне на созвон через пять минут!'],
+'VOX.m3.0_6':['snd/say/VOX_m3_0_6.mp3',1650,'Да что за день такой!'],
+'VOX.m3.1_0':['snd/say/VOX_m3_1_0.mp3',1820,'Я это в сторис выложу!'],
+'VOX.m3.1_1':['snd/say/VOX_m3_1_1.mp3',690,'Лечу?! Почему я лечу?!'],
+'VOX.m3.1_2':['snd/say/VOX_m3_1_2.mp3',1300,'Верните меня на землю!'],
+'VOX.m3.1_3':['snd/say/VOX_m3_1_3.mp3',1450,'Мама!'],
+'VOX.m3.1_4':['snd/say/VOX_m3_1_4.mp3',1110,'Я ж на работу опаздываю!'],
+'VOX.m3.1_5':['snd/say/VOX_m3_1_5.mp3',2030,'Это что за дела?!'],
+'VOX.m3.1_6':['snd/say/VOX_m3_1_6.mp3',3640,'Отпусти, пернатый!'],
+'VOX.m3.2_0':['snd/say/VOX_m3_2_0.mp3',1050,'Да ладно!'],
+'VOX.m3.2_1':['snd/say/VOX_m3_2_1.mp3',1810,'Это что, прямая трансляция?!'],
+'VOX.m3.2_2':['snd/say/VOX_m3_2_2.mp3',1840,'Я телефон дома забыл!'],
+'VOX.m3.2_3':['snd/say/VOX_m3_2_3.mp3',1780,'Птица, ты в своём уме?!'],
+'VOX.m3.2_4':['snd/say/VOX_m3_2_4.mp3',1680,'Фу, да что ж такое!'],
+'VOX.m3.2_5':['snd/say/VOX_m3_2_5.mp3',1450,'Рубашка новая!'],
+'VOX.m3.2_6':['snd/say/VOX_m3_2_6.mp3',1250,'Я в суд подам!'],
+'VOX.m3.3_0':['snd/say/VOX_m3_3_0.mp3',1820,'Опять голуби!'],
+'VOX.m3.3_1':['snd/say/VOX_m3_3_1.mp3',1830,'Я только из химчистки!'],
+'VOX.m3.3_2':['snd/say/VOX_m3_3_2.mp3',1430,'Это точно не к деньгам!'],
+'VOX.m3.3_3':['snd/say/VOX_m3_3_3.mp3',1960,'Вот это попадание!'],
+'VOX.m3.3_4':['snd/say/VOX_m3_3_4.mp3',1540,'Мой новый телефон!'],
+'VOX.m3.3_5':['snd/say/VOX_m3_3_5.mp3',1310,'Да чтоб тебя!'],
+'VOX.m3.3_6':['snd/say/VOX_m3_3_6.mp3',1350,'Где мои салфетки?!']};
 // кто что говорит: персонаж -> обычные и «попал помётом» реплики
 const VOXC={
 'd':{n:['PHX.d.px0','PHX.d.px1','PHX.d.px2','PHX.d.px3','PHX.d.px4','PHX.d.px5','PHX.d.px6','PHX.d.px7'],h:['PHX.dh.px0','PHX.dh.px1','PHX.dh.px2','PHX.dh.px3','PHX.dh.px4','PHX.dh.px5','PHX.dh.px6']},
 'f':{n:['PHX.f.px0','PHX.f.px1','PHX.f.px2','PHX.f.px3','PHX.f.px4','PHX.f.px5','PHX.f.px6'],h:['PHX.fh.px0','PHX.fh.px1','PHX.fh.px2','PHX.fh.px3','PHX.fh.px4']},
 'g':{n:['PHX.g.px0','PHX.g.px1','PHX.g.px2','PHX.g.px3','PHX.g.px4','PHX.g.px5','PHX.g.px6','PHX.g.px7','PHX.g.px8','PHX.g.px9','PH.g.ph0','PH.g.ph1','PH.g.ph10','PH.g.ph11','PH.g.ph12','PH.g.ph13','PH.g.ph2','PH.g.ph3','PH.g.ph4','PH.g.ph5','PH.g.ph6','PH.g.ph7','PH.g.ph8','PH.g.ph9'],h:['PHX.gh.px0','PHX.gh.px1','PHX.gh.px2','PHX.gh.px3','PHX.gh.px4','PHX.gh.px5','PHX.gh.px6','PHX.gh.px7','PH.gh.ph0','PH.gh.ph1','PH.gh.ph2','PH.gh.ph3','PH.gh.ph4','PH.gh.ph5','PH.gh.ph6','PH.gh.ph7']},
-'m':{n:['PHX.m.px0','PHX.m.px1','PHX.m.px2','PH.m.ph0','PH.m.ph1','PH.m.ph10','PH.m.ph11','PH.m.ph12','PH.m.ph13','PH.m.ph14','PH.m.ph2','PH.m.ph3','PH.m.ph4','PH.m.ph5','PH.m.ph6','PH.m.ph7','PH.m.ph8','PH.m.ph9'],h:['PH.mh.ph0','PH.mh.ph1','PH.mh.ph2','PH.mh.ph3','PH.mh.ph4','PH.mh.ph5','PH.mh.ph6','PH.mh.ph7','PH.mh.ph8','PH.mh.ph9']},
+'m':{n:['VOX.m2.0_0','VOX.m2.0_1','VOX.m2.0_2','VOX.m2.0_3','VOX.m2.0_4','VOX.m2.0_5','VOX.m2.0_6','VOX.m2.1_0','VOX.m2.1_1','VOX.m2.1_2','VOX.m2.1_3','VOX.m2.1_4','VOX.m2.1_5','VOX.m2.1_6','VOX.m2.2_0','VOX.m2.2_1','VOX.m2.2_2','VOX.m2.2_3','VOX.m3.0_0','VOX.m3.0_1','VOX.m3.0_2','VOX.m3.0_3','VOX.m3.0_4','VOX.m3.0_5','VOX.m3.0_6','VOX.m3.1_0','VOX.m3.1_1','VOX.m3.1_2','VOX.m3.1_3','VOX.m3.1_4','VOX.m3.1_5','VOX.m3.1_6','VOX.m3.2_0','VOX.m3.2_1','VOX.m3.2_2','VOX.m3.2_3','PHX.m.px0','PHX.m.px1','PHX.m.px2','PH.m.ph0','PH.m.ph1','PH.m.ph10','PH.m.ph11','PH.m.ph12','PH.m.ph13','PH.m.ph14','PH.m.ph2','PH.m.ph3','PH.m.ph4','PH.m.ph5','PH.m.ph6','PH.m.ph7','PH.m.ph8','PH.m.ph9'],h:['VOX.m2.2_4','VOX.m2.2_5','VOX.m2.2_6','VOX.m2.3_0','VOX.m2.3_1','VOX.m2.3_2','VOX.m2.3_3','VOX.m2.3_4','VOX.m2.3_5','VOX.m2.3_6','VOX.m3.2_4','VOX.m3.2_5','VOX.m3.2_6','VOX.m3.3_0','VOX.m3.3_1','VOX.m3.3_2','VOX.m3.3_3','VOX.m3.3_4','VOX.m3.3_5','VOX.m3.3_6','PH.mh.ph0','PH.mh.ph1','PH.mh.ph2','PH.mh.ph3','PH.mh.ph4','PH.mh.ph5','PH.mh.ph6','PH.mh.ph7','PH.mh.ph8','PH.mh.ph9']},
 'o':{n:['PHX3.o.zo0','PHX3.o.zo1','PHX3.o.zo2','PHX3.o.zo3','PHX3.o.zo4','PHX3.o.zo5','PHX3.o.zo6','PHX3.o.zo7','PHX3.o.zo8','PHX3.o.zo9'],h:['PHX3.oh.zo0','PHX3.oh.zo1','PHX3.oh.zo2','PHX3.oh.zo3','PHX3.oh.zo4','PHX3.oh.zo5','PHX3.oh.zo6']},
 'z':{n:['PHX3.z.zo0','PHX3.z.zo1','PHX3.z.zo2','PHX3.z.zo3','PHX3.z.zo4','PHX3.z.zo5','PHX3.z.zo6','PHX3.z.zo7','PHX3.z.zo8','PHX3.z.zo9','PHX3.z.zo10','PHX3.z.zo11','PHX3.z.zo12','PHX3.z.zo13','PHX3.z.zo14'],h:['PHX3.zh.zo0','PHX3.zh.zo1','PHX3.zh.zo2','PHX3.zh.zo3','PHX3.zh.zo4','PHX3.zh.zo5','PHX3.zh.zo6','PHX3.zh.zo7']}};
+// голоса персонажей по тембрам (у прохожих их несколько, чтобы толпа звучала по-разному)
+const VOXP={
+'d':{'m':{n:['PHX.d.px0','PHX.d.px1','PHX.d.px2','PHX.d.px3','PHX.d.px4','PHX.d.px5','PHX.d.px6','PHX.d.px7'],h:['PHX.dh.px0','PHX.dh.px1','PHX.dh.px2','PHX.dh.px3','PHX.dh.px4','PHX.dh.px5','PHX.dh.px6']}},
+'f':{'m':{n:['PHX.f.px0','PHX.f.px1','PHX.f.px2','PHX.f.px3','PHX.f.px4','PHX.f.px5','PHX.f.px6'],h:['PHX.fh.px0','PHX.fh.px1','PHX.fh.px2','PHX.fh.px3','PHX.fh.px4']}},
+'g':{'m':{n:['PHX.g.px0','PHX.g.px1','PHX.g.px2','PHX.g.px3','PHX.g.px4','PHX.g.px5','PHX.g.px6','PHX.g.px7','PHX.g.px8','PHX.g.px9','PH.g.ph0','PH.g.ph1','PH.g.ph10','PH.g.ph11','PH.g.ph12','PH.g.ph13','PH.g.ph2','PH.g.ph3','PH.g.ph4','PH.g.ph5','PH.g.ph6','PH.g.ph7','PH.g.ph8','PH.g.ph9'],h:['PHX.gh.px0','PHX.gh.px1','PHX.gh.px2','PHX.gh.px3','PHX.gh.px4','PHX.gh.px5','PHX.gh.px6','PHX.gh.px7','PH.gh.ph0','PH.gh.ph1','PH.gh.ph2','PH.gh.ph3','PH.gh.ph4','PH.gh.ph5','PH.gh.ph6','PH.gh.ph7']}},
+'m':{'m':{n:['PHX.m.px0','PHX.m.px1','PHX.m.px2','PH.m.ph0','PH.m.ph1','PH.m.ph10','PH.m.ph11','PH.m.ph12','PH.m.ph13','PH.m.ph14','PH.m.ph2','PH.m.ph3','PH.m.ph4','PH.m.ph5','PH.m.ph6','PH.m.ph7','PH.m.ph8','PH.m.ph9'],h:['PH.mh.ph0','PH.mh.ph1','PH.mh.ph2','PH.mh.ph3','PH.mh.ph4','PH.mh.ph5','PH.mh.ph6','PH.mh.ph7','PH.mh.ph8','PH.mh.ph9']},'m2':{n:['VOX.m2.0_0','VOX.m2.0_1','VOX.m2.0_2','VOX.m2.0_3','VOX.m2.0_4','VOX.m2.0_5','VOX.m2.0_6','VOX.m2.1_0','VOX.m2.1_1','VOX.m2.1_2','VOX.m2.1_3','VOX.m2.1_4','VOX.m2.1_5','VOX.m2.1_6','VOX.m2.2_0','VOX.m2.2_1','VOX.m2.2_2','VOX.m2.2_3'],h:['VOX.m2.2_4','VOX.m2.2_5','VOX.m2.2_6','VOX.m2.3_0','VOX.m2.3_1','VOX.m2.3_2','VOX.m2.3_3','VOX.m2.3_4','VOX.m2.3_5','VOX.m2.3_6']},'m3':{n:['VOX.m3.0_0','VOX.m3.0_1','VOX.m3.0_2','VOX.m3.0_3','VOX.m3.0_4','VOX.m3.0_5','VOX.m3.0_6','VOX.m3.1_0','VOX.m3.1_1','VOX.m3.1_2','VOX.m3.1_3','VOX.m3.1_4','VOX.m3.1_5','VOX.m3.1_6','VOX.m3.2_0','VOX.m3.2_1','VOX.m3.2_2','VOX.m3.2_3'],h:['VOX.m3.2_4','VOX.m3.2_5','VOX.m3.2_6','VOX.m3.3_0','VOX.m3.3_1','VOX.m3.3_2','VOX.m3.3_3','VOX.m3.3_4','VOX.m3.3_5','VOX.m3.3_6']}},
+'o':{'m':{n:['PHX3.o.zo0','PHX3.o.zo1','PHX3.o.zo2','PHX3.o.zo3','PHX3.o.zo4','PHX3.o.zo5','PHX3.o.zo6','PHX3.o.zo7','PHX3.o.zo8','PHX3.o.zo9'],h:['PHX3.oh.zo0','PHX3.oh.zo1','PHX3.oh.zo2','PHX3.oh.zo3','PHX3.oh.zo4','PHX3.oh.zo5','PHX3.oh.zo6']}},
+'z':{'m':{n:['PHX3.z.zo0','PHX3.z.zo1','PHX3.z.zo2','PHX3.z.zo3','PHX3.z.zo4','PHX3.z.zo5','PHX3.z.zo6','PHX3.z.zo7','PHX3.z.zo8','PHX3.z.zo9','PHX3.z.zo10','PHX3.z.zo11','PHX3.z.zo12','PHX3.z.zo13','PHX3.z.zo14'],h:['PHX3.zh.zo0','PHX3.zh.zo1','PHX3.zh.zo2','PHX3.zh.zo3','PHX3.zh.zo4','PHX3.zh.zo5','PHX3.zh.zo6','PHX3.zh.zo7']}}};
 
 // первый жест пользователя — разрешение браузера на звук + предзагрузка клипов
 try{const kick=()=>{voxInit();document.removeEventListener('pointerdown',kick);document.removeEventListener('keydown',kick)};
@@ -881,10 +945,14 @@ function manWire(){
 }
 // ---- street map ----
 function street(){const cB=['#c9b89a','#b9c3c9','#d6c9a8','#c0b0a0','#cdb8a0','#a9b4bd'],seg=[[-105,-76,22],[-64,-41,26],[-29,-12,18],[12,29,24],[41,64,20],[76,105,28]];seg.forEach((q,i)=>{for(const s of[-1,1]){const h=q[2]+(s>0?2:-2)*(i%2?1:-1);block(14,h,q[1]-q[0],s*52,(q[0]+q[1])/2,cB[(i+(s>0?3:0))%6]);for(let y=4;y<h-2;y+=4)for(let z=q[0]+4;z<=q[1]-4;z+=8){box(1.4,.15,2.6,0x777777,s*44.4,y,z);box(.05,.9,2.6,0x444444,s*43.8,y+.5,z)}}});for(const s of[-1,1]){block(14,26,93,s*100,-58.5,'#b8a690');block(14,26,93,s*100,58.5,'#a9b4bd');block(12,20,24,s*112,0,'#9a8f80')}block(214,24,12,0,-108,'#d6c9a8');block(214,20,12,0,108,'#c0b0a0');
-box(20,.08,220,0x30363b,0,.04,0);for(const s of[-1,1]){box(16,.14,220,0x9d9d97,s*18.5,.07,0);box(.5,.24,220,0xc8c8c0,s*10.2,.12,0);box(.15,.02,220,0xffffff,s*9,.09,0);box(18,.03,220,0x5a8a4a,s*36,.03,0)}
+box(20,.08,220,0x30363b,0,.04,0);
+// БАГ: тротуары и газоны продольной улицы рисовались сплошной полосой 220 м — насквозь через
+// поперечную дорогу. На перекрёстке машины ехали прямо по тротуару (и утопали в нём).
+// Теперь полосы разбиты на два отрезка, а перекрёсток остаётся чистым асфальтом.
+for(const s of[-1,1])for(const zc of[-64.5,64.5]){const L=103;box(16,.14,L,0x9d9d97,s*18.5,.07,zc);box(.5,.24,L,0xc8c8c0,s*10.2,.12,zc);box(.15,.02,L,0xffffff,s*9,.09,zc);box(18,.03,L,0x5a8a4a,s*36,.03,zc)}
 for(let z=-102;z<102;z+=6)box(.25,.02,3,0xffe14a,0,.09,z);for(let x=-8;x<=8;x+=2)box(1,.02,4,0xffffff,x,.09,14);
-for(const s of[-1,1]){for(let z=-100;z<=100;z+=25){cyl(.12,6,0x333333,s*11.5,3.1,z);box(1.6,.12,.12,0x333333,s*10.8,6.1,z);box(.5,.2,.5,0xffee99,s*10,6,z)}
-for(let z=-80;z<=80;z+=20){if(z===0)continue;cyl(.3,3,0x6b4a2a,s*15,1.6,z);SP(world,0x2e8b3a,s*15,4.4,z,2.1)}
+for(const s of[-1,1]){for(let z=-100;z<=100;z+=25){if(Math.abs(z)<12)continue;cyl(.12,6,0x333333,s*11.5,3.1,z);box(1.6,.12,.12,0x333333,s*10.8,6.1,z);box(.5,.2,.5,0xffee99,s*10,6,z)}
+for(let z=-80;z<=80;z+=20){if(Math.abs(z)<14)continue;cyl(.3,3,0x6b4a2a,s*15,1.6,z);SP(world,0x2e8b3a,s*15,4.4,z,2.1)}
 for(const z of[-70,-30,30,65]){box(.8,.1,2.2,0x8b5a2b,s*22,.6,z);box(.15,.7,2.2,0x6b4a2a,s*22+s*.4,1,z);box(.1,.5,.1,0x333333,s*22,.3,z-.9);box(.1,.5,.1,0x333333,s*22,.3,z+.9);cyl(.35,.9,0x2f5f4f,s*22,.6,z+2)}
 for(const z of[-95,-88,-55,-48,-22,22,48,55,88,95]){box(.4,3,2.2,0x553322,s*44.6,1.6,z);box(1,.25,5,s>0?0xaa3333:0x3366aa,s*44.3,3.7,z)}}
 box(4,.15,2,0x2255aa,20,3.2,-30);for(const x of[18.2,21.8])for(const z of[-30.9,-29.1])cyl(.08,3,0x888888,x,1.6,z);box(4,2,.05,0x99ccdd,20,1.8,-30.95);box(3,.1,.6,0x8b5a2b,20,.6,-30.5);cyl(.06,3,0x666666,22.6,1.6,-28);box(.8,.8,.1,0x2255aa,22.6,3.1,-28);
@@ -977,9 +1045,12 @@ loseLine=t=>{for(const k in LOSEP)if(k&&t.includes(k))return pickP(LOSEP[k]);ret
 endLine=s=>s.m==='hide'&&!(s.win&&s.win.includes('ГОЛУБИ'))?pickP(LOSEP['']):pickP(WINP);
 function sayN(i,n,hit){const h=H;if(h.t-(n.sT===undefined?-9:n.sT)<4)return;n.sT=h.t;
  const t=n.g?'g':n.cop?'c':mode==='school'?(n.sp===1?'d':n.sp===3?'z':n.sp===4?'o':i===0?'f':'s'):'m',
-  P={g:1.7,f:.7,s:1.4,d:.6,x:1.5,c:.8,z:1.3,o:.75},pc=VOXC[t],ids=pc?(hit&&pc.h.length?pc.h:pc.n):null;let vid=null;
+  // у каждого прохожего свой тембр — толпа звучит по-разному
+  voices=t==='m'?Object.keys(VOXP.m||{}):null,vk=voices&&voices.length?voices[((i*7919+1237)>>>0)%voices.length]:null;
+ let ids=null;
+  P={g:1.7,f:.7,s:1.4,d:.6,x:1.5,c:.8,z:1.3,o:.75};let vid=null;
  // текст пузыря берём из той же записи, что и голос — иначе на экране одна фраза, а в звуке другая
- if(ids&&ids.length){vid=ids[R()*ids.length|0];ev('say',i,VOXS[vid][2]||pickBag(t+(hit?'h':''),PH[t+(hit?'h':'')]),P[t]||.9,vid)}
+ if(vk&&VOXP.m[vk]){const g=VOXP.m[vk];ids=(hit&&g.h.length?g.h:g.n)}else{const pp=VOXC[t];ids=pp?(hit&&pp.h.length?pp.h:pp.n):null}if(ids&&ids.length){vid=ids[R()*ids.length|0];ev('say',i,VOXS[vid][2]||pickBag(t+(hit?'h':''),PH[t+(hit?'h':'')]),P[t]||.9,vid)}
  else ev('say',i,pickBag(t+(hit?'h':''),PH[t+(hit?'h':'')]),P[t]||.9,null)}
 function hurt(p,a,t){p.stam-=a;p.hp-=a;ev('m',p.id,t);ev('snd','splat');if(p.stam<=0)release(p);if(p.hp<=0){p.hp=0;p.dead=2;p.rs=0;release(p);H.score=Math.max(0,H.score-200);p.sc=Math.max(0,p.sc-200);ev('m','*',p.name+' сбит! -200')}}
 const ev=(...a)=>H.ev.push(a);
@@ -1099,7 +1170,7 @@ else{const g=c.g;g.rotation.x+=(0-g.rotation.x)*dt*6;me.x+=Math.sin(me.yaw)*me.s
 if(c.t>1.5){plane.visible=false;me.sp=14;me.vy=1;me.roll=0;cr=null;say(g,'Ах ты чорт окаянный!',1.7);setTimeout(()=>scene.remove(g),2800)}}}
 let sayCur=null,sayT=0;
 // Голос бабок: чуть выше и быстрее + лёгкий разброс — чтобы звучало по-старушечьи смешно.
-const isBab=id=>/^PHX?\d?\.(g|gh)\./.test(id),isFiz=id=>/^PHX?\d?\.(f|fh)\./.test(id);
+const isBab=id=>/^(?:PHX?\d?|VOX)\.(g|gh)\./.test(id),isFiz=id=>/^(?:PHX?\d?|VOX)\.(f|fh)\./.test(id),isLow=id=>/^VOX\.m2\./.test(id),isHigh=id=>/^VOX\.m3\./.test(id);
 function sayAudio(id,pt){
  try{
   if(muted||!voxOn)return 0;
@@ -1109,7 +1180,9 @@ function sayAudio(id,pt){
   if(sayCur){try{sayCur.pause();sayCur.currentTime=0}catch(_){}}
   const a=new Audio(e[0]);a.volume=.8;
   let rate=1;
-  if(isFiz(id)){rate=.96+R()*.03;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}}
+  if(isLow(id))rate=.92+R()*.04;        // второй прохожий — пониже и солиднее
+  else if(isHigh(id))rate=1.12+R()*.05;  // третий — звонкий, почти визгливый
+  else if(isFiz(id)){rate=.96+R()*.03;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}}
   else if(isBab(id)){rate=1.04+R()*.13;try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(_){}
    if(pt&&pt!==1)rate+=.06}
   else if(pt&&pt!==1)rate=cl(1+(1-pt)*.22,.85,1.25);
@@ -1127,9 +1200,9 @@ if(!dm)try{if(!muted&&window.speechSynthesis&&performance.now()>speechT){speechT
 function npcExtra(g,d,i){box(.2,.9,.2,0xf0c8a0,-.48,1.2,0,g);box(.2,.9,.2,0xf0c8a0,.48,1.2,0,g);if(d[5]){box(.56,.18,.56,[0xcc3366,0x3366cc,0x9933aa][i%3],0,2.3,0,g);box(.8,.6,.55,0x6a4a7a,0,.5,0,g);box(.3,.35,.15,0x8b5a2b,.65,.7,.2,g);box(.08,1.2,.08,0x553311,-.7,.6,.3,g);g.scale.setScalar(.92)}else box(.52,.15,.52,[0x222222,0x6b3a1a,0xd8b04a][i%3],0,2.3,0,g)}
 function deco(m){const W=world,S1=SM(m)?1.8:1;{const cg=new THREE.SphereGeometry(1,8,6),cm=new THREE.MeshBasicMaterial({color:0xffffff});for(let i=0;i<7;i++){const x=(R()-.5)*300,y=70+R()*25,z=(R()-.5)*300;for(let j=0;j<4;j++){const r=5+R()*3,s=new THREE.Mesh(cg,cm);s.scale.set(r,r*.5,r);s.position.set(x+j*6-9,y+R()*2,z+R()*4);W.add(s)}}}
 if(m==='duel'){for(const s of[-1,1])for(let j=0;j<4;j++)box(1.2,.8,.6,0x889,s*32+(j-1.5)*4,40.4,-11.6);return}
-const tree=(x,z)=>{cyl(.35,3.4,0x6b4a2a,x,1.7,z);for(const q of[[0,4.2,0,2.2,0x2e8b3a],[.9,5.1,.4,1.6,0x3aa046],[-.8,5,-.5,1.5,0x2a7a32],[0,6.2,0,1.3,0x44b050]]){const k=q[3]+'|'+LM(q[4]).id;(TREE_CR[k]||(TREE_CR[k]={g:GEO('t',()=>new THREE.IcosahedronGeometry(1,1)),m:LM(q[4]),s:q[3],l:[]})).l.push([x+q[0],q[1],z+q[2],1])}};[[-22,-22],[22,-22],[-22,22],[22,22],[-24,0],[24,2],[-8,-24],[9,25]].forEach(a=>tree(a[0]*S1,a[1]*S1));
+const tree=(x,z)=>{cyl(.35,3.4,0x6b4a2a,x,1.7,z);for(const q of[[0,4.2,0,2.2,0x2e8b3a],[.9,5.1,.4,1.6,0x3aa046],[-.8,5,-.5,1.5,0x2a7a32],[0,6.2,0,1.3,0x44b050]]){const k=q[3]+'|'+LM(q[4]).id;(TREE_CR[k]||(TREE_CR[k]={g:GEO('t',()=>new THREE.IcosahedronGeometry(1,1)),m:LM(q[4]),s:q[3],l:[]})).l.push([x+q[0],q[1],z+q[2],1])}};[[-22,-22],[22,-22],[-22,22],[22,22],[-24,-16],[24,16],[-8,-24],[9,25]].forEach(a=>tree(a[0]*S1,a[1]*S1));
 [[-12,-12],[12,-12],[-12,14],[14,14]].forEach(a=>{cyl(.12,5,0x333333,a[0]*S1,2.5,a[1]*S1);const l=new THREE.Mesh(GEO('lamp',()=>new THREE.SphereGeometry(.38,6,6)),LM(0xffee99));l.position.set(a[0]*S1,5.2,a[1]*S1);W.add(l)});
-box(3,.03,56*S1,0x9a9a9a,0,.02,0);box(56*S1,.03,3,0x9a9a9a,0,.02,0);box(2.4,1.4,1.2,0x2a7a3a,-22*S1,.7,-14*S1);box(2.4,1.4,1.2,0x2a7a3a,22*S1,.7,14*S1);box(4,.3,4,0xd8c27a,-18,.15,-6);for(const x of[-19.8,-16.2])cyl(.08,2.6,0xcc3333,x,1.3,-6);box(3.8,.1,.1,0xcc3333,-18,2.6,-6);
+box(3,.03,56*S1,0x9a9a9a,0,.02,0);box(56*S1,.03,3,0x9a9a9a,0,.02,0);box(2.4,1.4,1.2,0x2a7a3a,-22*S1,.7,-14*S1);box(2.4,1.4,1.2,0x2a7a3a,22*S1,.7,14*S1);box(4,.3,4,0xd8c27a,-18,.15,-16);for(const x of[-19.8,-16.2])cyl(.08,2.6,0xcc3333,x,1.3,-16);box(3.8,.1,.1,0xcc3333,-18,2.6,-6);
 const bx=30.4;if(!SM(m))for(const s of[-1,1])for(let y=4;y<20;y+=4)for(let z=-20*S1;z<=20*S1;z+=10){box(1.4,.15,2.6,0x777777,s*bx,y,z);box(.05,.9,2.6,0x444444,s*(bx-.6),y+.5,z)}}
 function sync(pool,data,make,set){while(pool.length<data.length){const m=make(pool.length,data[pool.length]);m.userData.t=V();m.userData.i=0;scene.add(m);pool.push(m)}pool.forEach((m,i)=>{const d=data[i];m.visible=!!d;if(d){set(m,d);if(!m.userData.i){m.position.copy(m.userData.t);m.userData.i=1}}})}
 function mkNpc(i,d){if(mode==='hide'){i=1;d=[0,0,0,0,0,0,0,0,0]}
