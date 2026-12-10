@@ -448,13 +448,13 @@ function tx(d,id){try{if(net.host){if(id){const c=net.conns[id];c&&c.open&&c.sen
 net.conn={get open(){return !!(hostConn&&hostConn.open)},send:d=>{try{hostConn.send(d)}catch(e){}}};
 function mpNote(t){stat(t)}
 function showLobby(v){try{const man=$('nmethod').value==='manual';$('lobby').style.display=v?'block':'none';if(v&&man&&typeof manShow==='function')manShow(true)}catch(e){}}
-function refreshMP(){const n=Object.keys(net.conns).length,linked=net.host?n>0:!!(hostConn&&hostConn.open),up=!!(peer&&!peer.destroyed&&!peer.disconnected),st=linked?'on':up?'wait':'off';
+function refreshMP(){const man=manIsOn(),n=Object.keys(net.conns).length,linked=net.host?(n>0||MAN.open):!!(hostConn&&hostConn.open),up=!!(peer&&!peer.destroyed&&!peer.disconnected),st=linked?'on':(man||up)?'wait':'off';
 const s=$('mpSt');s.textContent=st==='on'?'🟢 В сети':st==='wait'?'🟡 Ожидание':'🔴 Отключен';
 const cl=!net.host;['bSolo','bHost','bJoin'].forEach(i=>$(i).disabled=cl);$('bStart').style.display=cl?'none':'';
-if(cl||n>0){showLobby(true);$('lcode').textContent=cl?'Подключено к '+net.hostId:'ID комнаты: '+(peer?peer.id:'')}updLobby()}
+if(cl||n>0||(net.host&&man)){showLobby(true);$('lcode').textContent=cl?'Подключено к '+net.hostId:(man?'Прямое подключение (без сервера)':'ID комнаты: '+(peer?peer.id:''))}updLobby()}
 function updLobby(){const l=$('lpl');if(!l)return;
 if(!net.host){l.innerHTML='✅ Подключено к хосту. Ждём, пока хост нажмёт СТАРТ…';return}
-const names=Object.keys(net.conns).map(k=>lobby[k]?esc(lobby[k].name):'друг');
+const names=Object.keys(net.conns).map(k=>lobby[k]?esc(lobby[k].name):'друг');if(MAN.open&&lobby['man-guest'])names.push(esc(lobby['man-guest'].name)+' (прямое)');
 l.innerHTML='Игроков: '+(1+names.length)+' из '+NETMAX+(names.length?'<br>Друзья: <b>'+names.join(', ')+'</b>':'<br>Ждём друзей… отправьте им ID комнаты')}
 function initPeer(){if(peer)return;
 if(typeof Peer==='undefined'){mpNote('Библиотека PeerJS не загрузилась (CDN недоступен). Смените сеть и обновите страницу');refreshMP();return}
@@ -520,9 +520,9 @@ try{const man=$('nmethod').value==='manual';if(man)showLobby(false)}catch(e){}}
 function _hostBtns(){
 $('bSolo').onclick=$('bStart').onclick=startHost;
 $('bHost').onclick=()=>{if(!net.host)return;mode=$('mode').value;
-if(manIsOn()){showLobby(true);$('lcode').textContent='Прямое подключение (без сервера)';manNote('Нажмите «1. Я ХОСТ — создать код-приглашение»');return}
+if(manIsOn()){showLobby(true);$('lcode').textContent='Прямое подключение (без сервера)';mpNote('Прямой режим: нажмите «1. Я ХОСТ — создать код-приглашение»');refreshMP();return}
 if(!peer||!peer.open){mpNote('Ждём подключения к серверу PeerJS…');return}showLobby(true);$('lcode').textContent='ID комнаты: '+peer.id;refreshMP()};
-$('bCopy').onclick=()=>copyTxt(location.origin+location.pathname+'?room='+(peer?peer.id:''),'Ссылка-приглашение скопирована');}
+$('bCopy').onclick=()=>{if(manIsOn()){const c=$('offer')&&$('offer').value;copyTxt(c||'','Код-приглашение скопировано');return}copyTxt(location.origin+location.pathname+'?room='+(peer?peer.id:''),'Ссылка-приглашение скопирована')};}
 _hostBtns();
 $('bJoin').onclick=()=>{let v=$('code').value.trim().toLowerCase();if(/^\d{5}$/.test(v))v='golub-'+v;connectTo(v)};
 {const q=new URLSearchParams(location.search).get('room');if(q&&/^golub-\d{5}$/i.test(q.trim()))autoJoin=q.trim().toLowerCase()}
@@ -615,8 +615,8 @@ function manWire(){
  const onMode=()=>{const man=sel.value==='manual';manShow(man&&($('lobby').style.display!=='none'||true));
   $('bJoin').textContent=man?'Принять код':'Присоединиться';
   $('code').placeholder=man?'Вставьте код-приглашение от хоста':'ID комнаты (golub-12345)';
-  try{localStorage.pg_nm=sel.value}catch(e){}if(man){manNote('Прямой режим: без сервера, код длинный — передайте его любым мессенджером')}};
- sel.onchange=onMode;try{const v=localStorage.pg_nm;if(v==='manual')sel.value='manual'}catch(e){}onMode();
+  try{localStorage.pg_nm=sel.value}catch(e){}if(man){mpNote('Прямой режим: без сервера, код длинный — передайте его любым мессенджером');refreshMP()}};
+ sel.onchange=()=>{onMode();if(sel.value!=='manual'&&typeof initPeer==='function')initPeer();refreshMP()};try{const v=localStorage.pg_nm;if(v==='manual')sel.value='manual'}catch(e){}onMode();
  // «Присоединиться» в ручном режиме = принять приглашение
  const oldJoin=$('bJoin').onclick;
  $('bJoin').onclick=()=>{if(sel.value==='manual'){manAcceptOffer()}else oldJoin&&oldJoin()};
