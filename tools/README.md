@@ -8,6 +8,11 @@
 - `perf.js` — draw calls / треугольники / стоимость кадра. `node tools/perf.js yard`
 - `render.js` — софтверный растеризатор: рисует кадр в PNG без видеокарты.
   `CAM="60,22,40" node tools/render.js shot.png yard`
+- `manual_test.js` — проверка второго способа связи (прямой P2P по коду, без сигнального
+  сервера): кодирование приглашения/ответа, применение SDP, совместимость с PeerJS-интерфейсом.
+  Запуск: `node tools/manual_test.js`.
+- `progress_test.js` — задания дня, монеты, магазин и доступность скинов.
+  Запуск: `node tools/progress_test.js`.
 - `split.js` — (пере)собирает `game.js` из инлайнового `<script>` в `index.html`
   и подключает его внешним файлом (`defer`), чтобы браузер не блокировался.
 

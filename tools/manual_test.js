@@ -1,6 +1,7 @@
 // Проверка логики второго способа связи (прямой P2P по коду) без браузера:
 // подменяем RTCPeerConnection «синхронными» thenable-объектами и проверяем,
 // что код-приглашение/ответ корректно пакуются и применяются.
+process.env.REAL_TIMERS='1'; // нужны настоящие таймеры: алгоритм сбора ICE
 const _st=global.setTimeout;
 const h=require('./harness.js');const api=h.load();
 let fails=0;const ok=(c,m)=>{console.log((c?'  ok   ':'  FAIL '),m);if(!c)fails++};
