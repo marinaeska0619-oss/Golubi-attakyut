@@ -167,5 +167,12 @@ const synth=JSON.parse(api.run(`
 ok(synth.length===0,'у каждого персонажа есть записи ('+Object.keys(JSON.parse(api.run(`JSON.stringify(VOXC)`))).length+' персонажей)');
 const fallback=api.run(`findSayRecord('s','Класс, я так и хотел!',0)+'|'+findSayRecord('g','Ой, бедненький! Лети, родимый!',0)`);
 ok(!/null/.test(fallback),'фразы без точной записи всё равно звучат голосом своего персонажа');
+// одноклассники называются по-новому: Осёл, Лейка, Тетерев, Землеройка
+const kids=JSON.parse(api.run(`JSON.stringify(Object.entries(VOXS).filter(([k])=>VOXC.s.n.indexOf(k)>=0||VOXC.s.h.indexOf(k)>=0).map(([k,v])=>v[2]))`));
+const kidTxt=kids.join(' | ');
+ok(/Осёл/.test(kidTxt),'в репликах школьников есть Осёл');
+ok(/Лейке/.test(kidTxt),'в репликах школьников есть Лейка');
+ok(!/Витька|Ленке/.test(kidTxt),'старых имён одноклассников не осталось');
+
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);
