@@ -25,7 +25,7 @@ const TUT=[['🐦 Полёт',isTouch?'Левый джойстик задаёт 
 ['🔫 Охота 1 на 1','Один игрок — голубь, другой — охотник с ружьём. Охотник ходит по земле: прицел сам подтягивается к голубю, если тот перед ним (ЛКМ / E — выстрел, Shift — бег). Голубь бомбит помётом (F / ПКМ): 4 попадания — охотник зашкварен. Побеждает тот, кто первым набрал 3 победы, либо у кого больше за 150 секунд.'],
 ['🔥 Комбо',isTouch?'Попадай по людям подряд — множитель растёт: 3 попадания = x2, 6 = x3, 10 = x4. Промах или 6 секунд без попаданий сбрасывают серию.':'Попадай по людям подряд — множитель растёт: 3 попадания = x2, 6 = x3, 10 = x4. Промах или 6 секунд без попаданий сбрасывают серию.'],
 ['🎯 Особые цели',isTouch?'На карте есть кормушка (x4), свадебный стол (x3), толстый кот (x2, мяукает), лужа (x2) и люк (x2). Попадёшь — много очков, потом цель «остывает» и гаснет.':'На карте есть кормушка (x4), свадебный стол (x3), толстый кот (x2, мяукает), лужа (x2) и люк (x2). Попадёшь — много очков, потом цель «остывает» и гаснет.'],
-['📅 Задания и скины',isTouch?'В меню кнопки «Задания дня» и «Скины за задания». Каждое закрытое задание приближает новый скин: 1, 3, 6, 10, 15 и 20 заданий. Задания обновляются каждый день.':'В меню кнопки «Задания дня» и «Скины за задания». Каждое закрытое задание приближает новый скин: 1, 3, 6, 10, 15 и 20 заданий. Задания обновляются каждый день.'],
+['⭐ Очки и скины',isTouch?'За каждый раунд и за задания дня дают очки ⭐. В меню «Магазин скинов» на них покупаются скины — всего 11 штук. Часть скинов (Пират, Космонавт, Золотой король) требует ещё и выполненных заданий.':'За каждый раунд и за задания дня дают очки ⭐. В меню «Магазин скинов» на них покупаются скины — всего 11 штук. Часть скинов (Пират, Космонавт, Золотой король) требует ещё и выполненных заданий.'],
 ['👥 Игра с друзьями',isTouch?'В комнате до 4 игроков. Способ связи «Связь» переключается: сервер PeerJS по ID комнаты или прямой обмен кодами без сервера.':'В комнате до 4 игроков. Способ связи «Связь» переключается: сервер PeerJS по ID комнаты или прямой обмен кодами без сервера.']];
 let tI=0;const tutDone=()=>{$('tut').style.display='none';try{localStorage.pg_tut=1;localStorage.pg_tip=1}catch(e){}};
 function tutShow(){const t=TUT[tI];$('tt').textContent=t[0];$('tp').textContent=t[1];$('tk').textContent=(tI+1)+' / '+TUT.length;$('tn').textContent=tI<TUT.length-1?'Дальше':'Понятно!';$('tut').style.display='flex'}
@@ -195,8 +195,16 @@ else if(m==='school'){block(70,18,14,0,-36,'#d9a066');box(10,1,6,0x999,0,.5,-27)
 else{block(24,40,24,-32,0,'#b8a690');block(24,40,24,32,0,'#a9b4bd');for(const s of[-1,1]){col.push(...[[s*32+6*s,-6,2.2,2.2,3],[s*32-5*s,7,2.2,2.2,2.5]].map(a=>{box(a[2],a[4],a[3],0x888,a[0],40+a[4]/2,a[1]);return{x0:a[0]-a[2]/2,x1:a[0]+a[2]/2,z0:a[1]-a[3]/2,z1:a[1]+a[3]/2,t:40+a[4]}}));cyl(.1,5,0x333,s*32,42.5,0);box(3,.1,.1,0x333,s*32,44,0)}
 box(24,.1,.1,0xeee,0,41.5,10);box(24,.1,.1,0xeee,0,41.5,-10);for(const l of[[-4,5],[4,5]])cyl(.3,6,0x555,32+l[0]*0,43,l[1]*2,world);cyl(2.5,3,0x964,-32,43.5,-9);col.push({x0:-34.5,x1:-29.5,z0:-11.5,z1:-6.5,t:45})}}
 // pigeon
-const SKINS=[['Обычный сизый',0],['Голубь-гопник',300],['Голубь-мажор',800],['Кибер-голубь',1500],['Пират',2500],['Космонавт',4000],['Золотой король',6000]];let skin=0;
-const SKC=[{b:0x8a94a8,h:0x6d7890,w:0x7a859b,n:0x3a9a7a,i:0xff8a1a},{b:0x8a94a8,h:0x6d7890,w:0x7a859b,n:0x3a9a7a,i:0xff8a1a},{b:0xdadde8,h:0xc4c8d6,w:0xc8ccd8,n:0x6a4a9a,i:0xff8a1a},{b:0x3a4252,h:0x2b3240,w:0x2d3544,n:0x1f2633,i:0xff2020},{b:0x8a94a8,h:0x6d7890,w:0x7a859b,n:0x3a9a7a,i:0xff8a1a},{b:0xeef1f7,h:0xdfe3ee,w:0xdfe3ee,n:0xdfe3ee,i:0x222222},{b:0xe2b43a,h:0xd1a02a,w:0xc89a25,n:0x8a2fa0,i:0x222222}];
+// [название, цена в очках, сколько заданий нужно ВДОБАВОК (0 — только за очки)]
+const SKINS=[['Обычный сизый',0,0],['Голубь-гопник',300,0],['Голубь-мажор',800,0],['Кибер-голубь',1500,0],
+ ['Пират',2500,3],['Космонавт',4000,6],['Золотой король',6000,10],
+ ['Ниндзя',900,3],['Радужный',1200,5],['Пожарный',1600,7],['Самурай',2200,9]];
+let skin=0;
+const SKC=[{b:0x8a94a8,h:0x6d7890,w:0x7a859b,n:0x3a9a7a,i:0xff8a1a},{b:0x8a94a8,h:0x6d7890,w:0x7a859b,n:0x3a9a7a,i:0xff8a1a},{b:0xdadde8,h:0xc4c8d6,w:0xc8ccd8,n:0x6a4a9a,i:0xff8a1a},{b:0x3a4252,h:0x2b3240,w:0x2d3544,n:0x1f2633,i:0xff2020},{b:0x8a94a8,h:0x6d7890,w:0x7a859b,n:0x3a9a7a,i:0xff8a1a},{b:0xeef1f7,h:0xdfe3ee,w:0xdfe3ee,n:0xdfe3ee,i:0x222222},{b:0xe2b43a,h:0xd1a02a,w:0xc89a25,n:0x8a2fa0,i:0x222222},
+ {b:0x2b2f3a,h:0x22262e,w:0x353a47,n:0x4a525f,i:0xff3344},
+ {b:0xf2f2f6,h:0xd8dcea,w:0xe8eaf2,n:0xff5aa8,i:0x2266ff},
+ {b:0xc0392b,h:0x8e2a20,w:0xa93226,n:0xf2c14e,i:0x222222},
+ {b:0xe8e2d0,h:0xd6cfbb,w:0xc8c1ab,n:0x8a1f2a,i:0x2b2b2b}];
 const dk=c=>(((c>>16&255)*.7|0)<<16)|(((c>>8&255)*.7|0)<<8)|((c&255)*.7|0),lt=c=>(Math.min(255,(c>>16&255)+34)<<16)|(Math.min(255,(c>>8&255)+34)<<8)|Math.min(255,(c&255)+34);
 const _sr={},_cr={},_nr={};
 const sgG=r=>_sr[r]||(_sr[r]=new THREE.SphereGeometry(r,8,6));
@@ -214,7 +222,7 @@ nb=(n,w,h,d,c,x,y,z,rx=0,ry=0,rz=0)=>_np(n,bg(w,h,d),c,x,y,z,1,1,1,rx,ry,rz);
 // тело: основное + грудка + «седло» + белый подхвостник
 sp(.6,Q.b,0,0,0,1,.8,1.5);sp(.36,lt(Q.b),0,-.03,.66,1,.95,.85);sp(.34,dk(Q.b),0,.2,-.2,1.25,.3,1.9);sp(.3,0xf2f2f6,0,.12,-.72,1,.7,.8);
 // шея с переливом
-sp(.4,Q.n,0,.3,.55,1,.6,.8);for(const s of[-1,1])sp(.16,skin===3?0x00e5ff:0x9a5aa8,s*.28,.28,.55,1,.8,1);
+sp(.4,Q.n,0,.3,.55,1,.6,.8);for(const s of[-1,1])sp(.16,skin===8?[0xff5aa8,0x2266ff][s>0?0:1]:skin===3?0x00e5ff:0x9a5aa8,s*.28,.28,.55,1,.8,1);
 // голова, клюв, восковица, глаза
 sp(.32,Q.h,0,.45,.8);cn(.1,.35,0xf90,0,.4,1.15,Math.PI/2);cn(.045,.12,0x6b4a2a,0,.39,1.3,Math.PI/2);sp(.09,0xf4f4f4,0,.5,1.0);
 for(const s of[-1,1]){sp(.085,Q.i,s*.2,.52,.98,1,1,.6);sp(.045,0x000000,s*.215,.53,1.03,1,1,.6)}
@@ -223,6 +231,8 @@ const mk=s=>{const w=_ND(s*.4,.25,0);nb(w,1.8,.08,.8,Q.w,s*.95,0,0);nb(w,1.5,.07
 if(skin===1){nb(w,1.7,.095,.05,0xffffff,s*.95,.005,.24);nb(w,1.7,.095,.05,0xffffff,s*.95,.005,.1)}
 if(skin===3){nb(w,1.7,.1,.06,0x00e5ff,s*.95,.01,.3);nb(w,1.3,.1,.04,0x00e5ff,s*.9,.01,-.2)}
 if(skin===5){nb(w,1.6,.09,.1,0xff7a1a,s*.95,.005,.25);nb(w,.3,.095,.3,0x2255cc,s*.4,.005,-.1)}
+if(skin===8){[0xff5aa8,0xffd23f,0x22cc66].forEach((c,j)=>nb(w,1.75,.095,.09,c,s*.95,.005,-.3+j*.24))}
+if(skin===9){nb(w,1.7,.1,.12,0xf2f2f2,s*.95,.005,.2);nb(w,1.5,.1,.1,0xf2c14e,s*.92,.005,-.35)}
 return w};
 const wl=mk(-1),wr=mk(1);
 // хвост веером
@@ -236,6 +246,8 @@ if(skin===2){_np(g,cylG(.38,.04),0x111111,0,.78,.78);_np(g,cylG(.22,.4),0x111111
 if(skin===3){nb(g,.52,.13,.22,0xff2020,0,.53,1.0);_np(g,cylG(.02,.4),0x888888,.2,.95,.7);sp(.05,0xff2020,.2,1.17,.7,1,1,1);for(const s of[-1,1]){_np(g,cylG(.12,.5),0x555d6b,s*.3,.3,-.5,1,1,1,Math.PI/2,0,0);cn(.1,.28,0x00e5ff,s*.3,.3,-.9,-Math.PI/2)}sp(.09,0x00e5ff,0,-.05,.88,1,1,.6);nb(g,.6,.08,.9,0x6b7488,0,.45,-.1)}
 if(skin===4){_np(g,cylG(.5,.06),0x1b1b1b,0,.8,.76);_np(g,cylG(.3,.24),0x1b1b1b,0,.93,.76);for(const y of[.6,-.6])nb(g,.9,.08,.3,0x1b1b1b,0,.82,.76,0,y,0);tor(.3,.015,0xffd700,0,.85,.76,Math.PI/2);nb(g,.14,.12,.02,0xffffff,0,.9,1.04);nb(g,.03,.03,.025,0x111111,-.03,.91,1.05);nb(g,.03,.03,.025,0x111111,.03,.91,1.05);nb(g,.15,.15,.04,0x111111,.2,.52,1.02);nb(g,.66,.035,.12,0x111111,0,.58,.84,0,0,.2);tor(.05,.012,0xffd700,-.3,.38,.8,0,Math.PI/2);var sh=tor(.52,.04,0xaa1122,0,0,-.15);sh.scale.set(1.12,.9,1)}
 if(skin===5){const hm=new THREE.Mesh(sgG(.52),new THREE.MeshLambertMaterial({color:0x99ddff,transparent:true,opacity:.3}));hm.position.set(0,.45,.82);g.add(hm);tor(.36,.06,0xcfd4de,0,.22,.68,1.0);nb(g,.7,.5,.4,0xcfd4de,0,.3,-.55);for(const s of[-1,1])_np(g,cylG(.09,.5),0xaab2c0,s*.2,.3,-.82);_np(g,cylG(.02,.35),0xff8800,.25,.65,-.55)}
+if(skin===7){_np(g,cylG(.46,.05),0x15181d,0,.55,.86);nb(g,.9,.03,.16,0x15181d,0,.56,.86,0,0,0);for(const s of[-1,1])nb(g,.05,.5,.16,0x15181d,s*.42,.78,.86,0,0,.25);nb(g,.5,.9,.08,0x22262e,0,.3,-.95);nb(g,.16,.06,.5,0x15181d,0,.42,1.0);for(const s of[-1,1])nb(g,.06,.16,.16,0xffffff,s*.2,.85,.95);tor(.4,.05,0x15181d,0,.15,.55,1.25)}
+if(skin===9){_np(g,cylG(.5,.07),0xf2c14e,0,.72,.78);_np(g,cylG(.16,.34),0xf2c14e,0,.95,.78);for(const s of[-1,1]){nb(g,.06,.3,.1,0xf2c14e,s*.12,1.18,.72,0,0,s*.3);nb(g,.28,.2,.05,0xf2c14e,s*.2,.85,1.03,0,0,s*.2);nb(g,.6,.16,.5,0x8e2a20,s*.45,.02,.1,0,0,s*.1)}nb(g,.34,.26,.26,0x8e2a20,0,.1,.95);nb(g,1.0,.05,.09,0x8e2a20,0,.5,.2);nb(g,.2,.2,.2,0xf2c14e,0,-.05,1.05)}
 if(skin===6){_np(g,cylG(.3,.14),0xffd700,0,.8,.78);for(let i=0;i<5;i++){const a=i/5*Math.PI*2,sx=Math.sin(a),cz=Math.cos(a);cn(.07,.22,0xffd700,sx*.27,.97,.78+cz*.27);sp(.045,[0xff2244,0x2266ff,0x22cc66][i%3],sx*.3,.82,.78+cz*.3,1,1,1)}tor(.36,.07,0xfafafa,0,.2,.58,1.3);nb(g,1.0,.04,1.2,0xaa1122,0,.5,-.3);nb(g,1.04,.05,.1,0xfafafa,0,.5,-.92);nb(g,1.04,.05,.1,0xfafafa,0,.5,.32)}
 // слияние: тело + хвост + аксессуары в один меш, каждое крыло и нога — свой меш (анимация)
 for(const geo in _SG)bakeNode(g,_SG[geo],false);
@@ -379,15 +391,22 @@ c.save();c.translate(X(me.x),Z(me.z));c.rotate(Math.PI-me.yaw);c.fillStyle='#ff3
 const ST=m=>m==='yard'||m==='hide',SM=m=>m==='yard'||m==='hide'||m==='hunt',ICE=[{urls:'stun:stun.yandex.ru:3478'},{urls:'stun:stun.sipnet.ru:3478'},{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:free.expressturn.com:3478','turn:free.expressturn.com:3478?transport=tcp'],username:'000000002110108863',credential:'XpcVA1FUXc8kTXrXWpO9/zVCU08='}];let role=0,auto=null,pcar=null,cur='';
 // ---- login / profile ----
 const US=()=>{try{return JSON.parse(localStorage.pg_users||'{}')}catch(e){return{}}},hs=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)},nick=()=>cur||$('nick').value||'Голубь';
-// монеты за каждый раунд: 1 за 4 очка хаоса (минимум 5), скины покупаются за монеты
+// очки за каждый раунд: 1 за 4 очка хаоса (минимум 5); на них покупаются скины
 function addCoins(n){if(!cur||!n)return;try{const u=US();if(u[cur]){u[cur].coins=Math.max(0,(u[cur].coins|0)+n);localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
-function coins(){try{const u=US();return cur&&u[cur]?u[cur].coins|0:0}catch(e){return 0}}
+// «Очки» — внутренняя валюта магазина. Начисляются за раунды и задания, тратятся на скины.
+function addPts(n){if(!cur||!n)return;try{const u=US();if(u[cur]){u[cur].pts=Math.max(0,(u[cur].pts|0)+Math.round(n));(u[cur].ptsLive=(u[cur].ptsLive|0)+Math.round(n));localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
+function coins(){try{const u=US();return cur&&u[cur]?u[cur].pts|0:0}catch(e){return 0}}
 function owned(){try{const u=US();return cur&&u[cur]?(u[cur].own||[0]):[0]}catch(e){return[0]}}
-// скины НЕ покупаются: только за выполненные задания (own оставлен для совместимости старых профилей)
-function buySkin(){return false}
+// купить скин за очки (кроме того, для части скинов нужно выполнить задания)
+function buySkin(i){if(i<=0||i>=SKINS.length)return false;
+ const o=owned();if(o.includes(i))return false;
+ if(goalsDone()<(SKINS[i][2]||0))return false;
+ const c=coins(),price=SKINS[i][1]|0;if(c<price)return false;
+ try{const u=US();u[cur].pts=c-price;u[cur].own=o.concat([i]);localStorage.pg_users=JSON.stringify(u)}catch(e){return false}
+ return true}
 const PTEST=()=>{try{return !net.host||net.id==='h'}catch(e){return false}};
 function saveRec(sc){if(!cur)return;try{const u=US();if(u[cur]&&sc>u[cur].best){u[cur].best=sc;localStorage.pg_users=JSON.stringify(u)}}catch(e){}
- addCoins(Math.max(5,Math.round((sc||0)/4)));stInc({games:1});dailyProgress(null,sc||0)}
+ addPts(Math.max(5,Math.round((sc||0)/4)));stInc({games:1});dailyProgress(null,sc||0)}
 // статистика профиля
 function st(){try{const u=US();return cur&&u[cur]?(u[cur].st||{}):{}}catch(e){return{}}}
 function stInc(obj){if(!cur)return;try{const u=US();if(u[cur]){const q=u[cur].st||(u[cur].st={});for(const k in obj)q[k]=(q[k]|0)+obj[k];localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
@@ -402,8 +421,6 @@ const DAILY_POOL=[
  {k:'score',n:2500,q:0,txt:'Набрать 2500 очков за раунд',rw:200},
  {k:'feed',n:4,q:1,txt:'Склевать 4 вкусняшки',rw:80}
 ];
-// сколько заданий нужно закрыть, чтобы открыть каждый скин
-const SKIN_GOALS=[0,1,3,6,10,15,20];
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function dailyLoad(){if(!cur)return null;try{const u=US(),q=u[cur];if(!q)return null;
  if(!q.daily||q.daily.day!==dayKey()){const pool=DAILY_POOL.slice().sort(()=>R()-.5).slice(0,3);
@@ -415,57 +432,66 @@ function dailyProgress(k,val){const d=dailyLoad();if(!d||!cur)return;
  for(const it of d.items){if(it.ok)continue;
   if(k&&it.k===k)it.got+=(val||1)*(it.q||1);
   else if(!k&&it.k==='score'&&val>=it.need)it.got=Math.max(it.got,val);
-  if(it.got>=it.need){it.ok=1;it.got=it.need;d.done++;changed=true;addCoins(it.rw);
-   goalsInc();const lk=skillAvail();
-   msg('ЗАДАНИЕ ВЫПОЛНЕНО: '+it.txt+' +'+it.rw+'🪙'+(lk>=0?' — открыт скин «'+SKINS[lk][0]+'»!':''),3000);SFX.fanfare()}}
+  if(it.got>=it.need){it.ok=1;it.got=it.need;d.done++;changed=true;addPts(it.rw);
+   goalsInc();
+   msg('ЗАДАНИЕ ВЫПОЛНЕНО: '+it.txt+' +'+it.rw+'⭐ — загляни в магазин скинов!',3000);SFX.fanfare()}}
  if(k!==null||changed){try{const u=US();u[cur].daily=d;localStorage.pg_users=JSON.stringify(u)}catch(e){}}}
 function dailyPanel(){const d=dailyLoad();if(!d)return '<div>Войдите в профиль, чтобы получать задания.</div>';
- const rows=d.items.map(it=>'<div style="margin:4px 0">'+(it.ok?'✅':'▫️')+' '+esc(it.txt)+' — <b>'+Math.min(it.got,it.need)+'/'+it.need+'</b> <span style="color:#9f9">(+'+it.rw+'🪙)</span></div>').join('');
+ const rows=d.items.map(it=>'<div style="margin:4px 0">'+(it.ok?'✅':'▫️')+' '+esc(it.txt)+' — <b>'+Math.min(it.got,it.need)+'/'+it.need+'</b> <span style="color:#9f9">(+'+it.rw+'⭐)</span></div>').join('');
  const nx=SKINS.findIndex((k,i)=>i>0&&!skinOk(i));
  return '<div style="margin-bottom:8px">Серия дня: выполнено <b>'+d.done+' из '+d.items.length+'</b>. Новые задания — после полуночи.</div>'+rows+
- '<div style="margin-top:8px;color:#fc6">Монеты: <b>'+coins()+'</b> 🪙 | Заданий всего: <b>'+goalsDone()+'</b></div>'+
- '<div style="margin-top:6px;color:#9ff">'+(nx>0?'Следующий скин «'+esc(SKINS[nx][0])+'» — через '+(SKIN_GOALS[nx]-goalsDone())+' заданий.':'Все скины открыты! 🎉')+'</div>'}
+ '<div style="margin-top:8px;color:#fc6">Очки ⭐: <b>'+coins()+'</b> | Заданий всего: <b>'+goalsDone()+'</b></div>'+
+ '<div style="margin-top:6px;color:#9ff">'+(nx>0?'Следующий скин «'+esc(SKINS[nx][0])+'»: '+needTxt(nx)+'.':'Все скины открыты! 🎉')+'</div>'}
 try{$('lg').value=localStorage.pg_cur||''}catch(e){}
 const best=()=>{try{const u=US();return cur&&u[cur]?u[cur].best|0:0}catch(e){return 0}};
 function recText(){const nx=SKINS.findIndex((k,i)=>i>0&&!skinOk(i)),q=st();
- return 'Профиль: '+cur+' | 🎯 заданий выполнено: '+goalsDone()+' | 🪙 '+coins()
- +' | Рекорд: '+best()+(nx>0?' | след. скин «'+SKINS[nx][0]+'» — через '+(SKIN_GOALS[nx]-goalsDone())+' зад.':' | все скины открыты!')
+ return 'Профиль: '+cur+' | 🎯 заданий: '+goalsDone()+' | ⭐ очки: '+coins()
+ +' | Рекорд: '+best()+(nx>0?' | след. скин «'+SKINS[nx][0]+'» — '+needTxt(nx):' | все скины открыты!')
  +((q.lifts||q.cars)?' | поднято: '+(q.lifts|0)+', машин: '+(q.cars|0):'')}
 // скины открываются за закрытые задания дня (всего за всё время)
 function goalsDone(){try{const u=US();return cur&&u[cur]?(u[cur].goals|0):0}catch(e){return 0}}
 function goalsInc(){if(!cur)return;try{const u=US();if(u[cur]){u[cur].goals=(u[cur].goals|0)+1;localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
-const skinOk=i=>i===0||owned().includes(i)||goalsDone()>=(SKIN_GOALS[i]||0);
-// следующий скин, который откроется сам (для подсказки)
-function skillAvail(){for(let i=1;i<SKINS.length;i++)if(!skinOk(i)&&goalsDone()>=((SKIN_GOALS[i]||0)-1))return i;return -1}
-function goalsLeft(i){const left=(SKIN_GOALS[i]||0)-goalsDone();return left<=1?'откроется за 1 задание':'нужно ещё заданий: '+left}
+const skinOk=i=>i===0||owned().includes(i);
+// подсказка «чего не хватает до скина»
+function needTxt(i){const g=SKINS[i][2]||0,left=g-goalsDone();
+ if(left>0)return 'нужно заданий: '+goalsDone()+'/'+g;
+ const miss=(SKINS[i][1]|0)-coins();return miss>0?'не хватает '+miss+'⭐':'можно купить';}
 function renderSkins(){const bs=best(),box_=$('skins');box_.innerHTML='';if(skin>0&&!skinOk(skin))skin=0;
  SKINS.forEach((k,i)=>{const b=document.createElement('button'),ok=skinOk(i);
-  b.textContent=ok?k[0]:'🔒 '+k[0]+' (заданий: '+goalsDone()+'/'+(SKIN_GOALS[i]||0)+')';
+  b.textContent=ok?k[0]:'🔒 '+k[0]+' — '+(SKINS[i][1]|0)+'⭐'+(SKINS[i][2]?' + '+SKINS[i][2]+' зад.':'');
   b.disabled=!ok;b.classList.toggle('on',i===skin);
   b.onclick=()=>{if(!ok)return;skin=i;try{localStorage.pg_skin=skin}catch(e){}renderSkins()};box_.appendChild(b)})}
 try{const sv=+localStorage.pg_skin;if(sv>=0&&sv<SKINS.length&&skinOk(sv))skin=sv}catch(e){}
-// ---- скины за выполненные задания ----
+// ---- магазин скинов: покупка за очки, часть — ещё и за задания ----
 function shopPanel(){
- let h='<div style="margin-bottom:6px">Выполнено заданий: <b>'+goalsDone()+'</b> 🎯 <span style="color:#9ff">(каждое закрытое задание дня приближает новый скин)</span></div>';
- h+='<div style="margin-bottom:8px;color:#fc6">Монеты за задания: '+coins()+' 🪙</div>';
- SKINS.forEach((k,i)=>{const has=skinOk(i),need=SKIN_GOALS[i]||0;
+ let h='<div style="margin-bottom:6px">⭐ Очки: <b>'+coins()+'</b> <span style="color:#9ff">(даются за каждый раунд и за задания дня)</span></div>';
+ h+='<div style="margin-bottom:8px">🎯 Заданий выполнено: <b>'+goalsDone()+'</b></div>';
+ SKINS.forEach((k,i)=>{const has=skinOk(i),price=k[1]|0,g=k[2]|0;
+  const canG=goalsDone()>=g,canP=coins()>=price,canBuy=!has&&canG&&canP;
   h+='<div style="display:flex;align-items:center;gap:8px;margin:5px 0">'+
-   '<div style="flex:1">'+(has?'':'🔒 ')+esc(k[0])+(i===skin?' <span style="color:#7f7">(выбран)</span>':'')+
-    (has?' <span style="color:#9f9;font-size:13px">заданий: '+need+'</span>'
-         :' <span style="color:#9ff;font-size:13px">'+goalsDone()+'/'+need+' — '+goalsLeft(i)+'</span>')+'</div>'+
-   (has?'<button data-buy="'+i+'" data-mode="pick" style="font-size:13px;padding:4px 10px">Выбрать</button>':'')+
+   '<div style="flex:1">'+(has?'✅ ':'🔒 ')+esc(k[0])+(i===skin?' <span style="color:#7f7">(выбран)</span>':'')+
+    (has?' <span style="color:#9f9;font-size:13px">куплен</span>'
+        :' <span style="color:#9ff;font-size:13px">'+price+'⭐'+(g?' + заданий '+Math.min(goalsDone(),g)+'/'+g:'')+'</span>')+'</div>'+
+   (has
+     ?(i===skin?'':'<button data-buy="'+i+'" data-mode="pick" style="font-size:13px;padding:4px 10px">Выбрать</button>')
+     :'<button data-buy="'+i+'" data-mode="buy" '+(canBuy?'':'disabled')+' style="font-size:13px;padding:4px 10px">'+
+        (canG?(canP?('Купить '+price+'⭐'):('нужно '+(price-coins())+'⭐')):('нужно зад. '+g))+'</button>')+
    '</div>'});
- h+='<div style="margin-top:8px;font-size:13px;color:#9ff">Задания дня обновляются каждый день — закрывай их и открывай скины.</div>';
+ h+='<div style="margin-top:8px;font-size:13px;color:#9ff">Очки начисляются за каждый раунд (задания дают ещё больше). Скины «Пират», «Космонавт» и «Золотой король» дополнительно требуют выполненных заданий.</div>';
  return h}
 function openPanel(title,html){
  $('ptl').textContent=title;$('pbody').innerHTML=html;$('panel').style.display='block';
  $('pbody').querySelectorAll('button[data-buy]').forEach(b=>{b.onclick=()=>{
-  const i=+b.dataset.buy;if(!skinOk(i))return;
+  const i=+b.dataset.buy;
+  if(b.dataset.mode==='buy'){
+   if(buySkin(i)){msg('Куплено: '+SKINS[i][0],1800);skin=i;try{localStorage.pg_skin=skin}catch(e){}renderSkins();openPanel(title,shopPanel());return}
+   msg(goalsDone()<(SKINS[i][2]||0)?('Нужно заданий: '+goalsDone()+'/'+SKINS[i][2]):'Не хватает очков',1700);return}
+  if(!skinOk(i))return;
   skin=i;try{localStorage.pg_skin=skin}catch(e){}msg('Скин выбран: '+SKINS[i][0],1500);
   renderSkins();openPanel(title,shopPanel())}})}
 renderSkins();
 $('bDaily').onclick=()=>{openPanel('📅 Задания дня',dailyPanel())};
-$('bShop').onclick=()=>{openPanel('🎨 Скины за задания',shopPanel())};
+$('bShop').onclick=()=>{openPanel('🛒 Магазин скинов',shopPanel())};
 $('pclose').onclick=()=>{$('panel').style.display='none'};
 $('bLogin').onclick=()=>{const l=$('lg').value.trim().slice(0,12),p=$('pw').value;if(l.length<2||p.length<3){$('lerr').textContent='Логин от 2 символов, пароль от 3';return}const u=US();if(u[l]&&u[l].h!==hs(p)){$('lerr').textContent='Неверный пароль';return}if(!u[l])u[l]={h:hs(p),best:0};try{localStorage.pg_users=JSON.stringify(u);localStorage.pg_cur=l}catch(e){}cur=l;$('nick').value=l;$('nick').readOnly=true;$('login').style.display='none';$('rec').textContent=recText();renderSkins();startMP()};
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('bLogin').click()});
