@@ -3,7 +3,7 @@
 const fs=require("fs"),path=require("path");process.chdir(__dirname+"/../..");
 const plan=JSON.parse(fs.readFileSync(path.join(__dirname,"vox_plan.json"),"utf8"));
 const files=new Set(fs.readdirSync("snd/say"));
-const maps=["vox_map_people.json","vox_map_staff.json","vox_map.json"].map(f=>path.join(__dirname,f)).filter(fs.existsSync);
+const maps=["vox_map_missing.json","vox_map_people.json","vox_map_staff.json","vox_map.json"].map(f=>path.join(__dirname,f)).filter(fs.existsSync);
 const done={};
 for(const f of maps){const m=JSON.parse(fs.readFileSync(f,"utf8"));for(const id in m)if(files.has(path.basename(m[id].file)))done[id]=m[id].txt}
 const POOLS={c:"cop",ch:"cop",s:"kid",sh:"kid"};

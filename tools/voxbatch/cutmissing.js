@@ -12,7 +12,7 @@ const safe=id=>id.replace(/[\\.]/g,"_");
  let total=0;
  for(const b of batches){
   const file=path.join(ROOT,b.dir+".mp3");
-  if(!fs.existsSync(file)){console.log("нет файла",file,"— остальные пачки ещё не записаны, стоп");break}
+  if(!fs.existsSync(file)){console.log("нет файла",file,"— пропускаем, пачка ещё не записана");continue}
   const {data,sr}=await S.decode(file);
   const a=S.analyze(data,sr);
   const r=S.plan(a.runs,a.w,b.items.length);

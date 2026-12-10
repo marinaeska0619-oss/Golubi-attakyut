@@ -376,5 +376,383 @@
   "txt": "Теперь отменят линейку!",
   "pool": "kid",
   "ms": 2060
+ },
+ "PHX2.c.px0": {
+  "file": "snd/say/PHX2_c_px0.mp3",
+  "txt": "Всем оставаться на местах!",
+  "pool": "cop",
+  "ms": 1670
+ },
+ "PHX2.c.px1": {
+  "file": "snd/say/PHX2_c_px1.mp3",
+  "txt": "Проверка документов, граждане!",
+  "pool": "cop",
+  "ms": 1640
+ },
+ "PHX2.c.px2": {
+  "file": "snd/say/PHX2_c_px2.mp3",
+  "txt": "Поступил сигнал на голубя!",
+  "pool": "cop",
+  "ms": 1820
+ },
+ "PHX2.c.px3": {
+  "file": "snd/say/PHX2_c_px3.mp3",
+  "txt": "Приступаем к задержанию!",
+  "pool": "cop",
+  "ms": 1530
+ },
+ "PHX2.c.px4": {
+  "file": "snd/say/PHX2_c_px4.mp3",
+  "txt": "Работает полиция, не мешайте!",
+  "pool": "cop",
+  "ms": 2290
+ },
+ "PHX2.c.px5": {
+  "file": "snd/say/PHX2_c_px5.mp3",
+  "txt": "Объект замечен, готовимся!",
+  "pool": "cop",
+  "ms": 2080
+ },
+ "PHX2.c.px6": {
+  "file": "snd/say/PHX2_c_px6.mp3",
+  "txt": "Граждане, отойдите на безопасное расстояние!",
+  "pool": "cop",
+  "ms": 2540
+ },
+ "PHX2.c.px7": {
+  "file": "snd/say/PHX2_c_px7.mp3",
+  "txt": "Требуем прекратить бомбардировку!",
+  "pool": "cop",
+  "ms": 2210
+ },
+ "PHX2.c.px8": {
+  "file": "snd/say/PHX2_c_px8.mp3",
+  "txt": "Гражданин голубь, вы нарушаете порядок!",
+  "pool": "cop",
+  "ms": 2780
+ },
+ "PHX2.c.px9": {
+  "file": "snd/say/PHX2_c_px9.mp3",
+  "txt": "Повторяю: это полиция!",
+  "pool": "cop",
+  "ms": 1970
+ },
+ "PHX2.c.px10": {
+  "file": "snd/say/PHX2_c_px10.mp3",
+  "txt": "Вызываем кинолога!",
+  "pool": "cop",
+  "ms": 1350
+ },
+ "PHX2.c.px11": {
+  "file": "snd/say/PHX2_c_px11.mp3",
+  "txt": "Птица в розыске!",
+  "pool": "cop",
+  "ms": 1200
+ },
+ "PHX2.c.px12": {
+  "file": "snd/say/PHX2_c_px12.mp3",
+  "txt": "Нужно оцепить двор!",
+  "pool": "cop",
+  "ms": 1380
+ },
+ "PHX2.c.px13": {
+  "file": "snd/say/PHX2_c_px13.mp3",
+  "txt": "У нас приказ задержать голубя!",
+  "pool": "cop",
+  "ms": 1910
+ },
+ "PHX2.c.px14": {
+  "file": "snd/say/PHX2_c_px14.mp3",
+  "txt": "Спокойно, мы профессионалы!",
+  "pool": "cop",
+  "ms": 2410
+ },
+ "PHX2.c.px15": {
+  "file": "snd/say/PHX2_c_px15.mp3",
+  "txt": "Не создавайте паники!",
+  "pool": "cop",
+  "ms": 1610
+ },
+ "PHX2.c.px16": {
+  "file": "snd/say/PHX2_c_px16.mp3",
+  "txt": "Зафиксировать нарушение!",
+  "pool": "cop",
+  "ms": 1630
+ },
+ "PHX2.c.px17": {
+  "file": "snd/say/PHX2_c_px17.mp3",
+  "txt": "Просим не приближаться к птице!",
+  "pool": "cop",
+  "ms": 2090
+ },
+ "PHX2.c.px18": {
+  "file": "snd/say/PHX2_c_px18.mp3",
+  "txt": "Ориентировка совпадает, это он!",
+  "pool": "cop",
+  "ms": 2210
+ },
+ "PHX2.c.px19": {
+  "file": "snd/say/PHX2_c_px19.mp3",
+  "txt": "Ловим по инструкции!",
+  "pool": "cop",
+  "ms": 1460
+ },
+ "PHX2.c.px20": {
+  "file": "snd/say/PHX2_c_px20.mp3",
+  "txt": "Вызывайте группу захвата!",
+  "pool": "cop",
+  "ms": 1620
+ },
+ "PHX2.c.px21": {
+  "file": "snd/say/PHX2_c_px21.mp3",
+  "txt": "Командир, объект в небе!",
+  "pool": "cop",
+  "ms": 1960
+ },
+ "PHX2.c.px22": {
+  "file": "snd/say/PHX2_c_px22.mp3",
+  "txt": "Вижу цель, приступаю!",
+  "pool": "cop",
+  "ms": 1660
+ },
+ "PHX2.c.px23": {
+  "file": "snd/say/PHX2_c_px23.mp3",
+  "txt": "Опергруппа на месте!",
+  "pool": "cop",
+  "ms": 1360
+ },
+ "PHX2.c.px24": {
+  "file": "snd/say/PHX2_c_px24.mp3",
+  "txt": "Мы вас предупреждали!",
+  "pool": "cop",
+  "ms": 1500
+ },
+ "PHX2.c.px25": {
+  "file": "snd/say/PHX2_c_px25.mp3",
+  "txt": "Закон превыше всего!",
+  "pool": "cop",
+  "ms": 1780
+ },
+ "PHX2.ch.px0": {
+  "file": "snd/say/PHX2_ch_px0.mp3",
+  "txt": "Огонь по готовности!",
+  "pool": "cop",
+  "ms": 1440
+ },
+ "PHX2.ch.px1": {
+  "file": "snd/say/PHX2_ch_px1.mp3",
+  "txt": "Цель в прицеле!",
+  "pool": "cop",
+  "ms": 1170
+ },
+ "PHX2.ch.px2": {
+  "file": "snd/say/PHX2_ch_px2.mp3",
+  "txt": "Сеть полетела!",
+  "pool": "cop",
+  "ms": 1210
+ },
+ "PHX2.ch.px3": {
+  "file": "snd/say/PHX2_ch_px3.mp3",
+  "txt": "Лови, нарушитель!",
+  "pool": "cop",
+  "ms": 1260
+ },
+ "PHX2.ch.px4": {
+  "file": "snd/say/PHX2_ch_px4.mp3",
+  "txt": "Приземляйся, голубь!",
+  "pool": "cop",
+  "ms": 1530
+ },
+ "PHX2.ch.px5": {
+  "file": "snd/say/PHX2_ch_px5.mp3",
+  "txt": "Не двигайся, птица!",
+  "pool": "cop",
+  "ms": 1630
+ },
+ "PHX2.ch.px6": {
+  "file": "snd/say/PHX2_ch_px6.mp3",
+  "txt": "Бросай все свои бомбы!",
+  "pool": "cop",
+  "ms": 1770
+ },
+ "PHX2.ch.px7": {
+  "file": "snd/say/PHX2_ch_px7.mp3",
+  "txt": "Ещё раз, цель уходит!",
+  "pool": "cop",
+  "ms": 2170
+ },
+ "PHX2.ch.px8": {
+  "file": "snd/say/PHX2_ch_px8.mp3",
+  "txt": "Держи сетку!",
+  "pool": "cop",
+  "ms": 1120
+ },
+ "PHX2.ch.px9": {
+  "file": "snd/say/PHX2_ch_px9.mp3",
+  "txt": "Ложись, голубь!",
+  "pool": "cop",
+  "ms": 1220
+ },
+ "PHX2.ch.px10": {
+  "file": "snd/say/PHX2_ch_px10.mp3",
+  "txt": "Работаем по крылатому!",
+  "pool": "cop",
+  "ms": 1680
+ },
+ "PHX2.ch.px11": {
+  "file": "snd/say/PHX2_ch_px11.mp3",
+  "txt": "Стой, стрелять буду сеткой!",
+  "pool": "cop",
+  "ms": 2890
+ },
+ "PHX2.ch.px12": {
+  "file": "snd/say/PHX2_ch_px12.mp3",
+  "txt": "Ага, промазал!",
+  "pool": "cop",
+  "ms": 1640
+ },
+ "PHX2.ch.px13": {
+  "file": "snd/say/PHX2_ch_px13.mp3",
+  "txt": "Не уйдёшь от закона!",
+  "pool": "cop",
+  "ms": 1720
+ },
+ "PHX2.ch.px14": {
+  "file": "snd/say/PHX2_ch_px14.mp3",
+  "txt": "Перезарядка, прикрывай!",
+  "pool": "cop",
+  "ms": 1640
+ },
+ "PHX2.ch.px15": {
+  "file": "snd/say/PHX2_ch_px15.mp3",
+  "txt": "Берём его в клещи!",
+  "pool": "cop",
+  "ms": 1580
+ },
+ "PHX2.ch.px16": {
+  "file": "snd/say/PHX2_ch_px16.mp3",
+  "txt": "Целься выше, он летит!",
+  "pool": "cop",
+  "ms": 2400
+ },
+ "PHX2.ch.px17": {
+  "file": "snd/say/PHX2_ch_px17.mp3",
+  "txt": "Лови подарок от полиции!",
+  "pool": "cop",
+  "ms": 2240
+ },
+ "PHX2.ch.px18": {
+  "file": "snd/say/PHX2_ch_px18.mp3",
+  "txt": "Ну давай, голубь, сдавайся!",
+  "pool": "cop",
+  "ms": 2070
+ },
+ "PHX2.ch.px19": {
+  "file": "snd/say/PHX2_ch_px19.mp3",
+  "txt": "Тебе не скрыться!",
+  "pool": "cop",
+  "ms": 1400
+ },
+ "PHX2.ch.px20": {
+  "file": "snd/say/PHX2_ch_px20.mp3",
+  "txt": "Есть касание!",
+  "pool": "cop",
+  "ms": 1100
+ },
+ "PHX.c.px0": {
+  "file": "snd/say/PHX_c_px0.mp3",
+  "txt": "Сержант, оцепляй периметр!",
+  "pool": "cop",
+  "ms": 2140
+ },
+ "PHX.c.px1": {
+  "file": "snd/say/PHX_c_px1.mp3",
+  "txt": "Граждане, это не кино!",
+  "pool": "cop",
+  "ms": 2020
+ },
+ "PHX.c.px2": {
+  "file": "snd/say/PHX_c_px2.mp3",
+  "txt": "Птица, у вас есть адвокат?!",
+  "pool": "cop",
+  "ms": 2250
+ },
+ "PHX.c.px3": {
+  "file": "snd/say/PHX_c_px3.mp3",
+  "txt": "Нарушитель воздушного кодекса!",
+  "pool": "cop",
+  "ms": 2230
+ },
+ "PHX.c.px4": {
+  "file": "snd/say/PHX_c_px4.mp3",
+  "txt": "Работаем, не расслабляемся!",
+  "pool": "cop",
+  "ms": 2490
+ },
+ "PHX.c.px5": {
+  "file": "snd/say/PHX_c_px5.mp3",
+  "txt": "Не бойтесь, мы вас защитим!",
+  "pool": "cop",
+  "ms": 2270
+ },
+ "PHX.c.px6": {
+  "file": "snd/say/PHX_c_px6.mp3",
+  "txt": "Вызываю подкрепление!",
+  "pool": "cop",
+  "ms": 1560
+ },
+ "PHX.c.px7": {
+  "file": "snd/say/PHX_c_px7.mp3",
+  "txt": "Просьба не кормить подозреваемого!",
+  "pool": "cop",
+  "ms": 2010
+ },
+ "PHX.c.px8": {
+  "file": "snd/say/PHX_c_px8.mp3",
+  "txt": "Перекройте воздушное пространство!",
+  "pool": "cop",
+  "ms": 2080
+ },
+ "PHX.ch.px0": {
+  "file": "snd/say/PHX_ch_px0.mp3",
+  "txt": "Огонь... сетью!",
+  "pool": "cop",
+  "ms": 3770
+ },
+ "PHX.ch.px1": {
+  "file": "snd/say/PHX_ch_px1.mp3",
+  "txt": "Ловите нарушителя!",
+  "pool": "cop",
+  "ms": 1790
+ },
+ "PHX.ch.px2": {
+  "file": "snd/say/PHX_ch_px2.mp3",
+  "txt": "Брось помёт и выходи!",
+  "pool": "cop",
+  "ms": 1040
+ },
+ "PHX.ch.px3": {
+  "file": "snd/say/PHX_ch_px3.mp3",
+  "txt": "Бегом за ним!",
+  "pool": "cop",
+  "ms": 1760
+ },
+ "PHX.ch.px4": {
+  "file": "snd/say/PHX_ch_px4.mp3",
+  "txt": "Последнее предупреждение!",
+  "pool": "cop",
+  "ms": 1140
+ },
+ "PHX.ch.px5": {
+  "file": "snd/say/PHX_ch_px5.mp3",
+  "txt": "Цель на двенадцать!",
+  "pool": "cop",
+  "ms": 670
+ },
+ "PHX.ch.px6": {
+  "file": "snd/say/PHX_ch_px6.mp3",
+  "txt": "Мимо! Перезаряжай!",
+  "pool": "cop",
+  "ms": 830
  }
 }
