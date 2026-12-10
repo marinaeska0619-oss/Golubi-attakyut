@@ -459,6 +459,8 @@ if(cl||n>0||(net.host&&man)){showLobby(true);$('lcode').textContent=cl?'Подк
 function updLobby(){const l=$('lpl');if(!l)return;
 if(!net.host){l.innerHTML='✅ Подключено к хосту. Ждём, пока хост нажмёт СТАРТ…';return}
 const names=Object.keys(net.conns).map(k=>lobby[k]?esc(lobby[k].name):'друг');if(MAN.open&&lobby['man-guest'])names.push(esc(lobby['man-guest'].name)+' (прямое)');
+{const mm=$('mode')?$('mode').value:'',tot=1+names.length;
+ if((mm==='duel'||mm==='hunt')&&tot>2){const w=document.getElementById('mpw');if(w)w.textContent='⚠️ Дуэль и охота — на двоих. Заходите втроём-вчетвером в «Улицу», «Линейку» или «Прятки».'}}
 l.innerHTML='Игроков: '+(1+names.length)+' из '+NETMAX+(names.length?'<br>Друзья: <b>'+names.join(', ')+'</b>':'<br>Ждём друзей… отправьте им ID комнаты')}
 function initPeer(){if(peer)return;
 if(typeof Peer==='undefined'){mpNote('Библиотека PeerJS не загрузилась (CDN недоступен). Смените сеть и обновите страницу');refreshMP();return}
