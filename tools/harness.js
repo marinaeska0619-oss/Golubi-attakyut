@@ -21,11 +21,20 @@ function ctxStub(){const c={measureText:()=>({width:10}),createLinearGradient:()
  for(const k of ['fillRect','strokeRect','beginPath','arc','fill','stroke','moveTo','lineTo','closePath','save','restore','translate','rotate','fillText','strokeText','clearRect','roundRect','rect','setTransform','scale','drawImage','putImageData','createPattern'])c[k]=()=>{};
  for(const k of ['fillStyle','strokeStyle','font','lineWidth','shadowColor','shadowBlur'])Object.defineProperty(c,k,{set(){},get(){return ''}});
  return c}
-function el(id){const e={id,style:{},dataset:{},children:[],innerHTML:'',textContent:'',value:'',readOnly:false,disabled:false,firstChild:{style:{}},
+function el(id){const e={id,style:{},dataset:{},children:[],textContent:'',value:'',readOnly:false,disabled:false,firstChild:{style:{}},
  classList:{_s:new Set(),add(c){this._s.add(c)},remove(c){this._s.delete(c)},toggle(c,v){v?this._s.add(c):this._s.delete(c)},contains(c){return this._s.has(c)}},
  addEventListener(){},removeEventListener(){},appendChild(c){e.children.push(c);return c},append(){for(const c of arguments)e.children.push(c)},
  prepend(){},setPointerCapture(){},getBoundingClientRect(){return{left:0,top:0,width:100,height:100}},
  getContext(){return ctxStub()},width:0,height:0,clientWidth:100,clientHeight:100,onclick:null,onchange:null,click(){},remove(){}};
+ // innerHTML: чистка детей + разбор кнопок с data-атрибутами (для тестов панелей)
+ let _html='';
+ Object.defineProperty(e,'innerHTML',{get(){return _html},set(v){_html=String(v);e.children.length=0;
+   const re=/<button([^>]*)>/g;let m;while((m=re.exec(_html))){const b=el('btn');b.tagName='BUTTON';
+    const attrs=m[1];const g=n=>{const r=new RegExp(n+'="([^"]*)"').exec(attrs);return r?r[1]:undefined};
+    b.dataset.buy=g('data-buy');b.dataset.mode=g('data-mode');b.textContent=(g('data-label')||'');e.children.push(b)}}});
+ e.querySelectorAll=sel=>{const m=/\[data-([a-z]+)\]/.exec(sel||'');if(m)return e.children.filter(c=>c.dataset&&c.dataset[m[1]]!==undefined);
+   return e.children.filter(c=>!sel||sel==='button'?c.tagName==='BUTTON'||true:true)};
+ e.querySelector=sel=>e.querySelectorAll(sel)[0]||null;
  return e}
 const els={};
 const BODY=el('body');BODY.prepend=()=>{};
@@ -43,8 +52,11 @@ global.speechSynthesis={getVoices:()=>[],speak(){},cancel(){},resume(){},pending
 global.SpeechSynthesisUtterance=class{};global.Peer=class{constructor(){this.destroyed=false}on(){}connect(){return{on(){},open:false}}destroy(){}};
 global.screen={orientation:{lock(){return Promise.resolve()}}};
 global.location={pathname:'/',href:'/',search:''};
+global.btoa=s=>Buffer.from(s,'binary').toString('base64');
+global.atob=s=>Buffer.from(s,'base64').toString('binary');
+global.unescape=global.unescape||(s=>s);
 global.THREE=THREE;
-global.setTimeout=()=>0;global.clearTimeout=()=>{};
+const _st=global.setTimeout;global.setTimeout=(f,ms,...a)=>{if(process.env.REAL_TIMERS)return _st(f,ms,...a);return 0};global.clearTimeout=()=>{};
 module.exports={THREE,els,
  stats(){return{meshes,geoms,mats,texs,renders}},
  reset(){meshes=geoms=mats=texs=0},

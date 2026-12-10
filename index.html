@@ -25,7 +25,9 @@ canvas{width:100%!important;height:100%!important}
 h1{font-size:clamp(18px,min(5vw,8vh),42px)}
 #sc,#bars{left:calc(12px + env(safe-area-inset-left,0px))}
 #st,#mute{right:calc(12px + env(safe-area-inset-right,0px))}
-#sc,#tm,#st{top:calc(8px + env(safe-area-inset-top,0px))}
+#sc,#tm,#st,#cmb{top:calc(8px + env(safe-area-inset-top,0px))}
+#cmb{left:12px;top:38px;font-size:19px;font-weight:bold;color:#ff0;text-shadow:0 2px 0 #000;opacity:0;transition:opacity .2s}
+#cmb.on{opacity:1}
 #joy{left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #btns{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .touch #bars{bottom:auto;top:calc(40px + env(safe-area-inset-top,0px));width:160px}
@@ -33,7 +35,7 @@ h1{font-size:clamp(18px,min(5vw,8vh),42px)}
 @media (max-height:480px){
  #menu,#end{gap:4px}
  button,select,input{font-size:14px;padding:6px 10px}
- #sc{font-size:17px}#tm{font-size:19px}#st{font-size:20px}#ch{font-size:14px;top:calc(34px + env(safe-area-inset-top,0px))}
+ #sc{font-size:17px}#tm{font-size:19px}#st{font-size:20px}#cmb{font-size:15px;top:30px}#ch{font-size:14px;top:calc(34px + env(safe-area-inset-top,0px))}
  #joy{width:112px;height:112px}#knob{left:26px;top:26px;width:60px;height:60px}
  #btns{gap:6px}#btns button{width:76px;height:50px;font-size:11px;padding:2px}
  #cb{bottom:110px;font-size:18px;padding:10px 18px}
@@ -61,14 +63,29 @@ button:disabled{opacity:.5;cursor:default}
 <div id="menu"><h1>Удар голубей:<br>Атака дерьмом</h1>
 <div class="row"><input id="nick" maxlength="12" placeholder="Никнейм" value="Голубь"></div><div class="row" id="skins"></div>
 <div class="row"><select id="gq"><option value="a">Графика: авто</option><option value="l">Графика: низкая</option><option value="h">Графика: высокая</option></select><button id="bVib" class="on">📳 Вибро: вкл</button><button id="bLH">🖐 Левша: выкл</button></div>
-<div class="row"><button id="bTut">📖 Обучение</button></div>
+<div class="row"><button id="bTut">📖 Обучение</button><button id="bDaily">📅 Задания дня</button><button id="bShop">🛒 Магазин скинов</button></div>
+<div id="panel" style="display:none;width:min(560px,96vw);background:#0008;border:3px solid #ffd23f;border-radius:14px;padding:12px;text-align:left">
+ <h2 id="ptl" style="margin:0 0 8px;font-size:19px;color:#ffd23f"></h2><div id="pbody" style="font-size:15px;line-height:1.45"></div>
+ <div class="row" style="margin-top:10px"><button id="pclose">Закрыть</button></div></div>
 <div class="row"><select id="mode"><option value="yard">Операция: Улица</option><option value="school">Срыв линейки</option><option value="duel">Стрела 1v1 (Дуэль)</option><option value="hide">Поиск (Прятки)</option><option value="hunt">Охота: охотник vs голубь (1 на 1)</option></select><select id="hrole" style="display:none"><option value="p">Я — голубь (напарник/бот — охотник)</option><option value="h">Я — охотник (напарник/бот — голубь)</option></select><select id="hcfg" style="display:none"><option value="p2">2 голубя / 1 человек</option><option value="h2">1 голубь / 2 человека</option></select></div>
 <div class="row"><button id="bSolo">Одиночная игра (Соло / против Бота)</button><button id="bHost">Создать комнату (Хост)</button></div>
-<div class="row"><input id="code" maxlength="14" placeholder="ID комнаты (golub-12345)" style="width:210px" autocapitalize="off" autocomplete="off"><button id="bJoin">Присоединиться</button></div>
-<div id="lobby" style="display:none"><h2 id="lcode"></h2><button id="bCopy">Скопировать ссылку-приглашение</button><p id="lpl"></p><button id="bStart">СТАРТ</button></div>
+<div class="row"><select id="nmethod" title="Способ подключения"><option value="peer">Связь: сервер PeerJS</option><option value="manual">Связь: прямой обмен кодами (без сервера)</option></select><input id="code" maxlength="14" placeholder="ID комнаты (golub-12345)" style="width:200px" autocapitalize="off" autocomplete="off"><button id="bJoin">Присоединиться</button></div>
+<div id="lobby" style="display:none"><h2 id="lcode"></h2><button id="bCopy">Скопировать ссылку-приглашение</button>
+<div id="man" style="display:none;max-width:520px">
+ <p style="font-size:13px;color:#9ff;margin:6px 0">Прямое подключение по коду (сервер не нужен):<br><span style="color:#fc6;font-size:12px">Лучше всего работает в одной сети/Wi-Fi. В разных сетях иногда нужен включённый VPN или режим PeerJS.</span></p>
+ <button id="bOffer">1. Я ХОСТ — создать код-приглашение</button>
+ <textarea id="offer" readonly placeholder="Код-приглашение появится тут" style="display:none;width:100%;height:70px;font-size:11px;border-radius:8px;padding:6px;margin-top:6px"></textarea>
+ <button id="bCopyOffer" style="display:none">Скопировать код и отправить другу</button>
+ <textarea id="answerIn" placeholder="2. Друг вставит сюда код-ответ" style="width:100%;height:70px;font-size:11px;border-radius:8px;padding:6px;margin-top:8px"></textarea>
+ <button id="bApplyAnswer">Применить код-ответ (хост)</button>
+ <button id="bAcceptOffer" style="display:none;background:#5d5">3. Я ДРУГ — принять приглашение</button>
+ <textarea id="answerOut" readonly placeholder="Код-ответ появится тут — отправьте его хосту" style="display:none;width:100%;height:70px;font-size:11px;border-radius:8px;padding:6px;margin-top:8px"></textarea>
+ <button id="bCopyAnswer" style="display:none">Скопировать код-ответ</button>
+</div>
+<p id="lpl"></p><button id="bStart">СТАРТ</button></div>
 <div id="rec" style="color:#9f9"></div><div id="mpSt" style="font-size:15px;font-weight:bold"></div><div id="stat" style="color:#fc6;min-height:20px"></div>
 <small>ПК: WASD, Пробел/Shift, E/ЛКМ — схватить/огонь, F/ПКМ — сброс</small></div>
-<div id="hud"><div id="sc"></div><div id="tm"></div><div id="st"></div><div id="ch"></div><div id="msg"></div><div id="ov">ОПЕРАЦИЯ: СРЫВ ЛИНЕЙКИ</div><div id="aim"></div><div id="pt"></div><div id="arr"></div><div id="bars"><div id="bar"><i></i></div><div id="am"></div></div></div>
+<div id="hud"><div id="sc"></div><div id="cmb"></div><div id="tm"></div><div id="st"></div><div id="ch"></div><div id="msg"></div><div id="ov">ОПЕРАЦИЯ: СРЫВ ЛИНЕЙКИ</div><div id="aim"></div><div id="pt"></div><div id="arr"></div><div id="bars"><div id="bar"><i></i></div><div id="am"></div></div></div>
 <button id="land" style="display:none;position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:8;font-size:20px"></button><button id="mute">🔊</button><div id="end"></div><div id="rot">Поверните телефон горизонтально для полёта</div>
 <div id="tut"><div class="tc"><h2 id="tt"></h2><p id="tp"></p><div class="row"><button id="tn">Дальше</button><button id="ts">Пропустить</button></div><small id="tk"></small></div></div>
 <div id="login"><h1>Удар голубей:<br>Атака дерьмом</h1><div class="card"><input id="lg" maxlength="12" placeholder="Логин" autocomplete="username"><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button id="bLogin">Войти / Создать профиль</button><div id="lerr"></div></div></div>
