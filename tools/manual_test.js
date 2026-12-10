@@ -27,21 +27,26 @@ await wait(20);
 const offer=api.run(`$('offer').value`);
 ok(!!offer,'хост сгенерировал код-приглашение');
 ok(api.run(`(manUnpack($('offer').value)||{}).t==='offer'`),'код-приглашение читается как offer');
-ok(api.run(`MAN.pc.iceGatheringState==='complete'`),'ICE дождались до полного сбора');
+ok(api.run(`MANCUR.pc.iceGatheringState==='complete'`),'ICE дождались до полного сбора');
 // друг принимает
 api.run(`$('code').value=${JSON.stringify(offer)}`);
-api.run(`MAN.isHost=false;MAN.pc=null;MAN.ch=null;manAcceptOffer()`);
+api.run(`MANCUR=null;manAcceptOffer()`);
 await wait(20);
 const answer=api.run(`$('answerOut').value`);
 ok(!!answer,'друг сгенерировал код-ответ');
 ok(api.run(`(manUnpack($('answerOut').value)||{}).t==='answer'`),'код-ответ читается как answer');
 // хост применяет ответ
-api.run(`window.__hostPc=window.__pcs[0];MAN.pc=window.__hostPc;MAN.isHost=true;$('answerIn').value=${JSON.stringify(answer)};manApplyAnswer()`);
+api.run(`window.__hostPc=MANL.filter(s=>s.isHost)[0].pc;$('answerIn').value=${JSON.stringify(answer)};manApplyAnswer()`);
 await wait(20);
 ok(api.run(`(window.__hostPc.remoteDescription||{}).sdp==='SDP-ANSWER'`),'хост применил SDP-ответ');
 ok(api.run(`window.__calls.some(c=>c[0]==='setRemote'&&c[1]==='answer')`),'setRemoteDescription вызван с answer');
 // интерфейс совместим с PeerJS-соединением
-ok(api.run(`'open' in MAN && typeof MAN.send==='function' && typeof MAN.close==='function'`),'MAN совместим по интерфейсу с PeerJS');
+ok(api.run(`MANL.every(s=>'open' in s&&typeof s.send==='function'&&typeof s.close==='function')`),'слоты совместимы по интерфейсу с PeerJS');
+api.run(`manMakeOffer()`);await wait(20);
+api.run(`manMakeOffer()`);await wait(20);
+ok(api.run(`MANL.filter(s=>s.isHost).length`)===3,'хост выдаёт до 3 приглашений (4 игрока всего)');
+api.run(`manMakeOffer()`);await wait(20);
+ok(api.run(`MANL.filter(s=>s.isHost).length`)===3,'четвёртое приглашение блокируется лимитом');
 // «Присоединиться» в ручном режиме принимает приглашение
 api.run(`manWire()`);
 ok(api.run(`$('code').placeholder.indexOf('приглашение')>=0`),'поле кода переключилось в режим приглашения');

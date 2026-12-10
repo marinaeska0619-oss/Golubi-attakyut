@@ -43,7 +43,13 @@ global.document={getElementById:id=>els[id]||(els[id]=el(id)),querySelectorAll:(
 global.window=global;if(process.env.TOUCH)global.ontouchstart=()=>{};global.innerWidth=1280;global.innerHeight=720;global.devicePixelRatio=1;
 global.visualViewport={width:1280,height:720,addEventListener(){}};
 global.navigator={maxTouchPoints:process.env.TOUCH?5:0,userAgent:'node',vibrate(){},getVoices(){return[]}};
-global.localStorage={_d:{},getItem(k){return this._d[k]??null},setItem(k,v){this._d[k]=String(v)},removeItem(k){delete this._d[k]}};
+// localStorage с поддержкой и методов, и прямого доступа к свойствам (как в браузере)
+global.localStorage=(()=>{const d={};const api={
+ getItem:k=>{const v=d[k];return v===undefined?null:String(v)},
+ setItem:(k,v)=>{d[k]=String(v)},removeItem:k=>{delete d[k]},clear:()=>{for(const k in d)delete d[k]}};
+ return new Proxy(api,{get(t,k){if(k in t)return t[k];return d[k]},set(t,k,v){d[k]=String(v);return true},
+  has(t,k){return k in d||k in t},deleteProperty(t,k){delete d[k];return true},
+  ownKeys(){return Object.keys(d)},getOwnPropertyDescriptor(t,k){if(k in d)return{value:d[k],enumerable:true,configurable:true}}})})();
 global.requestAnimationFrame=()=>0;global.cancelAnimationFrame=()=>{};
 global.performance={now:()=>Date.now()};
 global.addEventListener=()=>{};global.removeEventListener=()=>{};

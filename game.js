@@ -321,16 +321,21 @@ function tintNpc(d){return NPC_TINT_CR[d]||(NPC_TINT_CR[d]=npcMat(d))}
 // видимые метки бонусных целей (кормушка, свадьба, кот, лужа, люк) — одинаково у хоста и клиента
 const BZART=[];
 function bzMake(bz){const g=new THREE.Group();g.position.set(bz.x,0,bz.z);
+ // плавающий маркер: особую цель видно издалека
+ {const mk=new THREE.Group(),ic=new THREE.Mesh(new THREE.OctahedronGeometry(.55,0),new THREE.MeshBasicMaterial({color:0xffd23f}));
+  mk.add(ic);const rg=new THREE.Mesh(new THREE.TorusGeometry(.85,.07,6,16),new THREE.MeshBasicMaterial({color:0xffffff}));
+  rg.rotation.x=Math.PI/2;mk.add(rg);mk.position.y=5.2;mk.name='mk';g.add(mk)}
  if(bz.k==='feeder'){cyl(.09,3.2,0x6b4a2a,-1.1,1.6,0,g);cyl(.09,3.2,0x6b4a2a,1.1,1.6,0,g);box(2.6,.12,1.4,0x8b5a2b,0,3.2,0,g);box(2.4,.1,1.2,0x2e8b3a,0,3.05,0,g);for(let i=0;i<5;i++)SP(g,0xf5deb3,(i-2)*.4,3.3,0,.09)}
  else if(bz.k==='wed'){for(const a of[[-1,-1],[1,-1],[-1,1],[1,1]])cyl(.06,2.4,0xdddddd,a[0]*1.5,1.2,a[1]*1.2,g);
   box(3.4,.12,3,0xffffff,0,2.4,0,g);box(3.5,.4,.15,0xff88aa,0,2.65,-1.5,g);box(3.5,.4,.15,0xff88aa,0,2.65,1.5,g);
   for(const a of[[-1,-1],[1,-1],[-1,1],[1,1]])SP(g,0xffccdd,a[0]*1.4,1.3,a[1]*1.1,.35,.4,.35)}
  else if(bz.k==='cat'){ // толстый чёрный кот: тело, голова, уши, лапы, зелёные глаза
+  const body=new THREE.Mesh(new THREE.SphereGeometry(.85,10,8),mat(0x2b2b2b));body.scale.set(1,.75,1.25);body.position.y=.8;g.add(body);
   box(1.5,.55,.75,0x2b2b2b,0,.42,0,g);box(1.45,.2,.8,0x3a3a3a,.02,.7,0,g);
   for(const s of[-1,1])for(const l of[-1,1]){const pw=new THREE.Mesh(bg(.16,.34,.16),mat(0x2b2b2b));pw.position.set(s*.5,.2,l*.26);g.add(pw)}
-  SP(g,0x2b2b2b,0,.86,-.75,.34,.32,.34);SP(g,0x1e1e1e,0,.98,-1.02,.25,.23,.25);
-  for(const s of[-1,1]){const e=new THREE.Mesh(cnG(.1,.22),mat(0x2b2b2b));e.position.set(s*.22,1.15,-.95);g.add(e)}
-  for(const s of[-1,1])SP(g,0xffe14d,s*.12,.99,-1.24,.09,.09,.06);
+  SP(g,0x2b2b2b,0,1.15,-.75,.44,.42,.44);SP(g,0x1e1e1e,0,1.28,-1.02,.32,.30,.32);
+  for(const s of[-1,1]){const e=new THREE.Mesh(cnG(.12,.28),mat(0x2b2b2b));e.position.set(s*.26,1.60,-.78);g.add(e)}
+  for(const s of[-1,1])SP(g,0xffe14d,s*.14,1.30,-1.33,.11,.11,.07);
   const tl=new THREE.Mesh(bg(.16,.16,.9),mat(0x2b2b2b));tl.position.set(0,1.05,.45);tl.rotation.x=.7;g.add(tl)}
  else if(bz.k==='puddle'){const pd=new THREE.Mesh(new THREE.CircleGeometry(bz.r||3,14),new THREE.MeshBasicMaterial({color:0x4a7fb5,transparent:true,opacity:.8}));pd.rotation.x=-Math.PI/2;pd.position.y=.07;g.add(pd)}
  else if(bz.k==='hatch'){const hh=new THREE.Mesh(new THREE.CircleGeometry(.7,12),new THREE.MeshBasicMaterial({color:0x111111}));hh.rotation.x=-Math.PI/2;hh.position.y=.08;g.add(hh);
@@ -338,7 +343,7 @@ function bzMake(bz){const g=new THREE.Group();g.position.set(bz.x,0,bz.z);
  scene.add(g);return g}
 // list: [{x,z,cd,k,r}] — у хоста это H.bonuses, у клиента — расшифрованный снапшот
 function syncBonusArt(list){const L=list||[];const sig=L.map(b=>b.k+':'+b.x+':'+b.z).join('|');
- if(sig===syncBonusArt.sig){for(let i=0;i<L.length;i++){const g=BZART[i];if(!g)continue;const ready=!L[i].cd;
+ if(sig===syncBonusArt.sig){const tt=(typeof performance!=='undefined'?performance.now():Date.now())/1000;for(let i=0;i<L.length;i++){const g=BZART[i];if(!g)continue;const mk=g.getObjectByName('mk');if(mk){mk.position.y=5.2+Math.sin(tt*2+i)*.35;mk.rotation.y=tt*1.6+i;mk.visible=!L[i].cd}const ready=!L[i].cd;
   g.traverse(o=>{if(o.material&&o.material.transparent!==undefined){o.material.transparent=!ready;o.material.opacity=ready?1:.3}})}return}
  syncBonusArt.sig=sig;for(const g of BZART)scene.remove(g);BZART.length=0;
  for(const b of L)BZART.push(bzMake(b))}
@@ -448,17 +453,18 @@ function lose(t){if($('end').dataset.d)return;if(bc){bc.pend=t;return}$('end').d
 // ---- network: PeerJS (WebRTC P2P, без своего сервера) ----
 // Хост (тот, кто даёт свой ID) считает мир и шлёт снапшоты; клиент шлёт свою позицию и действия.
 const NETMAX=4;let peer=null,hostConn=null,connT=0,idTries=0,autoJoin=null;
+var MANL=[],MANCUR=null;const manAnyOpen=()=>MANL.some(s=>s.open);
 function tx(d,id){try{if(net.host){if(id){const c=net.conns[id];c&&c.open&&c.send(d)}else for(const k in net.conns){const c=net.conns[k];c&&c.open&&c.send(d)}}else hostConn&&hostConn.open&&hostConn.send(d)}catch(e){}}
 net.conn={get open(){return !!(hostConn&&hostConn.open)},send:d=>{try{hostConn.send(d)}catch(e){}}};
 function mpNote(t){stat(t)}
 function showLobby(v){try{const man=$('nmethod').value==='manual';$('lobby').style.display=v?'block':'none';if(v&&man&&typeof manShow==='function')manShow(true)}catch(e){}}
-function refreshMP(){const man=manIsOn(),n=Object.keys(net.conns).length,linked=net.host?(n>0||MAN.open):!!(hostConn&&hostConn.open),up=!!(peer&&!peer.destroyed&&!peer.disconnected),st=linked?'on':(man||up)?'wait':'off';
+function refreshMP(){const man=manIsOn(),n=Object.keys(net.conns).length,linked=net.host?(n>0||manAnyOpen()):!!(hostConn&&hostConn.open),up=!!(peer&&!peer.destroyed&&!peer.disconnected),st=linked?'on':(man||up)?'wait':'off';
 const s=$('mpSt');s.textContent=st==='on'?'🟢 В сети':st==='wait'?'🟡 Ожидание':'🔴 Отключен';
 const cl=!net.host;['bSolo','bHost','bJoin'].forEach(i=>$(i).disabled=cl);$('bStart').style.display=cl?'none':'';
 if(cl||n>0||(net.host&&man)){showLobby(true);$('lcode').textContent=cl?'Подключено к '+net.hostId:(man?'Прямое подключение (без сервера)':'ID комнаты: '+(peer?peer.id:''))}updLobby()}
 function updLobby(){const l=$('lpl');if(!l)return;
 if(!net.host){l.innerHTML='✅ Подключено к хосту. Ждём, пока хост нажмёт СТАРТ…';return}
-const names=Object.keys(net.conns).map(k=>lobby[k]?esc(lobby[k].name):'друг');if(MAN.open&&lobby['man-guest'])names.push(esc(lobby['man-guest'].name)+' (прямое)');
+const names=Object.keys(net.conns).map(k=>lobby[k]?esc(lobby[k].name):'друг');if(manAnyOpen()&&lobby['man-guest'])names.push(esc(lobby['man-guest'].name)+' (прямое)');
 {const mm=$('mode')?$('mode').value:'',tot=1+names.length;
  const w=document.getElementById('mpw');if(w)w.textContent=((mm==='duel'||mm==='hunt')&&tot>2)?'⚠️ Дуэль и охота — на двоих. Втроём-вчетвером играйте в «Улицу», «Линейку» или «Прятки».':''}
 l.innerHTML='Игроков: '+(1+names.length)+' из '+NETMAX+(names.length?'<br>Друзья: <b>'+names.join(', ')+'</b>':'<br>Ждём друзей… отправьте им ID комнаты')}
@@ -499,7 +505,6 @@ function onMsg(d,id,c){if(!d||typeof d!=='object')return;
 if(d.t==='hello'&&net.host&&c){const known=!!net.conns[id];
 if(!known&&Object.keys(net.conns).length>=NETMAX-1){try{c.send({t:'full',r:'В комнате уже '+(NETMAX-1)+' друга'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},400);return}
 lobby[id]={name:String(d.name||'Гость').slice(0,12),skin:Math.max(0,Math.min(SKINS.length-1,d.skin|0))};
-if(id==='man-guest')MAN.guestId='man-guest';
 if(playing&&!known&&!lateJoin(id)){delete lobby[id];try{c.send({t:'full',r:'Раунд уже закончился, начните новый'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},400);return}
 net.conns[id]=c;try{c.send({t:'hi'});if(playing)c.send({t:'start',m:mode})}catch(e){}mpNote('Друг подключился: '+lobby[id].name);refreshMP()}
 else if(d.t==='hi'&&!net.host){mpNote('Подключено! Ждём старта хоста…');updLobby()}
@@ -517,11 +522,11 @@ if(playing){stat('Связь с хостом потеряна');msg('Хост о
 net.host=true;net.id='h';net.hostId=null;lobby={};mpNote('Соединение с хостом закрыто')}
 refreshMP()}
 function copyTxt(t,ok){if(!t||t==='…')return;(navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t):Promise.reject()).then(()=>mpNote(ok),()=>prompt('Скопируйте:',t))}
-function startMP(){if(!manIsOn())initPeer();refreshMP();try{manWire()}catch(e){}}
+function startMP(){try{manWire()}catch(e){}if(!manIsOn())initPeer();refreshMP()}
 function startHost(){if(!net.host)return;fs();mode=$('mode').value;net.id='h';const old=lobby;lobby={h:{name:nick(),skin}};for(const k in net.conns)lobby[k]=old[k]||{name:'Друг',skin:0};
 // прямое (без сервера) подключение тоже считаем гостем хоста
-if(MAN.open&&old['man-guest'])lobby['man-guest']=old['man-guest'];
-if(Object.keys(net.conns).length||MAN.open)tx({t:'start',m:mode});startGame();refreshMP();
+if(manAnyOpen()&&old['man-guest'])lobby['man-guest']=old['man-guest'];
+if(Object.keys(net.conns).length||manAnyOpen())tx({t:'start',m:mode});startGame();refreshMP();
 try{const man=$('nmethod').value==='manual';if(man)showLobby(false)}catch(e){}}
 function _hostBtns(){
 $('bSolo').onclick=$('bStart').onclick=startHost;
@@ -533,101 +538,111 @@ _hostBtns();
 $('bJoin').onclick=()=>{let v=$('code').value.trim().toLowerCase();if(/^\d{5}$/.test(v))v='golub-'+v;connectTo(v)};
 {const q=new URLSearchParams(location.search).get('room');if(q&&/^golub-\d{5}$/i.test(q.trim()))autoJoin=q.trim().toLowerCase()}
 // ================= ВТОРОЙ СПОСОБ СВЯЗИ: прямой WebRTC без сервера =================
-// Хост создаёт приглашение (SDP + ICE), друг вставляет его, получает код-ответ,
-// хост вставляет ответ — соединение установлено. Никакого сигнального сервера.
-const MAN={pc:null,ch:null,isHost:true,state:'idle'};
-const enc=s=>{try{return btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'')}catch(e){return s}};
+// Хост генерирует код-приглашение (SDP+ICE) и присылает другу; друг возвращает код-ответ,
+// хост вставляет ответ — канал открыт. Сигнальный сервер не нужен. Слотов у хоста до 3
+// (итого 4 игрока). PeerJS остаётся: способ переключается в списке «Связь».
+// MANL — все прямые подключения этой вкладки, MANCUR — слот, с которым работает UI.
+const enc=s=>{try{return btoa(unescape(encodeURIComponent(s)))}catch(e){return s}};
 const dec=s=>{try{return decodeURIComponent(escape(atob(s)))}catch(e){return s}};
 const manIsOn=()=>{try{return $('nmethod').value==='manual'}catch(e){return false}};
-function manSetup(){try{return $('nmethod').value==='manual'}catch(e){return false}}
-function manShow(on){['man'].forEach(id=>{const e=$(id);if(e)e.style.display=on?'block':'none'});}
+function manShow(on){const e=$('man');if(e)e.style.display=on?'block':'none'}
 function manNote(t){mpNote(t)}
-function manReset(){try{MAN.ch&&MAN.ch.close();MAN.pc&&MAN.pc.close()}catch(e){}MAN.pc=null;MAN.ch=null;MAN.state='idle';
- $('offer').style.display='none';$('bCopyOffer').style.display='none';$('bAcceptOffer').style.display='none';$('answerOut').style.display='none';$('bCopyAnswer').style.display='none';
- $('answerIn').value='';$('offer').value='';$('answerOut').value=''}
-function manNewPc(){
- if(typeof RTCPeerConnection==='undefined'){manNote('Браузер не поддерживает WebRTC');return null}
- const pc=new RTCPeerConnection({iceServers:ICE});
- MAN.pc=pc;
- pc.onconnectionstatechange=()=>{
-  const st=pc.connectionState;
-  if(st==='connected')manNote('Соединение установлено!');
-  else if(st==='failed'||st==='disconnected'){manNote('Прямое соединение не удалось ('+st+'). Создайте код заново');}
- };
- pc.ondatachannel=e=>{MAN.ch=e.channel;manBind(MAN.ch,true)};
- return pc}
-// ждём полный сбор ICE: иначе в коде не будет адресов и друг не подключится
-function manWaitIce(pc){return new Promise(res=>{if(pc.iceGatheringState==='complete')return res();
- let done=false;const fin=()=>{if(!done){done=true;pc.removeEventListener('icegatheringstatechange',ch);res()}};
- const ch=()=>{if(pc.iceGatheringState==='complete')fin()};
- pc.addEventListener('icegatheringstatechange',ch);
- setTimeout(fin,3500)})}
-function manPack(obj){return enc(JSON.stringify(obj))}
 function manUnpack(txt){try{return JSON.parse(dec(String(txt||'').trim()))}catch(e){return null}}
+// один слот = одно соединение; интерфейс как у PeerJS DataConnection (open/send/close/id)
+function manSlot(asHost){
+ const slot={pc:null,ch:null,isHost:!!asHost,id:'man-'+(MANL.length+1),open:false,
+  send(d){try{if(slot.ch&&slot.ch.readyState==='open')slot.ch.send(JSON.stringify(d))}catch(e){}},
+  close(){try{slot.ch&&slot.ch.close();slot.pc&&slot.pc.close()}catch(e){}}};
+ MANL.push(slot);return slot}
+function manNewPc(slot){
+ if(typeof RTCPeerConnection==='undefined'){manNote('Браузер не поддерживает WebRTC — используйте PeerJS');return null}
+ const pc=new RTCPeerConnection({iceServers:ICE});slot.pc=pc;
+ pc.onconnectionstatechange=()=>{const st=pc.connectionState;
+  if(st==='connected')manNote('Прямое соединение '+slot.id+' установлено!');
+  else if(st==='failed')manNote('Прямое соединение '+slot.id+' не удалось — создайте код заново')};
+ pc.ondatachannel=e=>{slot.ch=e.channel;manBind(slot,e.channel,false)};
+ return pc}
+// ждём полный сбор ICE, иначе в коде не будет адресов и друг не подключится
+function manWaitIce(pc){return new Promise(res=>{if(pc.iceGatheringState==='complete')return res();
+ let done=false;const fin=()=>{if(!done){done=true;res()}};
+ pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')fin()});
+ setTimeout(fin,4000)})}
 function manMakeOffer(){
- manReset();MAN.isHost=true;net.host=true;net.id='h';showLobby(true);const pc=manNewPc();if(!pc)return;
- MAN.ch=pc.createDataChannel('golub',{ordered:true});manBind(MAN.ch,true);
+ if(MANL.filter(s=>s.isHost).length>=NETMAX-1){manNote('Уже максимум друзей ('+(NETMAX-1)+')');return}
+ const slot=manSlot(true);MANCUR=slot;
+ slot.pc=manNewPc(slot);if(!slot.pc)return;
+ slot.ch=slot.pc.createDataChannel('golub',{ordered:true});manBind(slot,slot.ch,true);
+ net.host=true;net.id='h';showLobby(true);
  (async()=>{try{
-  const o=await pc.createOffer();await pc.setLocalDescription(o);await manWaitIce(pc);
-  const code=manPack({t:'offer',v:1,sdp:pc.localDescription});
-  $('offer').value=code;$('offer').style.display='block';$('bCopyOffer').style.display='inline-block';
-  manNote('Код-приглашение готов — скопируйте и отправьте другу');
+  const o=await slot.pc.createOffer();await slot.pc.setLocalDescription(o);await manWaitIce(slot.pc);
+  $('offer').value=enc(JSON.stringify({t:'offer',v:1,i:slot.id,sdp:slot.pc.localDescription}));
+  $('offer').style.display='block';$('bCopyOffer').style.display='inline-block';
+  manNote('Код-приглашение для друга '+slot.id+' готов — скопируйте и отправьте');
  }catch(e){manNote('Ошибка WebRTC: '+e.message)}})()}
 function manAcceptOffer(){
  const o=manUnpack($('code').value||$('answerIn').value);
- if(!o||!o.sdp){manNote('Вставьте код-приглашение (он длинный) в поле выше');return}
- manReset();MAN.isHost=false;const pc=manNewPc();if(!pc)return;
- pc.ondatachannel=e=>{MAN.ch=e.channel;manBind(MAN.ch,false)};
+ if(!o||!o.sdp||o.t!=='offer'){manNote('Вставьте код-приглашение от хоста в поле «ID комнаты» выше');return}
+ const slot=manSlot(false);MANCUR=slot;
+ slot.pc=manNewPc(slot);if(!slot.pc)return;
  (async()=>{try{
-  await pc.setRemoteDescription(o.sdp);const a=await pc.createAnswer();await pc.setLocalDescription(a);await manWaitIce(pc);
-  const code=manPack({t:'answer',v:1,sdp:pc.localDescription});
-  $('answerOut').value=code;$('answerOut').style.display='block';$('bCopyAnswer').style.display='inline-block';
+  await slot.pc.setRemoteDescription(o.sdp);const a=await slot.pc.createAnswer();
+  await slot.pc.setLocalDescription(a);await manWaitIce(slot.pc);
+  $('answerOut').value=enc(JSON.stringify({t:'answer',v:1,i:o.i,sdp:slot.pc.localDescription}));
+  $('answerOut').style.display='block';$('bCopyAnswer').style.display='inline-block';
   manNote('Код-ответ готов — отправьте его хосту');
  }catch(e){manNote('Ошибка WebRTC: '+e.message)}})()}
 function manApplyAnswer(){
- if(MAN.isHost!==true||!MAN.pc){manNote('Сначала создайте код-приглашение (кнопка 1)');return}
+ const slot=MANCUR&&MANCUR.isHost?MANCUR:MANL.filter(s=>s.isHost).pop();
+ if(!slot||!slot.pc){manNote('Сначала создайте код-приглашение (кнопка 1)');return}
  const a=manUnpack($('answerIn').value);
  if(!a||!a.sdp||a.t!=='answer'){manNote('Это не код-ответ — попросите друга прислать его код');return}
- (async()=>{try{await MAN.pc.setRemoteDescription(a.sdp);manNote('Ответ принят, ждём соединения…')}catch(e){manNote('Ошибка: '+e.message)}})()}
-// общий «мост»: канал ручного режима подключаем к той же логике, что и PeerJS
-function manBind(ch,asHost){
+ (async()=>{try{await slot.pc.setRemoteDescription(a.sdp);manNote('Ответ принят, ждём соединения…')}
+  catch(e){manNote('Ошибка: '+e.message)}})()}
+// мост в общую сетевую логику (ту же, что использует PeerJS)
+function manBind(slot,ch,asHost){
  try{ch.binaryType='arraybuffer'}catch(e){}
- ch.onopen=()=>{
-  if(asHost){net.host=true;hostConn=null;net.id='h';
-   MAN.state='open';mpNote('Друг подключился (прямое соединение)');
-   // просим приветствие — дальше всё как у PeerJS
+ ch.onopen=()=>{slot.open=true;
+  if(asHost){
+   if(!net.conns[slot.id])net.conns[slot.id]=slot;
+   if(!lobby[slot.id])lobby[slot.id]={name:'Друг',skin:0};
+   mpNote('Друг подключился напрямую ('+slot.id+')');updLobby();
   }else{
-   net.host=false;hostConn=MAN;net.id='man';net.hostId='man';
-   try{ch.send(JSON.stringify({t:'hello',name:nick(),skin}))}catch(e){}
-   mpNote('Соединены напрямую! Ждём старта хоста…')}
+   net.host=false;net.id='man-guest';net.hostId='man';hostConn=slot;lobby={};
+   try{slot.send({t:'hello',name:nick(),skin})}catch(e){}
+   mpNote('Соединены напрямую! Ждём старта хоста…');
+  }
   refreshMP()};
- ch.onmessage=e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}onMsg(d,asHost?MAN.guestId:'man-host',MAN)};
- ch.onclose=()=>{if(asHost)onLeave(MAN.guestId,MAN);else onLeave('man-host',MAN)};
+ ch.onmessage=e=>{let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}onMsg(d,asHost?slot.id:'man-host',slot)};
+ ch.onclose=()=>{slot.open=false;
+  if(asHost)onLeave(slot.id,slot);
+  else{lobby={};hostConn=null;net.host=true;net.id='h';net.hostId=null;mpNote('Прямое соединение закрыто')}
+  refreshMP()};
  ch.onerror=()=>{};
 }
-// «объект соединения» с тем же интерфейсом, что у PeerJS DataConnection
-Object.defineProperty(MAN,'open',{get(){return !!(MAN.ch&&MAN.ch.readyState==='open')}});
-MAN.send=d=>{if(MAN.ch&&MAN.ch.readyState==='open')MAN.ch.send(JSON.stringify(d))};
-MAN.close=()=>{try{MAN.ch&&MAN.ch.close();MAN.pc&&MAN.pc.close()}catch(e){}};
-MAN.id='man';
-// привязка обработчиков к кнопкам режима
 function manWire(){
- $('bOffer').onclick=manMakeOffer;
- $('bAcceptOffer').onclick=manAcceptOffer;
- $('bApplyAnswer').onclick=manApplyAnswer;
- $('bCopyOffer').onclick=()=>copyTxt($('offer').value,'Код-приглашение скопировано');
- $('bCopyAnswer').onclick=()=>copyTxt($('answerOut').value,'Код-ответ скопирован');
- const sel=$('nmethod');
- const onMode=()=>{const man=sel.value==='manual';manShow(man&&($('lobby').style.display!=='none'||true));
+ if(manWire.done){const sel=$('nmethod');if(sel)sel.onchange&&sel.onchange();return}manWire.done=1;
+ const bind=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+ bind('bOffer',manMakeOffer);
+ bind('bAcceptOffer',manAcceptOffer);
+ bind('bApplyAnswer',manApplyAnswer);
+ bind('bCopyOffer',()=>copyTxt($('offer').value,'Код-приглашение скопировано'));
+ bind('bCopyAnswer',()=>copyTxt($('answerOut').value,'Код-ответ скопирован'));
+ const sel=$('nmethod');if(!sel)return;
+ const onMode=()=>{const man=sel.value==='manual';
   $('bJoin').textContent=man?'Принять код':'Присоединиться';
   $('code').placeholder=man?'Вставьте код-приглашение от хоста':'ID комнаты (golub-12345)';
-  try{localStorage.pg_nm=sel.value}catch(e){}if(man){mpNote('Прямой режим: без сервера, код длинный — передайте его любым мессенджером');refreshMP()}};
- sel.onchange=()=>{onMode();if(sel.value!=='manual'&&typeof initPeer==='function')initPeer();refreshMP()};try{const v=localStorage.pg_nm;if(v==='manual')sel.value='manual'}catch(e){}onMode();
- // «Присоединиться» в ручном режиме = принять приглашение
- const oldJoin=$('bJoin').onclick;
- $('bJoin').onclick=()=>{if(sel.value==='manual'){manAcceptOffer()}else oldJoin&&oldJoin()};
+  $('bHost').textContent=man?'Создать код-приглашение':'Создать комнату (Хост)';
+  $('bJoin').disabled=!man&&!net.host;$('bHost').disabled=!man&&!net.host;
+  if(man)manNote('Прямой режим: без сервера. Код длинный — передайте его любым мессенджером')
+  try{localStorage.pg_nm=sel.value}catch(e){}};
+ sel.onchange=onMode;try{if(localStorage.pg_nm==='manual')sel.value='manual'}catch(e){}onMode();
+ $('bJoin').onclick=()=>{if(sel.value==='manual'){manAcceptOffer();return}
+  let v=$('code').value.trim().toLowerCase();if(/^\d{5}$/.test(v))v='golub-'+v;connectTo(v)};
+ $('bHost').onclick=()=>{if(sel.value==='manual'){mode=$('mode').value;showLobby(true);$('lcode').textContent='Прямое подключение (без сервера)';manMakeOffer();return}
+  if(!net.host)return;mode=$('mode').value;
+  if(!peer||!peer.open){mpNote('Ждём подключения к серверу PeerJS…');return}
+  showLobby(true);$('lcode').textContent='ID комнаты: '+peer.id;refreshMP()};
 }
-
 // ---- street map ----
 function street(){const cB=['#c9b89a','#b9c3c9','#d6c9a8','#c0b0a0','#cdb8a0','#a9b4bd'],seg=[[-105,-76,22],[-64,-41,26],[-29,-12,18],[12,29,24],[41,64,20],[76,105,28]];seg.forEach((q,i)=>{for(const s of[-1,1]){const h=q[2]+(s>0?2:-2)*(i%2?1:-1);block(14,h,q[1]-q[0],s*52,(q[0]+q[1])/2,cB[(i+(s>0?3:0))%6]);for(let y=4;y<h-2;y+=4)for(let z=q[0]+4;z<=q[1]-4;z+=8){box(1.4,.15,2.6,0x777777,s*44.4,y,z);box(.05,.9,2.6,0x444444,s*43.8,y+.5,z)}}});for(const s of[-1,1]){block(14,26,93,s*100,-58.5,'#b8a690');block(14,26,93,s*100,58.5,'#a9b4bd');block(12,20,24,s*112,0,'#9a8f80')}block(214,24,12,0,-108,'#d6c9a8');block(214,20,12,0,108,'#c0b0a0');
 box(20,.08,220,0x30363b,0,.04,0);for(const s of[-1,1]){box(16,.14,220,0x9d9d97,s*18.5,.07,0);box(.5,.24,220,0xc8c8c0,s*10.2,.12,0);box(.15,.02,220,0xffffff,s*9,.09,0);box(18,.03,220,0x5a8a4a,s*36,.03,0)}
@@ -947,7 +962,7 @@ else if(bc){flock.forEach(p=>p.visible=false);cam.position.lerp(V(bc.cx,3.2,bc.c
 else{flock.forEach(p=>p.visible=false);const hh=duel?4.5:role?3.5:8,ld=duel?0:role?1.5:-3,want=V(me.x-f.x*9.5,me.y+hh,me.z-f.z*9.5);cam.position.lerp(want,Math.min(1,dt*8));if(cam.position.y<2)cam.position.y=2;cam.lookAt(me.x+f.x*6,me.y+ld,me.z+f.z*6)}
 // hud
 hudShow('ov',cut>0?'block':'none');{const ng=!cr&&!duel&&!role&&!auto&&!bc&&!(cut>0)&&(me.land||me.y<=1.7);hudShow('land',ng?'block':'none');hudSet('land',me.land?'Взлёт [G]':'Посадка [G]')}
-if(S){hudSet('sc',vs?'Счёт: '+S.p.map(p=>p[6]).join(' : ')+(hunt?' (до 3)':' (до 5)'):'Хаос: '+S.sc);
+if(S){hudSet('sc',vs?'Счёт: '+S.p.slice().sort((a,b)=>b[6]-a[6]).map(p=>(p[0]===net.id?'★ ':'')+(p[10]||'?')+' '+p[6]).join(' : ')+(hunt?' (до 3)':' (до 5)'):'Хаос: '+S.sc);
 hudSet('tm',duel?'':Math.max(0,Math.ceil((hunt?150:180)-S.tm))+' c');
 hudSet('st',vs||mode==='hide'?'':'★'.repeat(S.wl)+'☆'.repeat(5-S.wl));
 {const cb=H&&!net.host?S.cb:H?H.combo:0,cm=cb>=10?4:cb>=6?3:cb>=3?2:1,e=$('cmb');
