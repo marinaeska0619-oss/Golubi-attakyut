@@ -56,5 +56,53 @@ ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/lose/.test(s)
 // онлайн: клиент слышит фразы хоста
 api.run(`voxUntil=0;window.__got=[];window.__played.length=0;onMsg({t:'vox',k:'police'},'g1',null)`);
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/police/.test(s)),'клиент получает озвучку по сети');
+
+// ---------- записанные реплики NPC ----------
+const nSay=JSON.parse(api.run(`JSON.stringify(Object.keys(VOXS))`));
+api.run(`window.__miss=[];for(const id in VOXS){if(!VOXS[id][0])window.__miss.push(id)}`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__miss)`)).length===0,'у каждой реплики NPC есть файл ('+nSay.length+' шт.)');
+const pools=JSON.parse(api.run(`JSON.stringify(Object.fromEntries(Object.entries(VOXB).map(([k,v])=>[k,v.length])))`));
+ok(Object.values(pools).every(n=>n>0),'пулы реплик не пустые ('+Object.keys(pools).length+' типов)');
+
+// файлы на диске
+const bad=JSON.parse(api.run(`JSON.stringify(Object.entries(VOXS).filter(([k,v])=>!v[0]).map(([k])=>k))`));
+ok(bad.length===0,'таблица реплик заполнена');
+
+api.run(`sayT=0;window.__played.length=0;sayAudio('PH.g.ph0',1)`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`))[0]==='snd/say/PH_g_ph0.mp3','реплика бабки играет нужным файлом');
+
+// бабка говорит смешно: скорость не ровно 1
+const rates=[];
+for(let i=0;i<8;i++){
+ api.run(`sayT=0;window.__ab=null;sayAudio('PH.g.ph0',1)`);
+ rates.push(JSON.parse(api.run(`JSON.stringify({r:sayCur?sayCur.playbackRate:1})`)).r);
+}
+ok(rates.every(r=>r>1),'голос бабки всегда ускорен (смешная подача)');
+ok(new Set(rates).size>1,'голос бабки звучит по-разному от реплики к реплике');
+api.run(`sayT=0;window.__played.length=0;sayAudio('PH.m.ph0',1)`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`))[0]==='snd/say/PH_m_ph0.mp3','реплики прохожих тоже озвучены');
+
+// реплики не наезжают друг на друга
+api.run(`sayT=0;window.__played.length=0;sayAudio('PH.g.ph0',1);sayAudio('PH.g.ph1',1)`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).length===1,'реплики NPC не накладываются');
+
+// выключенный голос / мьют
+api.run(`sayT=0;voxOn=false;window.__played.length=0;sayAudio('PH.g.ph0',1)`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).length===0,'при выключенном голосе реплики молчат');
+api.run(`voxOn=true;sayT=0;muted=true;window.__played.length=0;sayAudio('PH.g.ph0',1)`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).length===0,'кнопка 🔇 глушит реплики NPC');
+api.run(`muted=false`);
+
+// событие say с id реплики доходит до say()
+api.run(`sayT=0;window.__played.length=0;handleEv(['say',0,'Ах ты чорт окаянный!',1.7,'PH.g.ph0'])`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/PH_g_ph0/.test(s)),'событие «say» проигрывает запись');
+
+// в живой игре NPC говорят записанным голосом, а не синтезом
+api.run(`sayT=0;window.__played.length=0;lobby={h:{name:"T",skin:0}};net.id="h";net.host=true;mode='yard';startGame();`);
+for(let i=0;i<6;i++){T+=16.7;api.run('loop('+T+')')}
+api.run(`sayT=0;window.__played.length=0;H.npcs[0].sT=-999;H.t=10;sayN(0,H.npcs[0],0);`);
+for(let i=0;i<5;i++){T+=16.7;api.run('loop('+T+')')}
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/snd\/say\/PH_/.test(s)),'NPC в игре говорит записанным голосом');
+
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);
