@@ -22,7 +22,7 @@ const TUT=[['🐦 Полёт',isTouch?'Левый джойстик задаёт 
 ['🔫 Охота 1 на 1','Один игрок — голубь, другой — охотник с ружьём. Охотник ходит по земле: прицел сам подтягивается к голубю, если тот перед ним (ЛКМ / E — выстрел, Shift — бег). Голубь бомбит помётом (F / ПКМ): 4 попадания — охотник зашкварен. Побеждает тот, кто первым набрал 3 победы, либо у кого больше за 150 секунд.'],
 ['🔥 Комбо',isTouch?'Попадай по людям подряд — множитель растёт: 3 попадания = x2, 6 = x3, 10 = x4. Промах или 6 секунд без попаданий сбрасывают серию.':'Попадай по людям подряд — множитель растёт: 3 попадания = x2, 6 = x3, 10 = x4. Промах или 6 секунд без попаданий сбрасывают серию.'],
 ['🎯 Особые цели',isTouch?'На карте есть кормушка (x4), свадебный стол (x3), толстый кот (x2, мяукает), лужа (x2) и люк (x2). Попадёшь — много очков, потом цель «остывает» и гаснет.':'На карте есть кормушка (x4), свадебный стол (x3), толстый кот (x2, мяукает), лужа (x2) и люк (x2). Попадёшь — много очков, потом цель «остывает» и гаснет.'],
-['📅 Задания и монеты',isTouch?'В меню кнопки «Задания дня» и «Магазин скинов». За раунды и задания дают монеты, за монеты открываются скины.':'В меню кнопки «Задания дня» и «Магазин скинов». За раунды и задания дают монеты, за монеты открываются скины.'],
+['📅 Задания и скины',isTouch?'В меню кнопки «Задания дня» и «Скины за задания». Каждое закрытое задание приближает новый скин: 1, 3, 6, 10, 15 и 20 заданий. Задания обновляются каждый день.':'В меню кнопки «Задания дня» и «Скины за задания». Каждое закрытое задание приближает новый скин: 1, 3, 6, 10, 15 и 20 заданий. Задания обновляются каждый день.'],
 ['👥 Игра с друзьями',isTouch?'В комнате до 4 игроков. Способ связи «Связь» переключается: сервер PeerJS по ID комнаты или прямой обмен кодами без сервера.':'В комнате до 4 игроков. Способ связи «Связь» переключается: сервер PeerJS по ID комнаты или прямой обмен кодами без сервера.']];
 let tI=0;const tutDone=()=>{$('tut').style.display='none';try{localStorage.pg_tut=1;localStorage.pg_tip=1}catch(e){}};
 function tutShow(){const t=TUT[tI];$('tt').textContent=t[0];$('tp').textContent=t[1];$('tk').textContent=(tI+1)+' / '+TUT.length;$('tn').textContent=tI<TUT.length-1?'Дальше':'Понятно!';$('tut').style.display='flex'}
@@ -380,8 +380,8 @@ const US=()=>{try{return JSON.parse(localStorage.pg_users||'{}')}catch(e){return
 function addCoins(n){if(!cur||!n)return;try{const u=US();if(u[cur]){u[cur].coins=Math.max(0,(u[cur].coins|0)+n);localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
 function coins(){try{const u=US();return cur&&u[cur]?u[cur].coins|0:0}catch(e){return 0}}
 function owned(){try{const u=US();return cur&&u[cur]?(u[cur].own||[0]):[0]}catch(e){return[0]}}
-function buySkin(i){const c=coins(),p=SKINS[i][1];if(owned().includes(i))return false;if(c<p)return false;
- try{const u=US();u[cur].coins=c-p;u[cur].own=(u[cur].own||[0]).concat([i]);localStorage.pg_users=JSON.stringify(u)}catch(e){return false}return true}
+// скины НЕ покупаются: только за выполненные задания (own оставлен для совместимости старых профилей)
+function buySkin(){return false}
 const PTEST=()=>{try{return !net.host||net.id==='h'}catch(e){return false}};
 function saveRec(sc){if(!cur)return;try{const u=US();if(u[cur]&&sc>u[cur].best){u[cur].best=sc;localStorage.pg_users=JSON.stringify(u)}}catch(e){}
  addCoins(Math.max(5,Math.round((sc||0)/4)));stInc({games:1});dailyProgress(null,sc||0)}
@@ -389,62 +389,80 @@ function saveRec(sc){if(!cur)return;try{const u=US();if(u[cur]&&sc>u[cur].best){
 function st(){try{const u=US();return cur&&u[cur]?(u[cur].st||{}):{}}catch(e){return{}}}
 function stInc(obj){if(!cur)return;try{const u=US();if(u[cur]){const q=u[cur].st||(u[cur].st={});for(const k in obj)q[k]=(q[k]|0)+obj[k];localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
 // ----- ежедневные задания (3 штуки, обновляются раз в сутки) -----
+// n — сколько нужно для выполнения задания; q — сколько даёт одно игровое событие
 const DAILY_POOL=[
- {k:'hits',n:20,txt:'Облить 20 человек',rw:150},
- {k:'cars',n:3,txt:'Включить сигнализацию (облить 3 машины)',rw:120},
- {k:'combo',n:5,txt:'Сделать комбо из 5 попаданий',rw:130},
- {k:'lift',n:3,txt:'Поднять 3 человек в воздух',rw:120},
- {k:'bonus',n:3,txt:'Попасть по особой цели 3 раза',rw:100},
- {k:'score',n:2500,txt:'Набрать 2500 очков за раунд',rw:200},
- {k:'feed',n:4,txt:'Склевать 4 вкусняшки',rw:80}
+ {k:'hits',n:20,q:1,txt:'Облить 20 человек',rw:150},
+ {k:'cars',n:3,q:1,txt:'Облить 3 машины (сигнализация)',rw:120},
+ {k:'combo',n:5,q:1,txt:'Сделать комбо из 5 попаданий',rw:130},
+ {k:'lift',n:3,q:1,txt:'Поднять 3 человек в воздух',rw:120},
+ {k:'bonus',n:3,q:1,txt:'Попасть по особой цели 3 раза',rw:100},
+ {k:'score',n:2500,q:0,txt:'Набрать 2500 очков за раунд',rw:200},
+ {k:'feed',n:4,q:1,txt:'Склевать 4 вкусняшки',rw:80}
 ];
+// сколько заданий нужно закрыть, чтобы открыть каждый скин
+const SKIN_GOALS=[0,1,3,6,10,15,20];
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function dailyLoad(){if(!cur)return null;try{const u=US(),q=u[cur];if(!q)return null;
  if(!q.daily||q.daily.day!==dayKey()){const pool=DAILY_POOL.slice().sort(()=>R()-.5).slice(0,3);
-  q.daily={day:dayKey(),items:pool.map(p=>({k:p.k,need:p.n,rw:p.rw,txt:p.txt,got:0,ok:0})),done:0};
+  q.daily={day:dayKey(),items:pool.map(p=>({k:p.k,need:p.n,q:p.q||1,rw:p.rw,txt:p.txt,got:0,ok:0})),done:0};
   localStorage.pg_users=JSON.stringify(u)}
  return q.daily}catch(e){return null}}
 function dailyProgress(k,val){const d=dailyLoad();if(!d||!cur)return;
- let changed=false;for(const it of d.items){if(it.ok)continue;
-  if(k&&it.k===k){it.got+=val||1}
-  else if(!k&&it.k==='score'&&val>=it.need){it.got=Math.max(it.got,val)}
-  if(it.got>=it.need){it.ok=1;it.got=it.need;d.done++;changed=true;addCoins(it.rw);msg('ЗАДАНИЕ ВЫПОЛНЕНО: '+it.txt+' +'+it.rw+' монет',2600);SFX.fanfare()}}
+ let changed=false;
+ for(const it of d.items){if(it.ok)continue;
+  if(k&&it.k===k)it.got+=(val||1)*(it.q||1);
+  else if(!k&&it.k==='score'&&val>=it.need)it.got=Math.max(it.got,val);
+  if(it.got>=it.need){it.ok=1;it.got=it.need;d.done++;changed=true;addCoins(it.rw);
+   goalsInc();const lk=skillAvail();
+   msg('ЗАДАНИЕ ВЫПОЛНЕНО: '+it.txt+' +'+it.rw+'🪙'+(lk>=0?' — открыт скин «'+SKINS[lk][0]+'»!':''),3000);SFX.fanfare()}}
  if(k!==null||changed){try{const u=US();u[cur].daily=d;localStorage.pg_users=JSON.stringify(u)}catch(e){}}}
 function dailyPanel(){const d=dailyLoad();if(!d)return '<div>Войдите в профиль, чтобы получать задания.</div>';
  const rows=d.items.map(it=>'<div style="margin:4px 0">'+(it.ok?'✅':'▫️')+' '+esc(it.txt)+' — <b>'+Math.min(it.got,it.need)+'/'+it.need+'</b> <span style="color:#9f9">(+'+it.rw+'🪙)</span></div>').join('');
+ const nx=SKINS.findIndex((k,i)=>i>0&&!skinOk(i));
  return '<div style="margin-bottom:8px">Серия дня: выполнено <b>'+d.done+' из '+d.items.length+'</b>. Новые задания — после полуночи.</div>'+rows+
- '<div style="margin-top:8px;color:#fc6">Монеты: <b>'+coins()+'</b> 🪙</div>'}
+ '<div style="margin-top:8px;color:#fc6">Монеты: <b>'+coins()+'</b> 🪙 | Заданий всего: <b>'+goalsDone()+'</b></div>'+
+ '<div style="margin-top:6px;color:#9ff">'+(nx>0?'Следующий скин «'+esc(SKINS[nx][0])+'» — через '+(SKIN_GOALS[nx]-goalsDone())+' заданий.':'Все скины открыты! 🎉')+'</div>'}
 try{$('lg').value=localStorage.pg_cur||''}catch(e){}
 const best=()=>{try{const u=US();return cur&&u[cur]?u[cur].best|0:0}catch(e){return 0}};
-function recText(){const b=best(),nx=SKINS.find(k=>k[1]>b&&!skinOk(SKINS.indexOf(k))),q=st();
- return 'Профиль: '+cur+' | Рекорд: '+b+' | 🪙 '+coins()+(nx?' | След. скин: '+nx[0]+' ('+nx[1]+' очк.)':' | Все скины открыты!')
+function recText(){const nx=SKINS.findIndex((k,i)=>i>0&&!skinOk(i)),q=st();
+ return 'Профиль: '+cur+' | 🎯 заданий выполнено: '+goalsDone()+' | 🪙 '+coins()
+ +' | Рекорд: '+best()+(nx>0?' | след. скин «'+SKINS[nx][0]+'» — через '+(SKIN_GOALS[nx]-goalsDone())+' зад.':' | все скины открыты!')
  +((q.lifts||q.cars)?' | поднято: '+(q.lifts|0)+', машин: '+(q.cars|0):'')}
-const skinOk=i=>i===0||owned().includes(i)||best()>=SKINS[i][1];
+// скины открываются за закрытые задания дня (всего за всё время)
+function goalsDone(){try{const u=US();return cur&&u[cur]?(u[cur].goals|0):0}catch(e){return 0}}
+function goalsInc(){if(!cur)return;try{const u=US();if(u[cur]){u[cur].goals=(u[cur].goals|0)+1;localStorage.pg_users=JSON.stringify(u)}}catch(e){}}
+const skinOk=i=>i===0||owned().includes(i)||goalsDone()>=(SKIN_GOALS[i]||0);
+// следующий скин, который откроется сам (для подсказки)
+function skillAvail(){for(let i=1;i<SKINS.length;i++)if(!skinOk(i)&&goalsDone()>=((SKIN_GOALS[i]||0)-1))return i;return -1}
+function goalsLeft(i){const left=(SKIN_GOALS[i]||0)-goalsDone();return left<=1?'откроется за 1 задание':'нужно ещё заданий: '+left}
 function renderSkins(){const bs=best(),box_=$('skins');box_.innerHTML='';if(skin>0&&!skinOk(skin))skin=0;
  SKINS.forEach((k,i)=>{const b=document.createElement('button'),ok=skinOk(i);
-  b.textContent=ok?k[0]:'🔒 '+k[0]+' ('+k[1]+' очк. или '+Math.round(k[1]/3)+'🪙)';
+  b.textContent=ok?k[0]:'🔒 '+k[0]+' (заданий: '+goalsDone()+'/'+(SKIN_GOALS[i]||0)+')';
   b.disabled=!ok;b.classList.toggle('on',i===skin);
   b.onclick=()=>{if(!ok)return;skin=i;try{localStorage.pg_skin=skin}catch(e){}renderSkins()};box_.appendChild(b)})}
 try{const sv=+localStorage.pg_skin;if(sv>=0&&sv<SKINS.length&&skinOk(sv))skin=sv}catch(e){}
-// ---- магазин скинов ----
-function shopPanel(){const c=coins(),bs=best();let h='<div style="margin-bottom:6px">Монеты: <b>'+c+'</b> 🪙 <span style="color:#9ff">(даются за каждый раунд и за задания дня)</span></div>';
- h+='<div style="margin-bottom:6px">Рекорд: <b>'+bs+'</b> — скины открываются и за рекорд тоже.</div>';
- SKINS.forEach((k,i)=>{const has=skinOk(i),canBuy=c>=Math.round(k[1]/3);
+// ---- скины за выполненные задания ----
+function shopPanel(){
+ let h='<div style="margin-bottom:6px">Выполнено заданий: <b>'+goalsDone()+'</b> 🎯 <span style="color:#9ff">(каждое закрытое задание дня приближает новый скин)</span></div>';
+ h+='<div style="margin-bottom:8px;color:#fc6">Монеты за задания: '+coins()+' 🪙</div>';
+ SKINS.forEach((k,i)=>{const has=skinOk(i),need=SKIN_GOALS[i]||0;
   h+='<div style="display:flex;align-items:center;gap:8px;margin:5px 0">'+
-   '<div style="flex:1">'+esc(k[0])+(i===skin?' <span style="color:#7f7">(выбран)</span>':'')+'</div>'+
-   (has?'<button data-buy="'+i+'" data-mode="pick" style="font-size:13px;padding:4px 10px">Выбрать</button>'
-       :'<button data-buy="'+i+'" data-mode="buy" '+(canBuy?'':'disabled')+' style="font-size:13px;padding:4px 10px">Купить '+Math.round(k[1]/3)+'🪙</button>')+
+   '<div style="flex:1">'+(has?'':'🔒 ')+esc(k[0])+(i===skin?' <span style="color:#7f7">(выбран)</span>':'')+
+    (has?' <span style="color:#9f9;font-size:13px">заданий: '+need+'</span>'
+         :' <span style="color:#9ff;font-size:13px">'+goalsDone()+'/'+need+' — '+goalsLeft(i)+'</span>')+'</div>'+
+   (has?'<button data-buy="'+i+'" data-mode="pick" style="font-size:13px;padding:4px 10px">Выбрать</button>':'')+
    '</div>'});
+ h+='<div style="margin-top:8px;font-size:13px;color:#9ff">Задания дня обновляются каждый день — закрывай их и открывай скины.</div>';
  return h}
-function openPanel(title,html,onBtn){$('ptl').textContent=title;$('pbody').innerHTML=html;$('panel').style.display='block';
+function openPanel(title,html){
+ $('ptl').textContent=title;$('pbody').innerHTML=html;$('panel').style.display='block';
  $('pbody').querySelectorAll('button[data-buy]').forEach(b=>{b.onclick=()=>{
-  const i=+b.dataset.buy;
-  if(b.dataset.mode==='buy'){if(buySkin(i)){msg('Куплено: '+SKINS[i][0],1800);skin=i;try{localStorage.pg_skin=skin}catch(e){}}else msg('Не хватает монет',1500)}
-  else{skin=i;try{localStorage.pg_skin=skin}catch(e){}msg('Скин выбран: '+SKINS[i][0],1500)}
+  const i=+b.dataset.buy;if(!skinOk(i))return;
+  skin=i;try{localStorage.pg_skin=skin}catch(e){}msg('Скин выбран: '+SKINS[i][0],1500);
   renderSkins();openPanel(title,shopPanel())}})}
 renderSkins();
 $('bDaily').onclick=()=>{openPanel('📅 Задания дня',dailyPanel())};
-$('bShop').onclick=()=>{openPanel('🛒 Магазин скинов',shopPanel())};
+$('bShop').onclick=()=>{openPanel('🎨 Скины за задания',shopPanel())};
 $('pclose').onclick=()=>{$('panel').style.display='none'};
 $('bLogin').onclick=()=>{const l=$('lg').value.trim().slice(0,12),p=$('pw').value;if(l.length<2||p.length<3){$('lerr').textContent='Логин от 2 символов, пароль от 3';return}const u=US();if(u[l]&&u[l].h!==hs(p)){$('lerr').textContent='Неверный пароль';return}if(!u[l])u[l]={h:hs(p),best:0};try{localStorage.pg_users=JSON.stringify(u);localStorage.pg_cur=l}catch(e){}cur=l;$('nick').value=l;$('nick').readOnly=true;$('login').style.display='none';$('rec').textContent=recText();renderSkins();startMP()};
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('bLogin').click()});
