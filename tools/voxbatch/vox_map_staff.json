@@ -1,0 +1,332 @@
+{
+ "PHX3.z.zo0": {
+  "file": "snd/say/PHX3_z_zo0.mp3",
+  "txt": "Дети, строимся парами!",
+  "v": "m",
+  "ms": 2260
+ },
+ "PHX3.z.zo1": {
+  "file": "snd/say/PHX3_z_zo1.mp3",
+  "txt": "Не толкаемся, пожалуйста!",
+  "v": "m",
+  "ms": 1710
+ },
+ "PHX3.z.zo2": {
+  "file": "snd/say/PHX3_z_zo2.mp3",
+  "txt": "Бантик поправь!",
+  "v": "m",
+  "ms": 1000
+ },
+ "PHX3.z.zo3": {
+  "file": "snd/say/PHX3_z_zo3.mp3",
+  "txt": "Журнал у меня, всё запишу!",
+  "v": "m",
+  "ms": 1990
+ },
+ "PHX3.z.zo4": {
+  "file": "snd/say/PHX3_z_zo4.mp3",
+  "txt": "Тихо, директор говорит!",
+  "v": "m",
+  "ms": 1790
+ },
+ "PHX3.z.zo5": {
+  "file": "snd/say/PHX3_z_zo5.mp3",
+  "txt": "Родители, отойдите от линии!",
+  "v": "m",
+  "ms": 2150
+ },
+ "PHX3.z.zo6": {
+  "file": "snd/say/PHX3_z_zo6.mp3",
+  "txt": "Первоклашки, за мной!",
+  "v": "m",
+  "ms": 1520
+ },
+ "PHX3.z.zo7": {
+  "file": "snd/say/PHX3_z_zo7.mp3",
+  "txt": "Кто опять без сменки?!",
+  "v": "m",
+  "ms": 1920
+ },
+ "PHX3.z.zo8": {
+  "file": "snd/say/PHX3_z_zo8.mp3",
+  "txt": "Где мой список классов?!",
+  "v": "m",
+  "ms": 1610
+ },
+ "PHX3.z.zo9": {
+  "file": "snd/say/PHX3_z_zo9.mp3",
+  "txt": "Это не по расписанию!",
+  "v": "m",
+  "ms": 1520
+ },
+ "PHX3.z.zo10": {
+  "file": "snd/say/PHX3_z_zo10.mp3",
+  "txt": "Голубь, в журнал тебя!",
+  "v": "m",
+  "ms": 1780
+ },
+ "PHX3.z.zo11": {
+  "file": "snd/say/PHX3_z_zo11.mp3",
+  "txt": "Не бегаем, не бегаем!",
+  "v": "m",
+  "ms": 1900
+ },
+ "PHX3.z.zo12": {
+  "file": "snd/say/PHX3_z_zo12.mp3",
+  "txt": "Я завуч, меня слушать надо!",
+  "v": "m",
+  "ms": 2290
+ },
+ "PHX3.z.zo13": {
+  "file": "snd/say/PHX3_z_zo13.mp3",
+  "txt": "Дети, только без паники!",
+  "v": "m",
+  "ms": 2240
+ },
+ "PHX3.z.zo14": {
+  "file": "snd/say/PHX3_z_zo14.mp3",
+  "txt": "Опять нарушение дисциплины!",
+  "v": "m",
+  "ms": 2350
+ },
+ "PHX3.zh.zo0": {
+  "file": "snd/say/PHX3_zh_zo0.mp3",
+  "txt": "Мой любимый жакет!",
+  "v": "g",
+  "ms": 1650
+ },
+ "PHX3.zh.zo1": {
+  "file": "snd/say/PHX3_zh_zo1.mp3",
+  "txt": "Это хулиганство, я запишу!",
+  "v": "g",
+  "ms": 2360
+ },
+ "PHX3.zh.zo2": {
+  "file": "snd/say/PHX3_zh_zo2.mp3",
+  "txt": "Хорошо, что не на журнал!",
+  "v": "g",
+  "ms": 1570
+ },
+ "PHX3.zh.zo3": {
+  "file": "snd/say/PHX3_zh_zo3.mp3",
+  "txt": "Вызовите уборщицу, срочно!",
+  "v": "g",
+  "ms": 2120
+ },
+ "PHX3.zh.zo4": {
+  "file": "snd/say/PHX3_zh_zo4.mp3",
+  "txt": "Директор, вы это видели?!",
+  "v": "g",
+  "ms": 1780
+ },
+ "PHX3.zh.zo5": {
+  "file": "snd/say/PHX3_zh_zo5.mp3",
+  "txt": "Придётся вызывать родителей птицы!",
+  "v": "g",
+  "ms": 2340
+ },
+ "PHX3.zh.zo6": {
+  "file": "snd/say/PHX3_zh_zo6.mp3",
+  "txt": "Я только из химчистки!",
+  "v": "g",
+  "ms": 2030
+ },
+ "PHX3.zh.zo7": {
+  "file": "snd/say/PHX3_zh_zo7.mp3",
+  "txt": "Какой кошмар, прямо на линейке!",
+  "v": "g",
+  "ms": 2580
+ },
+ "PHX3.o.zo0": {
+  "file": "snd/say/PHX3_o_zo0.mp3",
+  "txt": "Граждане, не толпимся!",
+  "v": "p",
+  "ms": 2290
+ },
+ "PHX3.o.zo1": {
+  "file": "snd/say/PHX3_o_zo1.mp3",
+  "txt": "Проход закрыт, назад!",
+  "v": "p",
+  "ms": 1860
+ },
+ "PHX3.o.zo2": {
+  "file": "snd/say/PHX3_o_zo2.mp3",
+  "txt": "Территория охраняется!",
+  "v": "p",
+  "ms": 1810
+ },
+ "PHX3.o.zo3": {
+  "file": "snd/say/PHX3_o_zo3.mp3",
+  "txt": "Я на посту, всё под контролем!",
+  "v": "p",
+  "ms": 2170
+ },
+ "PHX3.o.zo4": {
+  "file": "snd/say/PHX3_o_zo4.mp3",
+  "txt": "Пропуск покажите!",
+  "v": "p",
+  "ms": 1360
+ },
+ "PHX3.o.zo5": {
+  "file": "snd/say/PHX3_o_zo5.mp3",
+  "txt": "Никого не пропускать!",
+  "v": "p",
+  "ms": 1690
+ },
+ "PHX3.o.zo6": {
+  "file": "snd/say/PHX3_o_zo6.mp3",
+  "txt": "Голубь, это школа, не вокзал!",
+  "v": "p",
+  "ms": 2770
+ },
+ "PHX3.o.zo7": {
+  "file": "snd/say/PHX3_o_zo7.mp3",
+  "txt": "Периметр под контролем!",
+  "v": "p",
+  "ms": 1880
+ },
+ "PHX3.o.zo8": {
+  "file": "snd/say/PHX3_o_zo8.mp3",
+  "txt": "Стоять, нарушитель!",
+  "v": "p",
+  "ms": 1770
+ },
+ "PHX3.o.zo9": {
+  "file": "snd/say/PHX3_o_zo9.mp3",
+  "txt": "Кто пустил птицу без пропуска?!",
+  "v": "p",
+  "ms": 2550
+ },
+ "PHX3.oh.zo0": {
+  "file": "snd/say/PHX3_oh_zo0.mp3",
+  "txt": "Мой форменный китель!",
+  "v": "p",
+  "ms": 1780
+ },
+ "PHX3.oh.zo1": {
+  "file": "snd/say/PHX3_oh_zo1.mp3",
+  "txt": "Это нападение на охрану!",
+  "v": "p",
+  "ms": 1610
+ },
+ "PHX3.oh.zo2": {
+  "file": "snd/say/PHX3_oh_zo2.mp3",
+  "txt": "Оставаться на местах, я в порядке!",
+  "v": "p",
+  "ms": 2480
+ },
+ "PHX3.oh.zo3": {
+  "file": "snd/say/PHX3_oh_zo3.mp3",
+  "txt": "Вызываю подкрепление из столовой!",
+  "v": "p",
+  "ms": 2500
+ },
+ "PHX3.oh.zo4": {
+  "file": "snd/say/PHX3_oh_zo4.mp3",
+  "txt": "Это не по уставу!",
+  "v": "p",
+  "ms": 1770
+ },
+ "PHX3.oh.zo5": {
+  "file": "snd/say/PHX3_oh_zo5.mp3",
+  "txt": "Срочно рапорт директору!",
+  "v": "p",
+  "ms": 2000
+ },
+ "PHX3.oh.zo6": {
+  "file": "snd/say/PHX3_oh_zo6.mp3",
+  "txt": "Такого в инструкции нет!",
+  "v": "p",
+  "ms": 1990
+ },
+ "PHX.d.px0": {
+  "file": "snd/say/PHX_d_px0.mp3",
+  "txt": "Уважаемые родители и учащиеся!",
+  "v": "p",
+  "ms": 2840
+ },
+ "PHX.d.px1": {
+  "file": "snd/say/PHX_d_px1.mp3",
+  "txt": "Прошу минуту внимания!",
+  "v": "p",
+  "ms": 1780
+ },
+ "PHX.d.px2": {
+  "file": "snd/say/PHX_d_px2.mp3",
+  "txt": "Дисциплина — основа порядка!",
+  "v": "p",
+  "ms": 2570
+ },
+ "PHX.d.px3": {
+  "file": "snd/say/PHX_d_px3.mp3",
+  "txt": "Кто опять пропустил звонок?!",
+  "v": "p",
+  "ms": 1750
+ },
+ "PHX.d.px4": {
+  "file": "snd/say/PHX_d_px4.mp3",
+  "txt": "Директор всё видит!",
+  "v": "p",
+  "ms": 1770
+ },
+ "PHX.d.px5": {
+  "file": "snd/say/PHX_d_px5.mp3",
+  "txt": "Завхоза ко мне!",
+  "v": "p",
+  "ms": 1110
+ },
+ "PHX.d.px6": {
+  "file": "snd/say/PHX_d_px6.mp3",
+  "txt": "Не толпимся у входа!",
+  "v": "p",
+  "ms": 1580
+ },
+ "PHX.d.px7": {
+  "file": "snd/say/PHX_d_px7.mp3",
+  "txt": "Поздравляю вас с началом года!",
+  "v": "p",
+  "ms": 2700
+ },
+ "PHX.dh.px0": {
+  "file": "snd/say/PHX_dh_px0.mp3",
+  "txt": "Только не на галстук!",
+  "v": "p",
+  "ms": 1440
+ },
+ "PHX.dh.px1": {
+  "file": "snd/say/PHX_dh_px1.mp3",
+  "txt": "Это личное оскорбление!",
+  "v": "p",
+  "ms": 1670
+ },
+ "PHX.dh.px2": {
+  "file": "snd/say/PHX_dh_px2.mp3",
+  "txt": "Срочно педсовет!",
+  "v": "p",
+  "ms": 1900
+ },
+ "PHX.dh.px3": {
+  "file": "snd/say/PHX_dh_px3.mp3",
+  "txt": "Мой лучший костюм!",
+  "v": "p",
+  "ms": 1460
+ },
+ "PHX.dh.px4": {
+  "file": "snd/say/PHX_dh_px4.mp3",
+  "txt": "Голубя — на педсовет!",
+  "v": "p",
+  "ms": 1940
+ },
+ "PHX.dh.px5": {
+  "file": "snd/say/PHX_dh_px5.mp3",
+  "txt": "Это всё сквозняк, не волнуйтесь!",
+  "v": "p",
+  "ms": 2150
+ },
+ "PHX.dh.px6": {
+  "file": "snd/say/PHX_dh_px6.mp3",
+  "txt": "Сегодня без премии всем!",
+  "v": "p",
+  "ms": 2280
+ }
+}

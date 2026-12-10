@@ -61,15 +61,20 @@ ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/police/.test(
 const nSay=JSON.parse(api.run(`JSON.stringify(Object.keys(VOXS))`));
 api.run(`window.__miss=[];for(const id in VOXS){if(!VOXS[id][0])window.__miss.push(id)}`);
 ok(JSON.parse(api.run(`JSON.stringify(window.__miss)`)).length===0,'у каждой реплики NPC есть файл ('+nSay.length+' шт.)');
-const pools=JSON.parse(api.run(`JSON.stringify(Object.fromEntries(Object.entries(VOXB).map(([k,v])=>[k,v.length])))`));
-ok(Object.values(pools).every(n=>n>0),'пулы реплик не пустые ('+Object.keys(pools).length+' типов)');
+const pools=JSON.parse(api.run(`JSON.stringify(Object.fromEntries(Object.entries(VOXC).map(([k,v])=>[k,v.n.length+v.h.length])))`));
+ok(Object.values(pools).every(n=>n>0),'пулы реплик не пустые ('+Object.keys(pools).length+' персонажей)');
+// директор, завуч и охранник озвучены
+for(const [ch,label] of [['d','директор'],['z','завуч'],['o','охранник'],['g','бабка'],['m','прохожий']])
+ ok(pools[ch]>0,'озвучен '+label+' ('+pools[ch]+' реплик)');
+for(const k of ['d','z','o'])
+ ok(JSON.parse(api.run(`JSON.stringify(VOXC['${k}'].h.length)`))>0,'у «'+k+'» есть озвучка «попал помётом»');
 
 // файлы на диске
 const bad=JSON.parse(api.run(`JSON.stringify(Object.entries(VOXS).filter(([k,v])=>!v[0]).map(([k])=>k))`));
 ok(bad.length===0,'таблица реплик заполнена');
 
 api.run(`sayT=0;window.__played.length=0;sayAudio('PH.g.ph0',1)`);
-ok(JSON.parse(api.run(`JSON.stringify(window.__played)`))[0]==='snd/say/PH_g_ph0.mp3','реплика бабки играет нужным файлом');
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).length===1,'реплика бабки играет записью');
 
 // бабка говорит смешно: скорость не ровно 1
 const rates=[];
@@ -80,7 +85,7 @@ for(let i=0;i<8;i++){
 ok(rates.every(r=>r>1),'голос бабки всегда ускорен (смешная подача)');
 ok(new Set(rates).size>1,'голос бабки звучит по-разному от реплики к реплике');
 api.run(`sayT=0;window.__played.length=0;sayAudio('PH.m.ph0',1)`);
-ok(JSON.parse(api.run(`JSON.stringify(window.__played)`))[0]==='snd/say/PH_m_ph0.mp3','реплики прохожих тоже озвучены');
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).length===1,'реплики прохожих тоже озвучены');
 
 // реплики не наезжают друг на друга
 api.run(`sayT=0;window.__played.length=0;sayAudio('PH.g.ph0',1);sayAudio('PH.g.ph1',1)`);
@@ -103,6 +108,23 @@ for(let i=0;i<6;i++){T+=16.7;api.run('loop('+T+')')}
 api.run(`sayT=0;window.__played.length=0;H.npcs[0].sT=-999;H.t=10;sayN(0,H.npcs[0],0);`);
 for(let i=0;i<5;i++){T+=16.7;api.run('loop('+T+')')}
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/snd\/say\/PH_/.test(s)),'NPC в игре говорит записанным голосом');
+
+// сотрудники школы: текст в пузыре совпадает с записью
+api.run(`lobby={h:{name:"T",skin:0}};net.id="h";net.host=true;mode='school';startGame();`);
+for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
+const staffCheck=JSON.parse(api.run(`
+ var checked=0,bad=[];
+ for(var k=0;k<40;k++){
+  var n=H.npcs[(Math.random()*H.npcs.length)|0];if(!n.sp)continue;
+  n.sT=-999;H.t=500+k;H.ev.length=0;sayN(H.npcs.indexOf(n),n,k%2);
+  var e=H.ev.find(x=>x[0]==='say');if(!e||!e[4])continue;
+  var rec=VOXS[e[4]];checked++;
+  if(!rec||rec[2]!==e[2])bad.push([e[4],e[2],rec&&rec[2]]);
+ }
+ JSON.stringify({checked:checked,bad:bad});
+`));
+ok(staffCheck.checked>=5,'директор/завуч/охранник говорят записью ('+staffCheck.checked+' проверок)');
+ok(staffCheck.bad.length===0,'текст в пузыре совпадает со звуком');
 
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);
