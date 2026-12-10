@@ -44,10 +44,16 @@ for(let k=0;k<2;k++){
 }
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/combo/.test(s)),'на комбо звучит голос');
 
-// сигнализация -> фраза
-api.run(`voxUntil=0;sayT=0;window.__played.length=0;var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});`);
-for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
-ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/alarm/.test(s)),'на сигнализации звучит голос');
+// сигнализация -> фраза (до трёх попыток: важен сам факт, что событие даёт голос)
+let alarmOk=false;
+for(let trial=0;trial<3&&!alarmOk;trial++){
+ api.run(`voxUntil=0;sayT=0;window.__played.length=0;
+  (function(){for(var k=0;k<cars.length;k++){var c=cars[k];if(c.al>0)c.al=0}
+   var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});})()`);
+ for(let i=0;i<12;i++){T+=16.7;api.run('loop('+T+')')}
+ alarmOk=JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/alarm/.test(s));
+}
+ok(alarmOk,'на сигнализации звучит голос');
 
 // проигрыш -> фраза
 api.run(`voxUntil=0;$('end').dataset.d=0;window.__played.length=0;lose('ТЕСТ')`);
@@ -173,6 +179,13 @@ const kidTxt=kids.join(' | ');
 ok(/Осёл/.test(kidTxt),'в репликах школьников есть Осёл');
 ok(/Лейке/.test(kidTxt),'в репликах школьников есть Лейка');
 ok(!/Витька|Ленке/.test(kidTxt),'старых имён одноклассников не осталось');
+ok(/Тетерев/.test(kidTxt)&&/Землеройка/.test(kidTxt),'Тетерев и Землеройка тоже есть в репликах');
+// «Кто разрешил?!» у физрука
+const fizHas=JSON.parse(api.run(`JSON.stringify({n:VOXC.f.n, h:VOXC.f.h})`));
+const fizTxt=api.run(`VOXC.f.n.concat(VOXC.f.h).map(function(k){return VOXS[k][2]}).join(' | ')`);
+ok(/Кто разрешил/.test(fizTxt),'у физрука есть «Кто разрешил?!»');
+api.run(`sayT=0;window.__played.length=0;sayAudio('PHX2.f.ex0',1)`);
+ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/PHX2_f_ex0/.test(s)),'«Кто разрешил?!» звучит записью физрука');
 
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);

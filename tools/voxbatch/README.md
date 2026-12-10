@@ -53,3 +53,10 @@
 `tools/voxbatch/keep.js` — список фраз, которые остаются в игре даже без записи: их читает браузерный
 синтез. `node tools/voxbatch/prune.js` убирает из пулов `PH/PHX/PHX2/PHX3` всё неозвученное, кроме
 этого списка, чтобы на экране не появлялось того, чего нет в звуке.
+
+## Быстрые добавления
+
+`node tools/voxbatch/makebatch.js tmpvox/x00 s "фраза1" "фраза2"` — создаёт пачки по одной фразе
+(id `PHX2.<пул>.exN`), записывает план в `vox_batches_extra.json`.
+Затем озвучить `tmpvox/x00_1.mp3`, `x00_2.mp3`, … → `node tools/voxbatch/cutextra.js` (карта `vox_map_extra.json`)
+→ `gen_tables.js` → вставить таблицы в `game.js` и добавить сами фразы в пул.

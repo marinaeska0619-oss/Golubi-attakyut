@@ -6,7 +6,7 @@ const fs=require("fs"),path=require("path");
 const ROOT=path.join(__dirname,"../..");
 const files=new Set(fs.readdirSync(path.join(ROOT,"snd/say")));
 const text={};
-for(const f of ["vox_map_missing.json","vox_map_people.json","vox_map_staff.json","vox_map.json"]){
+for(const f of ["vox_map_extra.json","vox_map_missing.json","vox_map_people.json","vox_map_staff.json","vox_map.json"]){
   const p=path.join(__dirname,f); if(!fs.existsSync(p))continue;
   const m=JSON.parse(fs.readFileSync(p,"utf8"));
   for(const id in m) if(files.has(path.basename(m[id].file))) text[id]=m[id];

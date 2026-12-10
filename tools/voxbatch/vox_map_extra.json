@@ -1,0 +1,26 @@
+{
+ "PHX2.s.ex0": {
+  "file": "snd/say/PHX2_s_ex0.mp3",
+  "txt": "Меня Тетерев толкнул!",
+  "pool": "s",
+  "ms": 2090
+ },
+ "PHX2.s.ex1": {
+  "file": "snd/say/PHX2_s_ex1.mp3",
+  "txt": "Землеройка всё видела!",
+  "pool": "s",
+  "ms": 2270
+ },
+ "PHX2.s.ex2": {
+  "file": "snd/say/PHX2_s_ex2.mp3",
+  "txt": "Меня Осёл толкнул!",
+  "pool": "s",
+  "ms": 2420
+ },
+ "PHX2.f.ex0": {
+  "file": "snd/say/PHX2_f_ex0.mp3",
+  "txt": "Кто разрешил?!",
+  "pool": "f",
+  "ms": 1260
+ }
+}
