@@ -188,5 +188,17 @@ ok(/Кто разрешил/.test(fizTxt),'у физрука есть «Кто �
 api.run(`sayT=0;window.__played.length=0;sayAudio('PHX2.f.ex0',1)`);
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/PHX2_f_ex0/.test(s)),'«Кто разрешил?!» звучит записью физрука');
 
+
+// все реплики NPC должны звучать записанными голосами: роботского синтеза быть не может
+for(const m of ['yard','school','hide']){
+ const a2=h.load(true);
+ a2.run(`var __s0=say;window.__no=[];say=function(i,txt,pt,v){if(!v)window.__no.push(txt);return __s0.apply(null,arguments)};
+  lobby={h:{name:"T",skin:0}};net.id="h";net.host=true;mode='${m}';startGame();H.score=0;`);
+ let T2=Date.now();
+ for(let i=0;i<60*60;i++){T2+=16.7;a2.run('loop('+T2+')');
+  if(i%25===0)a2.run(`(function(){var l=H.npcs.filter(function(n){return !n.e&&n.st<2});if(l.length){var t=l[0];H.bombs.push({x:t.x,y:.2,z:t.z,vx:0,vy:-1,vz:0,o:'h',f:0})}})()`);}
+ const no=JSON.parse(a2.run(`JSON.stringify(window.__no)`));
+ ok(no.length===0,'в режиме '+m+' ни одна реплика не уходит в синтез'+(no.length?': '+no.slice(0,3):''));
+}
 console.log(fails?('FAILURES '+fails):'ОЗВУЧКА: ОК');
 process.exit(fails?1:0);

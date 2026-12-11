@@ -12,6 +12,8 @@ const VOXF={start:'snd/start.mp3',combo2:'snd/combo2.mp3',combo3:'snd/combo3.mp3
  bonus:'snd/bonus.mp3',alarm:'snd/alarm.mp3',daily:'snd/daily.mp3',challenge:'snd/challenge.mp3',
  police:'snd/police.mp3',lose:'snd/lose.mp3'};
 const VOX={};let voxUntil=0,voxOn=true;
+// Роботский синтез выключен: все реплики — записанные голоса. Флаг оставлен как аварийный (для отладки).
+let VOX_TTS=false;
 function voxInit(){try{if(typeof Audio==='undefined')return;for(const k in VOXF){if(VOX[k])continue;
  const a=new Audio(VOXF[k]);a.preload='auto';a.volume=.85;VOX[k]=a}}catch(e){}}
 function vox(k,force){try{
@@ -1354,12 +1356,20 @@ function sayN(i,n,hit){const h=H;if(h.t-(n.sT===undefined?-9:n.sT)<4)return;n.sT
   // у каждого прохожего свой тембр — толпа звучит по-разному
   voices=t==='m'?Object.keys(VOXP.m||{}):null,vk=voices&&voices.length?voices[((i*7919+1237)>>>0)%voices.length]:null;
  let ids=null;
-  P={g:1.7,f:.7,s:1.4,d:.6,x:1.5,c:.8,z:1.3,o:.75};let vid=null;
+ const P={g:1.7,f:.7,s:1.4,d:.6,x:1.5,c:.8,z:1.3,o:.75};let vid=null;
  // текст пузыря берём из той же записи, что и голос — иначе на экране одна фраза, а в звуке другая
- if(vk&&VOXP.m[vk]){const g=VOXP.m[vk];ids=(hit&&g.h.length?g.h:g.n)}else{const pp=VOXC[t];ids=pp?(hit&&pp.h.length?pp.h:pp.n):null}if(ids&&ids.length){vid=ids[R()*ids.length|0];ev('say',i,VOXS[vid][2]||pickBag(t+(hit?'h':''),PH[t+(hit?'h':'')]),P[t]||.9,vid)}
- else{const pool=PH[t+(hit?'h':'')]||PH[t];
-  if(pool&&pool.length)ev('say',i,pickBag(k,pool),P[t]||.9,null);   // смешные неозвученные фразы остаются
-  else{const fb=findSayRecord(t,'',hit);if(fb)ev('say',i,VOXS[fb][2],P[t]||.9,fb)}}}
+ if(vk&&VOXP.m[vk]){const g=VOXP.m[vk];ids=(hit&&g.h.length?g.h:g.n)}else{const pp=VOXC[t];ids=pp?(hit&&pp.h.length?pp.h:pp.n):null}
+ // ГОВОРИМ ТОЛЬКО ЗАПИСАННЫМИ ГОЛОСАМИ. Если для фразы нет записи — берём другую запись того же персонажа,
+ // а не роботский синтез: раньше браузерное TTS читало всё, что не успели озвучить.
+ let pool=ids&&ids.length?ids.map(q=>VOXS[q][2]):[],poolIds=ids&&ids.length?ids:null;
+ if(!pool.length){const fb=findSayRecord(t,'',hit),pp=PH[t+(hit?'h':'')]||PH[t]||[];
+  pool=pp.slice();poolIds=pp.map(q=>findSayRecord(t,q,hit)).filter(Boolean);if(fb&&!poolIds.length)poolIds=[fb]}
+ let txt=pool.length?pickBag(t+(hit?'h':'')+i,pool):null;
+ if(txt&&poolIds&&poolIds.length){vid=VOXBYTXT[normTxt(txt)];if(!poolIds.includes(vid))vid=poolIds[R()*poolIds.length|0]}
+ if(vid&&VOXS[vid])txt=VOXS[vid][2]||txt;   // пузырь всегда совпадает с тем, что сказано вслух
+ if(txt&&vid)ev('say',i,txt,P[t]||.9,vid);         // записанный голос + пузырь с той же фразой
+ else if(pool.length)ev('say',i,pickBag(k,pool),P[t]||.9,null);  // совпадения нет — только пузырь, без робота
+}
 function hurt(p,a,t){p.stam-=a;p.hp-=a;if(t)ev('m',p.id,t);ev('snd','splat');if(p.stam<=0)release(p);
  if(p.hp<=0){p.hp=0;p.rs=0;
   if(mode==='yard'||mode==='school'){caught(p,'ВАС СБИЛИ!');return}
@@ -1558,11 +1568,11 @@ cr={ph:0,t:0,vy:0,bx:-Math.sin(me.yaw)*5,bz:-Math.cos(me.yaw)*5,g:null};me.sp=0;
 function crashStep(dt){const c=cr;c.t+=dt;
 if(c.ph===0){c.vy-=25*dt;me.y+=c.vy*dt;me.x+=c.bx*dt;me.z+=c.bz*dt;c.bx*=.97;c.bz*=.97;me.roll+=dt*9;collide(me);hitW=0;
 if(me.y<=1.3){me.y=1.3;c.ph=1;c.t=0;const L=Math.hypot(me.x,me.z)||1,ux=-me.x/L,uz=-me.z/L,g=c.g=mkNpc(1,[0,0,0,0,0,1]);g.userData.t=V();scene.add(g);g.position.set(cl(me.x+ux*18-uz*5,-100,100),0,cl(me.z+uz*18+ux*5,-100,100));SFX.coo();msg('Бабка на помощь!',1600)}}
-else if(c.ph===1){const g=c.g,dx=me.x-g.position.x,dz=me.z-g.position.z,d=Math.hypot(dx,dz);g.rotation.y=Math.atan2(dx,dz);if(d>1.8){g.position.x+=dx/d*9*dt;g.position.z+=dz/d*9*dt;g.position.y=Math.abs(Math.sin(c.t*14))*.4;g.rotation.z=Math.sin(c.t*14)*.15}else{c.ph=2;c.t=0;g.position.y=0;g.rotation.z=0;say(g,'Ой, бедненький! Лети, родимый!',1.7)}}
+else if(c.ph===1){const g=c.g,dx=me.x-g.position.x,dz=me.z-g.position.z,d=Math.hypot(dx,dz);g.rotation.y=Math.atan2(dx,dz);if(d>1.8){g.position.x+=dx/d*9*dt;g.position.z+=dz/d*9*dt;g.position.y=Math.abs(Math.sin(c.t*14))*.4;g.rotation.z=Math.sin(c.t*14)*.15}else{c.ph=2;c.t=0;g.position.y=0;g.rotation.z=0;(function(){var r=findSayRecord('g','Ой, бедненький! Лети, родимый!',0);say(g,'Ой, бедненький! Лети, родимый!',1.7,r||null)})()}}
 else if(c.ph===2){const g=c.g;let d=Math.atan2(-g.position.x,-g.position.z)-g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));g.rotation.y+=d*Math.min(1,dt*6);g.rotation.x=-.5*Math.min(1,c.t/.8);me.x=g.position.x+Math.sin(g.rotation.y)*.7;me.z=g.position.z+Math.cos(g.rotation.y)*.7;me.y=2.3;me.roll+=dt*12;
 if(c.t>1){c.ph=3;c.t=0;me.yaw=g.rotation.y;me.sp=22;me.vy=mode==='duel'?16:7;me.roll=0;g.rotation.x=.4;SFX.whistle();msg('САМОЛЁТИК!',1200)}}
 else{const g=c.g;g.rotation.x+=(0-g.rotation.x)*dt*6;me.x+=Math.sin(me.yaw)*me.sp*dt;me.z+=Math.cos(me.yaw)*me.sp*dt;me.y+=me.vy*dt;me.vy-=4*dt;collide(me);hitW=0;plane.visible=true;plane.position.set(me.x,me.y,me.z);plane.rotation.set(-me.vy*.04,me.yaw,c.t*10,'YXZ');
-if(c.t>1.5){plane.visible=false;me.sp=14;me.vy=1;me.roll=0;cr=null;say(g,'Ах ты чорт окаянный!',1.7);setTimeout(()=>scene.remove(g),2800)}}}
+if(c.t>1.5){plane.visible=false;me.sp=14;me.vy=1;me.roll=0;cr=null;(function(){var r=findSayRecord('g','Ах ты чорт окаянный!',0);say(g,'Ах ты чорт окаянный!',1.7,r||null)})();setTimeout(()=>scene.remove(g),2800)}}}
 let sayCur=null,sayT=0;
 // Голос бабок: чуть выше и быстрее + лёгкий разброс — чтобы звучало по-старушечьи смешно.
 const isBab=id=>/^(?:PHX?\d?|VOX)\.(g|gh)\./.test(id),isFiz=id=>/^(?:PHX?\d?|VOX)\.(f|fh)\./.test(id),isLow=id=>/^VOX\.m2\./.test(id),isHigh=id=>/^VOX\.m3\./.test(id),isKid=id=>/^PHX?\d?\.(s|sh)\./.test(id),isCop=id=>/^PHX?\d?\.(c|ch)\./.test(id);
@@ -1609,7 +1619,7 @@ function say(i,txt,pt=1,voxId=null){
  const dm=voxId?sayAudio(voxId,pt):0;const m=i&&i.isObject3D?i:nm[i];if(!m)return;const k=document.createElement('canvas');k.width=512;k.height=96;const c=k.getContext('2d');c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=5;c.beginPath();if(c.roundRect)c.roundRect(4,4,504,88,24);else c.rect(4,4,504,88);c.fill();c.stroke();c.fillStyle='#111';let fs=40;c.font='bold '+fs+'px Arial';while(c.measureText(txt).width>470&&fs>18){fs-=2;c.font='bold '+fs+'px Arial'}c.textAlign='center';c.fillText(txt,256,62);
 const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),depthTest:false}));s.scale.set(7,1.3,1);s.position.y=4;m.add(s);setTimeout(()=>{m.remove(s);s.material.map.dispose();s.material.dispose()},3200);
 try{if(typeof sayForce!=='undefined')sayForce=null}catch(_){}
-if(!dm)try{if(!muted&&window.speechSynthesis&&performance.now()>speechT){speechT=performance.now()+600;const ss=speechSynthesis,u=new SpeechSynthesisUtterance(txt);u.lang='ru-RU';const v=(ss.getVoices()||[]).find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;u.pitch=pt;u.rate=.95;ss.resume();if(ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),80)}else ss.speak(u)}}catch(_){}}
+if(!dm&&VOX_TTS)try{if(!muted&&window.speechSynthesis&&performance.now()>speechT){speechT=performance.now()+600;const ss=speechSynthesis,u=new SpeechSynthesisUtterance(txt);u.lang='ru-RU';const v=(ss.getVoices()||[]).find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;u.pitch=pt;u.rate=.95;ss.resume();if(ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),80)}else ss.speak(u)}}catch(_){}}
 function npcExtra(g,d,i){box(.2,.9,.2,0xf0c8a0,-.48,1.2,0,g);box(.2,.9,.2,0xf0c8a0,.48,1.2,0,g);if(d[5]){box(.56,.18,.56,[0xcc3366,0x3366cc,0x9933aa][i%3],0,2.3,0,g);box(.8,.6,.55,0x6a4a7a,0,.5,0,g);box(.3,.35,.15,0x8b5a2b,.65,.7,.2,g);box(.08,1.2,.08,0x553311,-.7,.6,.3,g);g.scale.setScalar(.92)}else box(.52,.15,.52,[0x222222,0x6b3a1a,0xd8b04a][i%3],0,2.3,0,g)}
 function deco(m){const W=world,S1=SM(m)?1.8:1;{const cg=new THREE.SphereGeometry(1,8,6),cm=new THREE.MeshBasicMaterial({color:0xffffff});for(let i=0;i<7;i++){const x=(R()-.5)*300,y=70+R()*25,z=(R()-.5)*300;for(let j=0;j<4;j++){const r=5+R()*3,s=new THREE.Mesh(cg,cm);s.scale.set(r,r*.5,r);s.position.set(x+j*6-9,y+R()*2,z+R()*4);W.add(s)}}}
 if(m==='duel'){for(const s of[-1,1])for(let j=0;j<4;j++)box(1.2,.8,.6,0x889,s*32+(j-1.5)*4,40.4,-11.6);return}
