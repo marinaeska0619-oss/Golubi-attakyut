@@ -1118,7 +1118,7 @@ function setRole(){scene.remove(myMesh);myMesh=role===2?mkHunter():role?mkNpc(0,
 
 // ---------- host sim ----------
 const NB=()=>ST(mode)?88:mode==='school'?62:22,NBZ=()=>ST(mode)?98:mode==='school'?84:22,NBZL=()=>mode==='school'?26:NBZ();const BONUS=()=>ST(mode)?[0,0,5.5]:[18,10,4.5];
-function hostInit(){H={t:0,score:0,wanted:0,players:{},npcs:[],bombs:[],bl:[],items:[],ev:[],ch:null,chT:mode==='hide'?1e9:50,al:0,over:0,cut:mode==='school'?4:0,nh:0,lastW:0,win:'',combo:0,comboT:0,bonuses:[]};let i=0;
+function hostInit(){H={t:0,score:0,wanted:0,players:{},npcs:[],bombs:[],bl:[],items:[],ev:[],ch:null,chT:mode==='hide'?1e9:8,al:0,over:0,cut:mode==='school'?4:0,nh:0,lastW:0,win:'',combo:0,comboT:0,bonuses:[]};let i=0;
 for(const id in lobby){const p=H.players[id]=newP(id,lobby[id].name,lobby[id].skin);if(mode==='hunt'){p.role=((i===0)===($('hrole').value==='h'))?2:0;p.ammo=cap(p)}spawn(p,i++)}
 if(mode==='duel'&&i<2){const b=H.players.bot=newP('bot','Бот-Гопник',1,1);spawn(b,1)}
 if(mode==='hunt'&&i<2){const h0=Object.values(H.players)[0],b=H.players.bot=newP('bot',h0.role===2?'Бот-Голубь':'Бот-Охотник',1,1);b.role=h0.role===2?0:2;b.ammo=cap(b);spawn(b,1)}if(mode==='hunt')for(const p of Object.values(H.players))if(!p.bot)ev('tp',p.id,p.x,p.y,p.z,p.yaw);
@@ -1211,7 +1211,7 @@ const n=H.npcs[best];if(false){const o=Object.values(H.players).find(q=>!q.bot&&
 function release(p){if(p.grab===null)return;const n=H.npcs[p.grab];p.grab=null;if(!n)return;n.h=n.h.filter(i=>i!==p.id);if(n.st===2){n.st=3;n.vy=0;n.pk=n.peak||n.y}}
 function dmg(p,a,by){if(p.dead>0)return;p.hp-=a;ev('snd','splat');if(p.hp<=0){p.dead=2;p.hp=0;const k=H.players[by];if(k){k.sc++;p.rs=k.x>0?0:1;const ps=Object.values(H.players);ev('m','*',(mode==='hunt'?(k.role===2?'ГОЛУБЬ ПОДСТРЕЛЕН! ':'ОХОТНИК ЗАШКВАРЕН! '):'ЗАШКВАРЕН! ')+'Счёт '+ps[0].sc+':'+ps[1].sc);if(k.sc>=(mode==='hunt'?3:5)){H.over=1;H.win=k.name}}}}
 // сказать фразу всем (хост) и себе
-function netVox(k){try{tx({t:'vox',k})}catch(e){}vox(k)}
+function netVox(k){if(!VOXF[k])return;try{tx({t:'vox',k})}catch(e){}vox(k)}
 function boom(b){const r=mode==='hide'?1.8:b.f===2?6:2.6,p0=H.players[b.o];H.bombs.splice(H.bombs.indexOf(b),1);ev('snd','splat');ev('sp',b.x,b.z,r,b.f===2?1:0);if(mode==='hide')for(const q of Object.values(H.players))if(q.role===1&&!q.out&&Math.hypot(q.x-b.x,q.z-b.z)<r){q.out=1;q.dead=1e9;if(Object.values(H.players).some(z=>z.role===1&&!z.out)){ev('lose',q.id,'ВАС НАШЛИ! Помёт попал в цель');ev('m','*',q.name+' найден!')}else{H.over=1;H.win='ГОЛУБИ ПОБЕДИЛИ! Все люди раскрыты'}}
 if(mode==='duel'||mode==='hunt'){for(const p of Object.values(H.players))if(p.id!==b.o&&Math.hypot(p.x-b.x,p.y-b.y,p.z-b.z)<2)dmg(p,mode==='hunt'?25:35,b.o);return}
 let hit=0;for(const n of H.npcs){if(n.e||n.y>3||Math.hypot(n.x-b.x,n.z-b.z)>r)continue;if(n.hum&&mode==='hide'){H.over=1;H.win='ГОЛУБИ ПОБЕДИЛИ! Человек раскрыт'}hit++;n.an=12;if(n.st!==2&&n.st!==3)n.st=b.f===4?4:1;n.fz=5;n.pt=5;if(H.ch){const k=H.ch.k;if((k==='gran'&&n.g)||(k==='run'&&n.r)||(k==='dir'&&n.sp===1)||(k==='zav'&&n.sp===3))H.ch.got++}if(n.sp)stageBreak();ev('snd','scream');if(n.sp||R()<.6)sayN(H.npcs.indexOf(n),n,1)}
@@ -1223,7 +1223,7 @@ for(const bz of H.bonuses){if(bz.cd>0)continue;const d=Math.hypot(bz.x-b.x,bz.z-
  else if(bz.k==='cat'){spotM=Math.max(spotM,2);spotName='КОТ ОБЛЕЯН x2!';bz.cd=20;ev('snd','meow')}
  else if(bz.k==='puddle'){spotM=Math.max(spotM,2);spotName='ЛУЖА РАЗЛЕТЕЛАСЬ x2!';bz.cd=16}
  else if(bz.k==='hatch'){spotM=Math.max(spotM,2);spotName='В ЛЮК! x2!';bz.cd=16}}
-const z=BONUS();let pts=hit*50;
+const z=BONUS();let pts=hit*50*(H.t>=150?3:H.fin?2:1);
 if(spotM>1){pts=(pts||50)*spotM;ev('m',b.o,spotName);ev('snd','bonus');netVox('bonus')}if(Math.hypot(b.x-z[0],b.z-z[1])<z[2]){pts*=3;ev('m',b.o,'БОНУС x3!')}
 // серия: каждое результативное попадание +1, множитель растёт до x4
 const carNear=cars.filter(c=>Math.hypot(c.x-b.x,c.z-b.z)<3.5).length;
@@ -1259,21 +1259,35 @@ for(const it of h.items)if(!it.k){it.cd-=dt;if(it.cd<=0){if(duel)it.k=R()<.5?3:5
 coopTick(dt);if(hunt)huntTick(dt);if(duel||hunt){}else{
 for(const n of h.npcs){const hs=n.h.map(i=>h.players[i]).filter(Boolean);
 if(n.e){if(n.wt>0){n.wt-=dt;if(n.wt<=0){const c=h.pc||{x:n.x,z:n.z};n.y=0;n.x=c.x+n.dx;n.z=c.z+n.dz;ev('snd','door');sayN(h.npcs.indexOf(n),n,0)}continue}const t=ps.find(p=>p.dead<=0);if(t){const d=Math.hypot(t.x-n.x,t.z-n.z);if(d>6){n.x+=(t.x-n.x)/d*(n.cop?5:2.5)*dt;n.z+=(t.z-n.z)/d*(n.cop?5:2.5)*dt}n.cd-=dt;if(n.cd<=0&&d<45){n.cd=2.5;const dy=t.y-1,L=Math.hypot(t.x-n.x,dy,t.z-n.z)||1;h.bl.push({x:n.x,y:1.5,z:n.z,vx:(t.x-n.x)/L*28,vy:dy/L*28,vz:(t.z-n.z)/L*28,k:n.cop?5:2,o:'e',l:2});ev('m',t.id,n.cop?'СЕТЬ!':'ТАПОК ПВО!');if(n.cop)sayN(h.npcs.indexOf(n),n,1)}}continue}
-if(n.an>0){n.an-=dt;n.cd=(n.cd||0)-dt;if(n.cd<=0&&n.st!==2&&n.st!==3&&n.st!==4){let t=null,bd=1e9;for(const p of ps){if(p.dead>0)continue;const d=Math.hypot(p.x-n.x,p.y-1.5,p.z-n.z);if(d<bd){bd=d;t=p}}if(t&&bd<18+h.wanted*3&&t.y<18){n.cd=3.2-h.wanted*.3;h.bl.push({x:n.x,y:1.8,z:n.z,vx:(t.x-n.x)/bd*24,vy:(t.y-1.8)/bd*24,vz:(t.z-n.z)/bd*24,k:3,o:'n',l:1.5});sayN(h.npcs.indexOf(n),n,1)}}}
+if(n.an>0){n.an-=dt;n.cd=(n.cd||0)-dt;if(n.cd<=0&&n.st!==2&&n.st!==3&&n.st!==4){let t=null,bd=1e9;for(const p of ps){if(p.dead>0)continue;
+ // при 2+ звёздах NPC сами находят голубя (дальше видит — раньше реагирует)
+ const d=Math.hypot(p.x-n.x,p.y-1.5,p.z-n.z);if(d<bd){bd=d;t=p}}if(t&&bd<14+h.wanted*5&&t.y<18){n.cd=3.2-h.wanted*.3;h.bl.push({x:n.x,y:1.8,z:n.z,vx:(t.x-n.x)/bd*24,vy:(t.y-1.8)/bd*24,vz:(t.z-n.z)/bd*24,k:3,o:'n',l:1.5});sayN(h.npcs.indexOf(n),n,1)}}}
 if(n.st===5){continue}
 if(n.st===2){if(!hs.length){n.st=3;n.vy=0;n.pk=n.peak;n.h=[];hs.forEach(p=>p.grab=null)}else{const ax=hs.reduce((a,p)=>a+p.x,0)/hs.length,az=hs.reduce((a,p)=>a+p.z,0)/hs.length,ay=Math.min(...hs.map(p=>p.y));n.x+=(ax-n.x)*Math.min(1,dt*6);n.z+=(az-n.z)*Math.min(1,dt*6);n.y+=(Math.max(0,ay-2.4)-n.y)*Math.min(1,dt*6);if(n.y<0)n.y=0;n.peak=Math.max(n.peak||0,n.y);n.lh=n.h.slice();h.score+=dt*n.y*2;hs.forEach(p=>p.stam-=dt*(n.g?7:4)*(hs.length>1?.5:1));if(R()<dt*.4)hs.forEach(p=>ev('m',p.id,n.g?'Бабка лупит сумкой!':'Он отбивается!'))}}
 else if(n.st===3){n.vy-=25*dt;n.y+=n.vy*dt;if(n.y<=0){n.y=0;const z=BONUS(),m=Math.hypot(n.x-z[0],n.z-z[1])<z[2]?3:1,pts=Math.round(n.pk*10)*m*(n.r?2:1)*(n.sp===1?3:n.sp>1?2:1);n.lh.forEach(i=>{const p=h.players[i];if(p){p.sc+=pts;p.lifts++;if(PTEST)dailyProgress('lift',1);if(p.id===net.id)stInc({lifts:1});stInc({lifts:1})}});h.score+=pts;ev('m','*','+'+pts+(m>1?' (БОНУС x3!)':'')+(n.sp===1?' ДИРЕКТОР x3!':n.sp===3?' ЗАВУЧ x2!':n.sp===4?' ОХРАННИК x2!':''));if(n.sp)stageBreak();ev('snd','splat');ev('sp',n.x,n.z,1.6,0);if(h.ch&&h.ch.k==='lift'&&n.pk>=h.ch.need)h.ch.got=h.ch.need;n.st=1;n.pt=4;n.h=[];n.pk=0;n.peak=0}}
 else if(n.st===4){n.fz-=dt;if(n.fz<=0)n.st=0}
 else{n.pt-=dt;if(n.st===1&&n.pt<=0)n.st=0;if(Math.hypot(n.tx-n.x,n.tz-n.z)<1||R()<.003){n.tx=cl(n.x+(R()-.5)*30,-NB(),NB());n.tz=cl(n.z+(R()-.5)*30,-NBZL(),NBZ()+2)}n.fl=0;if(n.r){let fp=null,fd=16;for(const q of ps){if(q.dead>0||q.role===1||q.y>30)continue;const e2=Math.hypot(q.x-n.x,q.z-n.z);if(e2<fd){fd=e2;fp=q}}if(fp){n.fl=1;n.tx=cl(n.x+(n.x-fp.x)/(fd||1)*20,-NB(),NB());n.tz=cl(n.z+(n.z-fp.z)/(fd||1)*20,-NBZL(),NBZ()+2)}}
 const d=Math.hypot(n.tx-n.x,n.tz-n.z)||1,sp=n.st===1?6:(n.fl?5.5:1.6);n.x+=(n.tx-n.x)/d*sp*dt;n.z+=(n.tz-n.z)/d*sp*dt;pushOut(n)}}
-h.wanted=mode==='hide'?0:Math.min(5,Math.floor(h.score/1300));if(h.wanted>h.lastW)ev('snd','siren');h.lastW=h.wanted;
+h.wanted=mode==='hide'?0:Math.min(5,Math.floor(h.score/2700));if(h.wanted>h.lastW)ev('snd','siren');h.lastW=h.wanted;
 if(h.wanted>=3)catchTick();
 if(h.wanted>=5&&!h.pc){h.pc={x:3,z:mode==='school'?-66:-105,d:0};ev('m','*','5 ЗВЁЗД! ЕДЕТ ПОЛИЦИЯ!')}
+// ---- прогрессия угроз: чтобы после первой минуты не становилось скучно ----
+// 1 звезда — «дворники и физруки» уже есть; 2 — сговариваются и бегут к голубю;
+// 3 — накидывают авоськи; 4 — вызывают собаку; 5 — полиция (ниже).
+if(!h.tier)h.tier=0;
+if(h.tier<1&&h.wanted>=1){h.tier=1;ev('m','*','ДВОРНИКИ ВЫШЛИ НА ОХОТУ!')}
+if(h.tier<2&&h.wanted>=2){h.tier=2;ev('m','*','МЕСТНЫЕ СГОВОРИЛИСЬ: ДЕРЖИ ВЫШЕ!');ev('snd','siren')}
+if(h.tier<3&&h.wanted>=3){h.tier=3;ev('m','*','В ДЕЛО ПОШЛИ АВОСЬКИ И ТАПКИ!')}
+if(h.tier<4&&h.wanted>=4){h.tier=4;ev('m','*','ПРИЕХАЛА СОБАКА-КИНОЛОГ, НЕ САДИСЬ!');ev('snd','siren')}
 if(h.pc){const c=h.pc;if(c.z<-24)c.z+=20*dt;else if(!c.d){c.d=1;for(let k=0;k<3;k++)h.npcs.push({x:c.x,y:-3.5,z:c.z,st:6,tx:0,tz:0,h:[],fz:0,pt:0,pk:0,vy:0,lh:[],e:1,cop:1,cd:1+k*.7,wt:.9+k*1,dx:k%2?1.6:-1.6,dz:(k-1)*1.1});ev('m','*','КОПЫ СТРЕЛЯЮТ СЕТЯМИ!');ev('snd','siren')}}
 if(mode==='school'){const sk=h.t<45?0:h.t<95?1:h.t<140?2:3;if(h.stg!==sk){h.stg=sk;ev('m','*',STG[sk]);ev('snd',sk===0?'march':sk===3?'bell':'fanfare')}h.npcs.forEach((n,i)=>{if(!n.sp)return;if(n.nsp===undefined)n.nsp=h.t+(n.sp===1?1.2:n.sp===3?4:7.5);if(h.t>=n.nsp){n.nsp=h.t+7+R()*5;sayN(i,n,0)}})}
 const en=h.npcs.filter(n=>n.e&&!n.cop).length;if(en<Math.max(0,Math.min(3,h.wanted-1))){const n={x:(R()-.5)*40,y:0,z:-22,st:6,tx:0,tz:0,h:[],fz:0,pt:0,pk:0,vy:0,lh:[],e:1,cd:2};h.npcs.push(n);ev('m','*','Вышли дворники и физруки!')}
-h.chT-=dt;if(!h.ch&&h.chT<=0){h.chT=50;const CL=[{txt:'ОБЛЕЙ 5 ЧЕЛОВЕК!',k:'hit',need:5,t:25},{txt:'ПОДНИМИ ЧЕЛОВЕКА НА 12 М!',k:'lift',need:12,t:25},{txt:'ОБЛЕЙ 3 БАБОК!',k:'gran',need:3,t:30},{txt:'ОБЛЕЙ 2 БЕГУНОВ!',k:'run',need:2,t:30}];if(ST(mode))CL.push({txt:'ОБЛЕЙ 3 МАШИНЫ!',k:'car',need:3,t:30});if(mode==='school')CL.push({txt:'ОБЛЕЙ ДИРЕКТОРА!',k:'dir',need:1,t:35},{txt:'ОБЛЕЙ ЗАВУЧА!',k:'zav',need:1,t:35});h.ch=Object.assign({got:0},CL[R()*CL.length|0]);if(h.ch.k==='lift')h.ch.got=0;ev('m','*','ЧЕЛЛЕНДЖ: '+h.ch.txt);netVox('challenge')}
+h.chT-=dt;if(!h.ch&&h.chT<=0){h.chT=22;const CL=[{txt:'ОБЛЕЙ 5 ЧЕЛОВЕК!',k:'hit',need:5,t:25},{txt:'ПОДНИМИ ЧЕЛОВЕКА НА 12 М!',k:'lift',need:12,t:25},{txt:'ОБЛЕЙ 3 БАБОК!',k:'gran',need:3,t:30},{txt:'ОБЛЕЙ 2 БЕГУНОВ!',k:'run',need:2,t:30}];if(ST(mode))CL.push({txt:'ОБЛЕЙ 3 МАШИНЫ!',k:'car',need:3,t:30});if(mode==='school')CL.push({txt:'ОБЛЕЙ ДИРЕКТОРА!',k:'dir',need:1,t:35},{txt:'ОБЛЕЙ ЗАВУЧА!',k:'zav',need:1,t:35});h.ch=Object.assign({got:0},CL[R()*CL.length|0]);if(h.ch.k==='lift')h.ch.got=0;ev('m','*','ЧЕЛЛЕНДЖ: '+h.ch.txt);netVox('challenge')}
 if(h.ch){h.ch.t-=dt;if(h.ch.got>=h.ch.need){h.score+=1000;ps.forEach(p=>p.sc+=1000/ps.length|0);ev('m','*','ЧЕЛЛЕНДЖ ВЫПОЛНЕН! +1000');h.ch=null}else if(h.ch.t<=0){ev('m','*','Челлендж провален');h.ch=null}}
+// волны подкрепления: после 5 звёзд давление не падает до конца раунда
+if(h.pc&&h.pc.d&&h.t>=85&&(h.wv||0)<3&&h.t>=(h.wvT||85)){h.wv=(h.wv||0)+1;h.wvT=h.t+30;const c=h.pc,nc=Math.min(6,h.npcs.filter(n=>n.cop).length+1);for(let k=h.npcs.filter(n=>n.cop).length;k<nc;k++)h.npcs.push({x:c.x+(k%2?3:-3),y:0,z:c.z-4,st:6,tx:0,tz:0,h:[],fz:0,pt:0,pk:0,vy:0,lh:[],e:1,cop:1,cd:1+k*.6,wt:.6+k*.8,dx:k%2?1.6:-1.6,dz:(k-1)*1.1});ev('m','*','ПОДКРЕПЛЕНИЕ КОПОВ! ВОЛНА '+h.wv+'/3');ev('snd','siren')}
+if(!h.fin&&h.t>=120){h.fin=1;ev('m','*','ФИНАЛЬНАЯ МИНУТА: ОЧКИ x2!');ev('snd','fanfare')}
+if(!h.last30&&h.t>=150){h.last30=1;ev('m','*','ПОСЛЕДНИЕ 30 СЕКУНД — ВСЁ ПОПАДАНИЕ x3!')}
 if(h.t>=180){h.over=1;if(mode==='hide'&&!h.win)h.win='ЛЮДИ ПОБЕДИЛИ! Их не нашли'}}
 for(const b of h.bombs.slice()){b.vy-=25*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;let hit=b.y<=.3;if(duel||hunt)for(const p of ps)if(p.id!==b.o&&p.dead<=0&&Math.hypot(p.x-b.x,p.y-b.y,p.z-b.z)<1.4)hit=true;if(!hit&&(duel||hunt))for(const c of col)if(b.x>c.x0&&b.x<c.x1&&b.z>c.z0&&b.z<c.z1&&b.y<c.t)hit=true;if(hit)boom(b)}
 for(const b of h.bl.slice()){b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.l-=dt;let gone=b.l<=0||b.y<0;for(const p of ps){if(p.id===b.o||p.dead>0)continue;if(Math.hypot(p.x-b.x,p.y-b.y,p.z-b.z)<1.5){if(b.k===1)dmg(p,mode==='hunt'?34:35,b.o);else if(b.k===5)outP(p,'МИССИЯ ПРОВАЛЕНА: СЕТЬ! ГОЛУБЬ УПАЛ');else hurt(p,b.k===3?15:12,b.k===3?'В тебя швырнули!':'ПОПАЛИ!');gone=true}}if(!gone)for(const c of col)if(b.x>c.x0&&b.x<c.x1&&b.z>c.z0&&b.z<c.z1&&b.y<c.t)gone=true;if(gone)h.bl.splice(h.bl.indexOf(b),1)}}
@@ -1473,7 +1487,7 @@ if(S){hudSet('sc',vs?'Счёт: '+S.p.slice().sort((a,b)=>b[6]-a[6]).map(p=>(p[0
 hudSet('tm',duel?'':Math.max(0,Math.ceil((hunt?150:180)-S.tm))+' c');
 hudSet('st',vs||mode==='hide'?'':'★'.repeat(S.wl)+'☆'.repeat(5-S.wl));
 {const cb=H&&!net.host?S.cb:H?H.combo:0,cm=cb>=10?4:cb>=6?3:cb>=3?2:1,e=$('cmb');
- if(e){const t=cb>1?(cm>1?'КОМБО x'+cm+'  ('+cb+' подряд)':'серия '+cb):'';
+ if(e){const ct=H&&H.comboT>0?Math.ceil(H.comboT):0;const t=cb>1?(cm>1?'КОМБО x'+cm+'  ('+cb+' подряд)':'серия '+cb)+(ct?'  '+ct+'с':''):'';
   if(e.textContent!==t)e.textContent=t;e.classList.toggle('on',!!t)}}
 hudSet('ch',hunt?(role===2?'ТЫ — ОХОТНИК: подстрели голубя!':'ТЫ — ГОЛУБЬ: закидай охотника помётом!'):mode==='hide'?(role?'ТЫ — ЧЕЛОВЕК: веди себя как NPC (Shift — бег)':'НАЙДИ ИГРОКОВ-ЛЮДЕЙ СРЕДИ NPC И ЗАКИДАЙ ПОМЁТОМ!'):S.ch?S.ch[0]+' '+S.ch[1]+'/'+S.ch[2]+' ('+S.ch[3]+'с)':'');
 if(mp){const v=vs?mp[5]:mp[7];{const b1=$('bar').firstChild;if(_hud.bw!==v){_hud.bw=v;b1.style.width=v+'%';b1.style.background=v<35?'#f44':'#4f4'}}hudSet('am',(vs?'HP '+mp[5]+(role===2||duel?' | 🔫 ':' | 💩 '):'❤ '+mp[5]+' | 💩 ')+(mp[13]>0?'∞':mp[8])+(mp[9]&&!vs?' | ЕДА: '+['','Семечки','Шаурма','Энергетик','Мороженое'][mp[9]]:''))}}
