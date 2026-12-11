@@ -10,24 +10,27 @@ ok(J('CG.every(c=>c.boss&&c.mode&&c.goal>0)'),'у каждого уровня е
 R(`cgSave(2);CGDONE=cgLoad()`);
 ok(J('cgUnlocked()')===2,'сохранённый прогресс разблокирует уровень 3');
 ok(J('cgLoad()')===2,'прогресс читается обратно');
-// запуск уровня 0
+// запуск уровня 0: цель «ПОГРОМ» — просто бомбить людей
 R(`CGDONE=0;cgSave(0);cgStart(0);`);
 ok(J('CAMPAIGN')===1,'кампания запускается');
 ok(J('mode')==='yard','уровень 1 идёт на улице');
+ok(J('cgCur().bossKey')==='riot','первый уровень объясним: цель — бомбить людей');
 let T=Date.now();
 for(let i=0;i<330;i++){T+=16.7;R('loop('+T+')')}
-ok(J('H.npcs.filter(n=>n.cgTgt).length')>0,'на уровне появились цели-«боссы»');
-ok(typeof J('H.cg')==='number','уровень считает снятые цели');
-// бомбим цели пока не снимем все
-for(let guard=0;guard<80&&!J('H.cgWin');guard++){
- R(`(function(){var t=H.npcs.filter(n=>n.cgTgt&&!n.cgDone)[0];if(!t){var c=H.npcs.filter(n=>n.e&&!n.cop&&!n.cgDone&&!n.cgTgt);if(c.length){c[0].cgTgt=1;t=c[0]}}
-  if(t)H.bombs.push({x:t.x,y:.2,z:t.z,vx:0,vy:-1,vz:0,o:'h',f:0});})()`);
- for(let i=0;i<10;i++){T+=16.7;R('loop('+T+')')}
+ok(typeof J('H.cg')==='number','уровень считает прогресс цели');
+// бомбим людей, пока цель не собрана
+for(let guard=0;guard<200&&!J('H.cgWin');guard++){
+ R(`(function(){var l=H.npcs.filter(function(n){return !n.e&&n.st<2});if(l.length){var t=l[0];H.bombs.push({x:t.x,y:.2,z:t.z,vx:0,vy:-1,vz:0,o:'h',f:0})}})()`);
+ for(let i=0;i<8;i++){T+=16.7;R('loop('+T+')')}
 }
-ok(J('H.cg')>=J('cgCur().goal'),'цель уровня снимается бомбёжкой ('+J('H.cg')+'/'+J('cgCur().goal')+')');
-ok(J('H.cgWin')===1,'при снятии всех целей уровень считается пройденным');
+ok(J('H.cg')>=J('cgCur().goal'),'цель уровня собирается бомбёжкой ('+J('H.cg')+'/'+J('cgCur().goal')+')');
+ok(J('H.cgWin')===1,'при сборе цели уровень считается пройденным');
 ok(J('H.over')===1,'после победы раунд завершается');
 ok(J('cgLoad()')>=1,'прохождение уровня сохраняется');
+// стеклянные цели других типов тоже работают
+R(`CAMPAIGN=1;LV=1;mode='yard';startGame();`);
+for(let i=0;i<330;i++){T+=16.7;R('loop('+T+')')}
+ok(J('H.npcs.filter(n=>n.cgTgt).length')>0,'на уровне с дворниками есть помеченные цели');
 // уровень с машинами
 R(`CAMPAIGN=1;LV=5;mode='yard';startGame();`);
 for(let i=0;i<80;i++){T+=16.7;R('loop('+T+')')}

@@ -36,26 +36,25 @@ let T=Date.now();
 for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
 ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/start/.test(s)),'в начале раунда звучит фраза «Погнали!»');
 
-// комбо -> фраза комбо
+// комбо: речевой ролик убран по просьбе игрока — звучит только эффект, речи нет
 api.run(`voxUntil=0;sayT=0;H.combo=5;H.comboT=99;window.__played.length=0;`);
 for(let k=0;k<2;k++){
  api.run(`var n=H.npcs.filter(n=>!n.e&&n.y<1&&!n.hitTest)[0];n.hitTest=1;H.bombs.push({x:n.x,y:.2,z:n.z,vx:0,vy:-1,vz:0,o:'h',f:0});`);
  for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
 }
-ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/combo/.test(s)),'на комбо звучит голос');
+ok(!JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/combo/.test(s)),'на комбо речь не включается');
 
-// сигнализация -> фраза (до трёх попыток: важен сам факт, что событие даёт голос)
-let alarmOk=false;
-for(let trial=0;trial<5&&!alarmOk;trial++){
- // перед бомбёжкой прокручиваем «заставку», иначе хост не обработает бомбу
- for(let i=0;i<60;i++){T+=16.7;api.run('loop('+T+')')}
+// сигнализация: речевой ролик убран — только звук сирены, речи нет
+let alarmVoice=false;
+for(let trial=0;trial<3&&!alarmVoice;trial++){
+ for(let i=0;i<40;i++){T+=16.7;api.run('loop('+T+')')}
  api.run(`voxUntil=0;sayT=0;window.__played.length=0;
   (function(){for(var k=0;k<cars.length;k++){var c=cars[k];if(c.al>0)c.al=0}
    var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});})()`);
  for(let i=0;i<20;i++){T+=16.7;api.run('loop('+T+')')}
- alarmOk=JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/alarm/.test(s));
+ if(api.run(`cars[0].al>0`))alarmVoice=JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/alarm/.test(s));
 }
-ok(alarmOk,'на сигнализации звучит голос');
+ok(!alarmVoice,'на сигнализации речь не включается');
 
 // проигрыш -> фраза
 api.run(`voxUntil=0;$('end').dataset.d=0;window.__played.length=0;lose('ТЕСТ')`);
