@@ -66,7 +66,18 @@ const _st=global.setTimeout;global.setTimeout=(f,ms,...a)=>{if(process.env.REAL_
 module.exports={THREE,els,
  stats(){return{meshes,geoms,mats,texs,renders}},
  reset(){meshes=geoms=mats=texs=0},
- load(){const gf=path.join(__dirname,'..','game.js');
+ load(fresh){if(fresh){ // чистая копия игры в новом контексте (для прогонов нескольких раундов подряд)
+   const get=id=>els[id]||(els[id]=el(id));
+   const doc={getElementById:get,createElement:t=>el(t),body:BODY,addEventListener(){},removeEventListener(){},documentElement:el('html'),head:el('head'),querySelectorAll:()=>[],querySelector:()=>null};
+   const win={document:doc,navigator:global.navigator,localStorage:global.localStorage,location:global.location,screen:global.screen,
+    performance:global.performance,requestAnimationFrame:global.requestAnimationFrame,cancelAnimationFrame:global.cancelAnimationFrame,
+    setTimeout:global.setTimeout,clearTimeout:global.clearTimeout,setInterval:()=>0,clearInterval:()=>{},
+    addEventListener(){},removeEventListener(){},THREE,Peer:global.Peer,AudioContext:global.AudioContext,speechSynthesis:global.speechSynthesis,
+    SpeechSynthesisUtterance:global.SpeechSynthesisUtterance,btoa:global.btoa,atob:global.atob,console,Math,JSON,Date,Promise,Object,Array,String,Number,Boolean,Error,RegExp,Set,Map,Uint8Array,Float32Array,parseInt,parseFloat,isNaN,encodeURIComponent,decodeURIComponent,escape:global.escape,unescape:global.unescape,innerWidth:1280,innerHeight:720,devicePixelRatio:1,Audio:class{constructor(){this.volume=1}play(){}pause(){}load(){}},Image:class{},URLSearchParams,TextEncoder,TextDecoder};
+   win.window=win;win.self=win;win.globalThis=win;win.top=win;win.parent=win;
+   const CX=vm.createContext(win);const src=fs.readFileSync(path.join(__dirname,'..','game.js'),'utf8');
+   vm.runInContext(src,CX,{filename:'game.js'});
+   return{run:(code)=>vm.runInContext(code,CX)}}const gf=path.join(__dirname,'..','game.js');
   const src=process.env.GAME_FILE?fs.readFileSync(process.env.GAME_FILE,'utf8'):
     (fs.existsSync(gf)?fs.readFileSync(gf,'utf8'):fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'));
   const m=src.match(/<script>\n([\s\S]*)\n<\/script>/);const js=m?m[1]:src;
