@@ -29,8 +29,10 @@ ok(carInfo.wheel===1,'у припаркованной машины есть св
 ok(carInfo.hasWheels>50,'колёса круглые и на высоте 0.42 (был баг: поворот колёс терялся при слиянии)');
 
 // сигнализация только у одной машины
+// снять «заставку» (в школе взлёт заблокирован счётчиком cutT) и только потом бомбить
+let T=Date.now();for(let i=0;i<80;i++){T+=16.7;api.run('loop('+T+')')}
 api.run(`var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});`);
-let T=Date.now();for(let i=0;i<4;i++){T+=16.7;api.run('loop('+T+')')}
+for(let i=0;i<6;i++){T+=16.7;api.run('loop('+T+')')}
 let red=0,other=0;
 for(let i=0;i<30;i++){T+=16.7;api.run('loop('+T+')');
  if(api.run('cars[0].bm.material.color.getHex()===0xff2222'))red++;

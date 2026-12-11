@@ -46,11 +46,13 @@ ok(JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/combo/.test(s
 
 // сигнализация -> фраза (до трёх попыток: важен сам факт, что событие даёт голос)
 let alarmOk=false;
-for(let trial=0;trial<3&&!alarmOk;trial++){
+for(let trial=0;trial<5&&!alarmOk;trial++){
+ // перед бомбёжкой прокручиваем «заставку», иначе хост не обработает бомбу
+ for(let i=0;i<60;i++){T+=16.7;api.run('loop('+T+')')}
  api.run(`voxUntil=0;sayT=0;window.__played.length=0;
   (function(){for(var k=0;k<cars.length;k++){var c=cars[k];if(c.al>0)c.al=0}
    var c=cars[0];H.bombs.push({x:c.x,y:.3,z:c.z,vx:0,vy:-1,vz:0,o:'h',f:0});})()`);
- for(let i=0;i<12;i++){T+=16.7;api.run('loop('+T+')')}
+ for(let i=0;i<20;i++){T+=16.7;api.run('loop('+T+')')}
  alarmOk=JSON.parse(api.run(`JSON.stringify(window.__played)`)).some(s=>/alarm/.test(s));
 }
 ok(alarmOk,'на сигнализации звучит голос');
