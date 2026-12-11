@@ -706,15 +706,15 @@ const CG=[
  {id:0,mode:'yard',name:'УЛИЦА',boss:'ПОГРОМ',bossKey:'riot',goal:40,time:0,
   sub:'Закидай 40 человек помётом. Счёт идёт за каждое попадание.',skin:0,
   tip:'Лети над людьми и жми СБРОС (F / ПКМ).'},
- {id:1,mode:'yard',name:'ДЕТСКАЯ ПЛОЩАДКА',boss:'ФИЗРУКИ',bossKey:'e',goal:6,time:0,
-  sub:'Физрук вызывает подмогу. Бомби и не давай себя поймать.',skin:0,
-  tip:'Физрук шустрый — бей с высоты.'},
+ {id:1,mode:'yard',name:'ДЕТСКАЯ ПЛОЩАДКА',boss:'ДВОРНИКИ',bossKey:'e',goal:6,time:0,
+  sub:'Дворники с ОРАНЖЕВЫМ кольцом над головой — их и обливай. 6 дворников.',skin:0,
+  tip:'Дворник с метлой не убегает: бей сверху, кольцо горит только на нём.'},
  {id:2,mode:'yard',name:'РЫНОК',boss:'БЕГУНЫ',bossKey:'r',goal:6,time:0,
   sub:'Бирюзовые бегуны убегают. Попади в каждого — дают x2.',skin:0,
   tip:'Бегуна догнать сложно: бросай на опережение.'},
  {id:3,mode:'yard',name:'ДВОР-КОЛОДЕЦ',boss:'БАБКИ',bossKey:'g',goal:6,time:0,
-  sub:'Бабки с сумками и их коты. Бомби аккуратно, они бьют сумкой.',skin:0,
-  tip:'Бабка с сумкой опасна вблизи.'},
+  sub:'Бабки в ПЛАТКАХ и с СУМКОЙ, кольцо над ними. Физиономии другие — не перепутаешь.',skin:0,
+  tip:'Бабка с сумкой опасна вблизи. Бей тех, у кого кольцо.'},
  {id:4,mode:'school',name:'ШКОЛА',boss:'ДИРЕКТОР, ЗАВУЧ, ОХРАННИК',bossKey:'staff',goal:3,time:0,
   sub:'Сорви линейку: закидай директора, завуча, охранника и физрука. Каждый срыв — +200.',skin:0,
   tip:'Школа: директор, завуч и охранник — особые цели.'},
@@ -731,8 +731,10 @@ const CG=[
 // прогресс текущего захода (нужен и меню, и HUD)
 function cgTick(dt){const h=H;if(!h||h.over||h.cgWin)return;const c=cgCur(),k=c.bossKey;
  // цели уровня должны быть на карте с первых секунд, независимо от розыска
- if(k==='e'||k==='g'||k==='boss'){const need=Math.max(2,c.goal-(h.cg|0));const have=h.npcs.filter(q=>q.e&&!q.cop&&!q.cgDone).length;
-  for(let i=have;i<need+1;i++)h.npcs.push({x:(R()-.5)*40,y:0,z:-22,st:6,tx:0,tz:0,h:[],fz:0,pt:0,pk:0,vy:0,lh:[],e:1,cd:2,boss:c.bossKey==='g'?1:0,g:c.bossKey==='g'?1:0})}
+ if(k==='e'||k==='g'||k==='boss'){
+  // у каждой цели свой облик: дворник с метлой (e), бабка в платке с сумкой (g), физрук со свистком
+  const isG=k!=='e',need=Math.max(2,c.goal-(h.cg|0)),have=h.npcs.filter(q=>q.e&&!q.cop&&!q.cgDone&&(isG?q.g:!q.g)).length;
+  for(let i=have;i<need+1;i++)h.npcs.push({x:(R()-.5)*40,y:0,z:-22,st:6,tx:0,tz:0,h:[],fz:0,pt:0,pk:0,vy:0,lh:[],e:1,cd:2,boss:isG?1:0,g:isG?1:0})}
  if(k==='riot'){h.cg=Math.min(c.goal,h.riot|0);if(h.cg>=c.goal)cgWinLevel();return}
  if(k==='car'){h.cg=Math.min(c.goal,h.cg||0);if((h.cg|0)>=c.goal){cgWinLevel()};return}
  if(k==='cop'){
@@ -749,7 +751,7 @@ function cgTick(dt){const h=H;if(!h||h.over||h.cgWin)return;const c=cgCur(),k=c.
  if(k==='staff'){
   h.cg=Math.min(c.goal,h.cg|0);
   const tg=h.npcs.filter(q=>q.cgTgt);
-  if(tg.length<1){const cand=h.npcs.filter(q=>(q.sp||q===h.npcs[0])&&!q.cgTgt&&!q.cgDone);if(cand.length)cand[(R()*cand.length)|0].cgTgt=1}
+  if(tg.length<Math.min(3,c.goal-h.cg)){const cand=h.npcs.filter(q=>q.sp&&!q.cgTgt&&!q.cgDone);if(cand.length)cand[(R()*cand.length)|0].cgTgt=1}
   if(h.cg>=c.goal)cgWinLevel();return}
  if(k==='r'){
   // бегуны: считаем сбитых, а не оставшихся (бегунов на карте больше, чем нужно)
@@ -763,7 +765,10 @@ function cgTick(dt){const h=H;if(!h||h.over||h.cgWin)return;const c=cgCur(),k=c.
  const list=h.npcs.filter(q=>q.cgTgt);
  h.cg=Math.min(c.goal,h.cg||0);if(h.cg>=c.goal){cgWinLevel();return}
  if(list.length<Math.min(3,c.goal-h.cg)){ // авторотация: держим на карте 3 цели
-  const cand=h.npcs.filter(q=>!q.cop&&!q.cgTgt&&!q.cgDone&&(q.e||q.g||q.r||q.sp));
+  // тип цели строго по уровню: на уровне дворников не подсвечиваем бабок и наоборот
+  const want=k==='r'?'r':k==='staff'?'staff':k==='g'?'g':k==='boss'?'boss':'e';
+  const okKind=q=>want==='boss'?((q.e||q.g)&&!q.cop):want==='r'?(q.r&&!q.cop):want==='staff'?(q.sp&&!q.cop):want==='g'?(q.g&&!q.cop):(q.e&&!q.g&&!q.cop);
+  const cand=h.npcs.filter(q=>okKind(q)&&!q.cgTgt&&!q.cgDone);
   const pick=cand.length?cand[(R()*cand.length)|0]:null;
   if(pick){pick.cgTgt=1;pick.cgLife=0;pick.cgName=c.boss}
  }else for(const q of list){q.cgLife=(q.cgLife||0)+dt;if(q.cgLife>60){q.cgTgt=0;q.cgLife=0}}
@@ -771,6 +776,10 @@ function cgTick(dt){const h=H;if(!h||h.over||h.cgWin)return;const c=cgCur(),k=c.
 function cgWinLevel(){const h=H;if(!h||h.cgWin)return;try{if(LV>=CGDONE){CGDONE=LV+1;cgSave(CGDONE)}}catch(e){}h.cgWin=1;h.over=1;h.win='УРОВЕНЬ ПРОЙДЕН!';try{if(cur)addPts(200+LV*150)}catch(e){}ev('snd','fanfare');ev('m','*','УРОВЕНЬ ПРОЙДЕН!')}
 // отметка «цель снята» — вызывается из boom() и из взрыва машин
 function cgHitNpc(n){const h=H;if(!CAMPAIGN||!h||!n)return;if(typeof n==='number')n=h.npcs[n]||{};
+ const kk=cgCur().bossKey;
+ // на уровне дворников бабка целью не считается (и наоборот) — иначе кольцо висит «не на том»
+ if(n.cgTgt&&kk==='e'&&n.g){n.cgTgt=0;return}
+ if(n.cgTgt&&kk==='g'&&!n.g){n.cgTgt=0;return}
  if(n.cgTgt&&!n.cgDone){n.cgDone=1;n.cgTgt=0;h.cg=Math.min(cgCur().goal,(h.cg|0)+1);h.score+=400;ev('snd','bonus');ev('m','*','ЦЕЛЬ СНЯТА '+h.cg+'/'+cgCur().goal+' +400')}
  if(n.cop&&cgCur().bossKey==='cop'&&!n.cgDone){n.cgDone=1;h.cg=Math.min(cgCur().goal,(h.cg|0)+1);h.score+=300;const i=h.npcs.indexOf(n);if(i>=0){h.npcs.splice(i,1);ev('sp',n.x,n.z,1.6,0)}ev('snd','siren');ev('m','*','КОП СНЯТ '+h.cg+'/'+cgCur().goal)}
  if(n.r&&!n.cgHit&&cgCur().bossKey==='r'){n.cgHit=1;n.cgTgt=0;h.cgMarks=(h.cgMarks|0)+1;h.cg=Math.min(cgCur().goal,h.cgMarks);h.score+=200;ev('m','*','БЕГУН '+h.cg+'/'+cgCur().goal)}}
@@ -1640,6 +1649,10 @@ else{const T=new THREE.Mesh(CYL,new THREE.MeshLambertMaterial({color:c}));T.scal
 CY(g,pc,0,.74,0,.34,.24,.23);
 const fo=(sp===1||cop||en||gr||phy||run)?c:sk,ar=armG(g,1,c,fo,sk),al=armG(g,-1,c,fo,sk),lr=legG(g,1,pc,0x1a1a1a),ll=legG(g,-1,pc,0x1a1a1a);
 if(fem&&!gr)CO(g,pc,0,.7,0,.46,.7);if(gr)CO(g,0x5a3a6a,0,.5,0,.54,1);
+// БАБКА: цветастый платок, тёмная юбка до пола и сумка в руке — от дворника отличается сразу
+if(gr){SP(g,[0xcc3366,0x3366cc,0x9933aa][i%3],0,2.16,-.22,.22,.1,.22);CO(g,0x3a2a4a,0,.4,0,.6,1.0);CY(g,0x6b4a2a,0,.95,.34,.16,.22,.1)}
+// ДВОРНИК: метла в руке и оранжевая жилетка — узнаётся без кольца
+if(en&&!cop&&!gr){BX(g,0x8b5a2b,.52,1.1,.18,.05,1.9,.05);BX(g,0xb5852b,.52,.2,.18,.34,.06,.5);BX(g,0xffd000,.18,1.5,0,.05,.5,.05)}
 CY(g,sk,0,1.72,0,.09,.14);SP(g,sk,0,1.98,0,.26,.29,.26);
 for(const s of[-1,1]){SP(g,0x1a1a1a,s*.095,2.02,.235,.03);if(!isTouch){SP(g,0xffffff,s*.095,2.02,.215,.05,.055,.03);SP(g,sk,s*.26,1.98,0,.045,.075,.04)}}
 SP(g,sk,0,1.95,.25,.04,.05,.04);BX(g,sp===2?0xc03030:0xb04a4a,0,1.87,.245,sp===2?.14:.1,.02,.02);
@@ -1669,7 +1682,15 @@ function applySnap(s){
 if(!net.host&&!playing&&hostConn&&hostConn.open&&['yard','school','duel','hide','hunt','cg'].includes(s.m)){mode=s.m;lobby={};lobby[net.id]={name:nick(),skin};startGame();refreshMP()}if(!playing&&!net.host)return;S=s;s.ev.forEach(handleEv);const seen={};s.p.forEach(a=>{const id=a[0];seen[id]=1;if(id===net.id)return;let m=pm[id];if(!m){m=pm[id]=a[18]===2?mkHunter():a[18]?mkNpc(0,[0,0,0,0,0,0]):makePigeon(a[11]);if(a[18])m.userData.t=V();scene.add(m);m.userData.t.set(a[1],a[2]-(a[18]?.65:0),a[3]);m.position.copy(m.userData.t)}m.userData.t.set(a[1],a[2]-(a[18]?.65:0),a[3]);m.userData.yaw=a[4];m.userData.land=a[17];m.visible=!a[12]});for(const id in pm)if(!seen[id]){scene.remove(pm[id]);delete pm[id]}
 sync(nm,s.n,mkNpc,(m,d)=>{
  // метка «цель уровня»: золотое кольцо + ромб над головой
- if(CAMPAIGN&&!m.userData.mk){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(.6,.09,6,14),new THREE.MeshBasicMaterial({color:0xffd23f}));ring.rotation.x=Math.PI/2;ring.position.y=2.9;g.add(ring);const dm=new THREE.Mesh(new THREE.OctahedronGeometry(.3,0),new THREE.MeshBasicMaterial({color:0xff3a3a}));dm.position.y=3.5;g.add(dm);m.add(g);m.userData.mk=g}
+ if(CAMPAIGN&&!m.userData.mk){const g=new THREE.Group();
+ // кольцо на земле под целью + подпись, кого именно бить: «ДВОРНИК», «БАБКА», «БЕГУН»…
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.95,.11,6,20),new THREE.MeshBasicMaterial({color:0xffb000}));ring.rotation.x=Math.PI/2;ring.position.y=.06;g.add(ring);
+ const kk=cgCur().bossKey,lbl=document.createElement('canvas');lbl.width=384;lbl.height=96;const lx=lbl.getContext('2d');
+ const nm=kk==='g'?'БАБКА':kk==='r'?'БЕГУН':kk==='staff'?(d[8]===1?'ФИЗРУК':d[8]===3?'ЗАВУЧ':d[8]===4?'ОХРАННИК':'ДИРЕКТОР'):kk==='car'?'МАШИНА':kk==='cop'?'КОП':'ДВОРНИК';
+ lx.fillStyle='#ffb000';lx.beginPath();if(lx.roundRect)lx.roundRect(6,10,372,76,18);else lx.rect(6,10,372,76);lx.fill();
+ lx.fillStyle='#241a00';lx.font='bold 54px Arial';lx.textAlign='center';lx.fillText(nm,192,64);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(lbl),depthTest:false}));sp.scale.set(3.6,.9,1);sp.position.y=3.6;g.add(sp);
+ m.add(g);m.userData.mk=g}
  if(m.userData.mk)m.userData.mk.visible=!!d[9];
  if(d[3]===5&&m.userData.yaw===undefined)m.userData.yaw=m.rotation.y=m.userData.sp?0:Math.PI;const t=m.userData.t,dx=d[0]-t.x,dz=d[2]-t.z;if(Math.abs(dx)+Math.abs(dz)>.05)m.userData.yaw=Math.atan2(dx,dz);t.set(d[0],d[1],d[2]);if(m.userData.st!==undefined&&m.userData.st!==d[3]){m.userData.stE=d[3]===4?0x99eeff:m.userData.c;m.userData.tint=d[3]}m.userData.st=d[3]});
 sync(bm,s.b,()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.3,6,6),new THREE.MeshBasicMaterial({color:0xf4f4ee})),c=new THREE.Mesh(new THREE.SphereGeometry(.16,6,6),new THREE.MeshBasicMaterial({color:0x3a2a1e}));c.position.set(0,-.1,0);m.add(c);m.userData.core=c;return m},(m,d)=>{m.userData.t.set(d[0],d[1],d[2]);m.material.color.setHex(d[3]===2?0x66cc33:d[3]===11?0xffee00:d[3]===12?0xff7733:d[3]===13?0xcc3311:d[3]===4?0xaaeeff:0xf4f4ee);m.userData.core.visible=!(d[3]===2||d[3]>=10);m.scale.setScalar(d[3]>=10?1.4:1)});
